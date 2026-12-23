@@ -2,7 +2,7 @@
 
 **Electronic structure from equations to working code with PySCF and Libxc**
 
-Why can a calculation converge to an unstable state? Can a functional give a good hydrogen atom energy and still describe a stretched bond poorly? Follow those questions from the wavefunction and molecular integrals to full PBE and B3LYP implementations. Every chapter pairs a derivation with executable code, numerical checks and a worked investigation.
+Why can a calculation converge to an unstable state? Can a functional give a good hydrogen atom energy and still describe a stretched bond poorly? Explore five foundations and nine advanced chapters. Build PBE and B3LYP, derive spin and orbital-dependent potentials, predict excited states and test a functional of your own. Every chapter pairs a derivation with executable code, numerical checks and a worked investigation.
 
 [Start with molecular linear algebra](chapters/P01-molecular-linear-algebra.md) · [Learning path](#learning-path) · [Run locally](#run-locally) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib)
 
@@ -26,6 +26,13 @@ Read the **full chapter** for the equations, code, results and plots in one page
 |---|---|---|---|
 | **01** · From molecular orbitals to PBE and PBE0 | [Full chapter](chapters/01-density-to-pbe.md) | [Notebook](notebooks/01-density-to-pbe.ipynb) | [![Open 01 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-density-to-pbe.ipynb) |
 | **02** · B3LYP and the Libxc interface | [Full chapter](chapters/02-b3lyp-and-libxc.md) | [Notebook](notebooks/02-b3lyp-and-libxc.ipynb) | [![Open 02 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-b3lyp-and-libxc.ipynb) |
+| **03** · Spin-polarized PBE and unrestricted Kohn–Sham theory | [Full chapter](chapters/03-spin-pbe.md) | [Notebook](notebooks/03-spin-pbe.ipynb) | [![Open 03 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/03-spin-pbe.ipynb) |
+| **04** · Inside a meta-GGA with r²SCAN | [Full chapter](chapters/04-r2scan.md) | [Notebook](notebooks/04-r2scan.ipynb) | [![Open 04 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-r2scan.ipynb) |
+| **05** · Range separation and CAM-B3LYP | [Full chapter](chapters/05-cam-b3lyp.md) | [Notebook](notebooks/05-cam-b3lyp.ipynb) | [![Open 05 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/05-cam-b3lyp.ipynb) |
+| **06** · Nonlocal correlation and the VV10 pair integral | [Full chapter](chapters/06-vv10.md) | [Notebook](notebooks/06-vv10.ipynb) | [![Open 06 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/06-vv10.ipynb) |
+| **07** · From the XC kernel to static polarizability | [Full chapter](chapters/07-xc-response.md) | [Notebook](notebooks/07-xc-response.ipynb) | [![Open 07 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/07-xc-response.ipynb) |
+| **08** · From transition densities to molecular spectra | [Full chapter](chapters/08-tddft.md) | [Notebook](notebooks/08-tddft.ipynb) | [![Open 08 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-tddft.ipynb) |
+| **09** · Design, fit and test a GGA | [Full chapter](chapters/09-functional-design.md) | [Notebook](notebooks/09-functional-design.ipynb) | [![Open 09 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-functional-design.ipynb) |
 
 [Advanced study guide and worked problems](STUDY.md) · [Python PBE implementation](examples/pbe.py) · [Native Libxc example](examples/libxc_b3lyp_point.c)
 
@@ -73,6 +80,30 @@ In [lesson 2](chapters/02-b3lyp-and-libxc.md) you will
 - Isolate the VWN parameterization, vary exact exchange, and inspect spin-resolved gradient invariants.
 - Recover the derivative of the converged energy using two additional SCF calculations.
 
+## 03–09 · From open shells to a fitted functional
+
+![Transition energies and cumulative static response in formaldehyde](chapters/figures/08-tddft-1.png)
+
+The lowest calculated singlet of formaldehyde is dark. In [chapter 08](chapters/08-tddft.md), test the reflection symmetry of its dominant orbital pair, compare the iterative and dense solutions and recover the static polarizability from all positive roots.
+
+| Follow a question | Worked example and numerical check |
+|---|---|
+| [03 · What changes when spins differ?](chapters/03-spin-pbe.md) | Build both triplet O₂ PBE matrices. Rotate an occupied orbital and measure the error from omitting the mixed gradient. |
+| [04 · How does a meta-GGA depend on orbitals?](chapters/04-r2scan.md) | Implement the r²SCAN exchange and its three derivatives. Run water and ethene with a custom exchange callback and native correlation. |
+| [05 · How much exchange acts at a given distance?](chapters/05-cam-b3lyp.md) | Rebuild CAM-B3LYP on hydrogen fluoride. Test the screening derivative and compare vertical ionization estimates for ammonia. |
+| [06 · Where is dispersion evaluated?](chapters/06-vv10.md) | Compute the water-dimer VV10 pair sums and their derivatives. Recover the long-range Ar₂ coefficient in a separate frozen-density experiment. |
+| [07 · How does a molecule screen an electric field?](chapters/07-xc-response.md) | Derive the PBE kernel and solve CO response in two ways. Check dipole and energy differences and extend the matrix to PBE0. |
+| [08 · Why can a converged solver miss a state?](chapters/08-tddft.md) | Build singlet and triplet matrices, locate a missing root and reconstruct oscillator strengths and a spectrum. |
+| [09 · Does fitting help on new chemistry?](chapters/09-functional-design.md) | Compute CCSD(T) targets, fit a bounded GGA on three reactions, hold out two and check peroxide reduction in a second basis. |
+
+**Suggested routes**
+
+- **Implement a functional** · Follow 01 → 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
+- **Understand nonlocal terms** · Read P03 and 02, then compare the screened two-electron integrals of 05 with the two-grid-point kernels of 06.
+- **Learn response theory** · Start with the density variation in 01, the spin channels in 03 and the hybrid in 02. Continue through 07 and 08.
+
+The plotted spectra are calculated vertical transitions. The fitted functional is an exercise in validation. Chapter 09 reports where its errors grow. See [the worked problems](STUDY.md#advanced-worked-problems) for one follow-up question per new chapter.
+
 ## Run locally
 
 A working knowledge of matrix multiplication, partial derivatives and molecular orbitals is helpful. Use a Python environment with PySCF wheels available. The commands below use a Unix shell.
@@ -109,7 +140,21 @@ These are implementation checks at fixed geometries. Small basis sets and teachi
 | H₂O at the geometry in lesson 2 | B3LYP, Libxc 402 | −76.384945273916 |
 | Same H₂O | B3LYP with VWN5 | −76.347809486379 |
 
-The four calculations above use 6-31G, grid level 2 and real closed-shell RKS. The foundations give their own geometries, bases and spin settings. The saved CPU runs used PySCF 2.15.0, Libxc 7.1.2, NumPy 2.0.2 and SciPy 1.13.1. Compare intermediate quantities with the tolerances in the notebooks. Last digits, orbital signs and iteration counts may vary.
+The four calculations above use 6-31G, grid level 2 and real closed-shell RKS. The foundations give their own geometries, bases and spin settings. All saved runs use PySCF 2.15.0, Libxc 7.1.2 and SciPy 1.13.1. The foundations and 01–02 used NumPy 2.0.2. Chapters 03–09 used NumPy 1.26.4. Compare intermediate quantities with the tolerances in the notebooks. Last digits, orbital signs and iteration counts may vary.
+
+### Additional numerical checks
+
+Each value below is specific to the geometry, basis and numerical settings in its notebook. These checks do not establish experimental accuracy.
+
+| Chapter | Quantity | Saved result |
+|---|---|---:|
+| 03 | Triplet O₂ UKS/PBE, cc-pVDZ | −150.19328100 Eh |
+| 04 | Water r²SCAN, cc-pVDZ, level 2 | −76.38138781 Eh |
+| 05 | Hydrogen fluoride CAM-B3LYP, cc-pVDZ | −100.40935871 Eh |
+| 06 | Frozen Ar₂ model coefficient | 70.7712 Eh bohr⁶ |
+| 07 | CO PBE longitudinal polarizability | 15.92276 bohr³ |
+| 08 | Formaldehyde PBE0 lowest singlet, full response | 3.99347 eV |
+| 09 | Peroxide reduction absolute errors, 6-31G(d), parent → fitted | 6.47 → 8.00 kcal/mol |
 
 ## Keep the chapters reproducible
 
@@ -119,7 +164,7 @@ Edit the notebooks first. The [chapter builder](tools/chapters.py) extracts the 
 python tools/chapters.py --check  # verify that saved notebooks and chapters agree
 python tools/chapters.py          # render the existing saved outputs
 python tools/chapters.py --run --only P03  # run one chapter and regenerate its Markdown
-python tools/chapters.py --run    # execute all seven notebooks and regenerate all chapters
+python tools/chapters.py --run    # execute all fourteen notebooks and regenerate all chapters
 ```
 
-The `--run` option executes notebook code. Running all seven includes the optional C example. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.
+The `--run` option executes notebook code. Running all fourteen includes the optional C example. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.

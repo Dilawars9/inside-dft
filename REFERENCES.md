@@ -58,6 +58,48 @@ Read the local correlation, exchange, gradient correlation and hybrid papers alo
 - **Becke (1993)** · [Density-functional thermochemistry. III. The role of exact exchange](https://doi.org/10.1063/1.464913) · `Becke_1993`
 - **Stephens et al. (1994)** · [Ab Initio Calculation of Vibrational Absorption and Circular Dichroism Spectra Using Density Functional Force Fields](https://doi.org/10.1021/j100096a001) · `Stephens_1994`
 
+## 03 · Open-shell GGA
+
+Read the spin dependence of the uniform gas in [Perdew and Wang](https://doi.org/10.1103/PhysRevB.45.13244), then the gradient corrections in [PBE](https://doi.org/10.1103/PhysRevLett.77.3865). Compare the three sigma channels with the polarized array layout in the [Libxc manual](https://libxc.gitlab.io/manual/).
+
+
+## 04 · From SCAN to r²SCAN
+
+Compare the iso-orbital indicator and the interpolation around unity. Read the correction alongside the original paper.
+
+- **Sun et al. (2015)** · [Strongly Constrained and Appropriately Normed Semilocal Density Functional](https://doi.org/10.1103/physrevlett.115.036402) · `Sun_2015SCAN`
+- **Furness et al. (2020)** · [Accurate and Numerically Efficient r²SCAN Meta-Generalized Gradient Approximation](https://doi.org/10.1021/acs.jpclett.0c02405) · `Furness_2020`
+- **Furness et al. (2020)** · [Correction to “Accurate and Numerically Efficient r²SCAN Meta-Generalized Gradient Approximation”](https://doi.org/10.1021/acs.jpclett.0c03077) · `Furness_2020Correction`
+
+## 05 · Screened exchange
+
+Start with the short-range exchange model, then identify both exact exchange fractions and the complementary semilocal coefficients.
+
+- **Iikura et al. (2001)** · [A long-range correction scheme for generalized-gradient-approximation exchange functionals](https://doi.org/10.1063/1.1383587) · `Iikura_2001`
+- **Yanai et al. (2004)** · [A new hybrid exchange–correlation functional using the Coulomb-attenuating method (CAM-B3LYP)](https://doi.org/10.1016/j.cplett.2004.06.011) · `Yanai_2004`
+
+## 06 · Nonlocal correlation
+
+Follow the two-point energy through the pair derivative. The [open paper](https://arxiv.org/abs/1009.1421) also gives the homogeneous limit.
+
+- **Vydrov and Van Voorhis (2010)** · [Nonlocal van der Waals density functional: The simpler the better](https://doi.org/10.1063/1.3521275) · `Vydrov_2010`
+
+## 07 and 08 · Response and excited states
+
+Read the time-dependent foundation, then the adiabatic matrix formulation and TDA. The final paper explains the singular-value decomposition of the transition matrix.
+
+- **Runge and Gross (1984)** · [Density-Functional Theory for Time-Dependent Systems](https://doi.org/10.1103/physrevlett.52.997) · `Runge_1984`
+- **Bauernschmitt and Ahlrichs (1996)** · [Treatment of electronic excitations within the adiabatic approximation of time dependent density functional theory](https://doi.org/10.1016/0009-2614%2896%2900440-x) · `Bauernschmitt_1996`
+- **Hirata and Head-Gordon (1999)** · [Time-dependent density functional theory within the Tamm–Dancoff approximation](https://doi.org/10.1016/s0009-2614%2899%2901149-5) · `Hirata_1999`
+- **Martin (2003)** · [Natural transition orbitals](https://doi.org/10.1063/1.1558471) · `Martin_2003`
+
+## 09 · Building and testing a functional
+
+Compare the actual gradient expansion choices in PBE and PBEsol with the educational deformation in this chapter. The triples correction supplies a fixed-basis comparator.
+
+- **Perdew et al. (2008)** · [Restoring the Density-Gradient Expansion for Exchange in Solids and Surfaces](https://doi.org/10.1103/physrevlett.100.136406) · `Perdew_2008`
+- **Raghavachari et al. (1989)** · [A fifth-order perturbation comparison of electron correlation theories](https://doi.org/10.1016/s0009-2614%2889%2987395-6) · `Raghavachari_1989`
+
 ## Software · PySCF, libcint and Libxc
 
 PySCF organizes the calculation. The two native libraries evaluate Gaussian integrals and exchange–correlation expressions, respectively.
@@ -71,3 +113,9 @@ PySCF organizes the calculation. The two native libraries evaluate Gaussian inte
 [PySCF SCF guide](https://pyscf.org/user/scf.html) · [PySCF FCI conventions](https://pyscf.org/pyscf_api_docs/pyscf.fci.html) · [PySCF DFT guide](https://pyscf.org/user/dft.html) · [Libxc manual](https://libxc.gitlab.io/manual/) · [Libxc catalogue](https://libxc.gitlab.io/functionals/) · [libcint source](https://github.com/sunqm/libcint)
 
 The chapters link to [a fixed PySCF source snapshot](https://github.com/Dilawars9/pyscf/tree/deb0662d4922243b18744aaf6d36564fe1ee5698) to make line references stable. The numerical examples use the PySCF 2.15.0 CPU package. Geometry and basis choices in the worked examples are specified in the notebooks. The computed numbers are internal checks, not experimental observations.
+
+## Source tour for chapters 03–09
+
+For the Python side, follow [PySCF numerical integration](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/numint.py) through [the XC wrapper](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/libxc.py) and [the C bridge](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/lib/dft/libxc_itrf.c). The notebooks query the installed implementation and link to exact files in both source trees.
+
+For Libxc 7.1.2, look first at [the mathematical definitions](https://gitlab.com/libxc/libxc/-/tree/7.1.2/maple), then [the C records and evaluation routines](https://gitlab.com/libxc/libxc/-/tree/7.1.2/src). Chapter 05 traces a mixture and chapter 06 shows which part of VV10 is evaluated by PySCF. For response, keep the [PySCF TDDFT guide](https://pyscf.org/user/tddft.html) open. Chapter 09 uses the [coupled-cluster interface](https://pyscf.org/user/cc.html).

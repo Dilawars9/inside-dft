@@ -8,6 +8,13 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "03": "Spin densities along triplet oxygen and the effect of omitting the mixed gradient",
+    "04": "Kinetic energy densities, iso-orbital indicator and r²SCAN interpolation",
+    "05": "Exchange fraction against separation and exchange energy under screening",
+    "06": "Frozen argon pair energy, asymptotic coefficient and effective exponent",
+    "07": "Field response and convergence of finite differences for carbon monoxide",
+    "08": "Vertical singlet excitations of formaldehyde in TDA and full TDDFT",
+    "09": "Training and held-out reaction errors of a modified PBE exchange functional",
     "P01": "Diffuse orbital conditioning on water and the effect of two kinds of benzene orbital rotation",
     "P02": "H₂ dissociation energies, natural occupations and unrestricted spin contamination",
     "P03": "Water basis-set convergence and estimated tensor storage for benzene and naphthalene",
@@ -54,7 +61,7 @@ def render(path):
             raise ValueError(f"Unsupported cell type {cell.cell_type}")
     if path.stem.startswith("P"):
         blocks.append("[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)")
-    else:
+    elif path.stem.startswith(("01-", "02-")):
         blocks.append("[Return to the course](../README.md) · [Practice problems](../STUDY.md)")
     return {path.stem + ".md": ("\n\n".join(blocks) + "\n").encode(), **figures}
 
