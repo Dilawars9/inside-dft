@@ -1,0 +1,26 @@
+[input]
+system=
+ C 0 0 -0.505994
+ N 0 0 0.657328
+ H 0 0 -1.56533
+basis=6-31g*
+functional=bhhlyp
+runtype=energy
+method=tdhf
+ispher=false
+[guess]
+type=huckel
+swapmo=2,7,8,21
+[scf]
+type=rohf
+multiplicity=3
+maxit=200
+rstctmo=True
+[tdhf]
+type=mrsf
+nstate=25
+multiplicity=1
+ixcore=7
+[dftgrid]
+rad_npts=96
+ang_npts=302

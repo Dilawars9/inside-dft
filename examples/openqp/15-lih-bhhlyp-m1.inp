@@ -1,0 +1,20 @@
+[input]
+system=
+ Li 0 0 0
+ H 0 0 1.6
+basis=sto-3g
+functional=bhhlyp
+runtype=energy
+method=tdhf
+ispher=false
+[guess]
+type=huckel
+[scf]
+type=rohf
+multiplicity=3
+maxit=200
+[tdhf]
+type=mrsf
+nstate=4
+multiplicity=1
+conv=1e-11

@@ -260,6 +260,134 @@ The unconstrained optimum is about 2.61. The upper bound is one. At that endpoin
 
 </details>
 
+## Spin-flip learning · Worked problems 10–19
+
+Run the corresponding notebook first. Each experiment below uses its in-memory arrays. Read the prediction before running the extra cell and check the conventions if your answer differs.
+
+### 10 · Can two states have the same total spin but different flip weights?
+
+[Open Chapter 10](chapters/10-spin-algebra.md). Compare the first singlet and the last singlet of the methylene calculation. Predict whether a spin eigenvalue fixes the number of determinants retained by the flip projector.
+
+```python
+for j in (1,5):
+    part = states[j][allowed]
+    print(j, np.vdot(part,part).real)
+```
+
+**Answer.** The saved weights are about 0.976 and 0.470. The projector restricts spatial substitutions as well as spin. A state can be a pure singlet with substantial amplitude outside the selected excitation space. Neither weight is an oscillator strength.
+
+### 11 · Which Fock block is stationary for a closed–open rotation?
+
+[Open Chapter 11](chapters/11-triplet-reference.md). On a doubly occupied to singly occupied pair the alpha occupations are both one. The beta occupations differ. Predict which channel survives before evaluating the slope for the deliberately rotated determinant.
+
+```python
+p,q = c[0],o[0]
+print(2*(f[:,p]-f[:,q])*F[:,p,q], slopes[p,q])
+```
+
+**Answer.** The alpha contribution is zero. The beta contribution gives the full slope. For an open–virtual rotation the roles interchange. The finite differences in the chapter test both statements away from the stationary point.
+
+### 12 · Can an energy match hide a density error?
+
+[Open Chapter 12](chapters/12-spin-flip-tda.md). Compare the exact and symmetrized AO contractions on the first computed target.
+
+```python
+x = Y[:,0]
+for sym in [False,True]:
+    y = direct(x,sym)
+    print(x@y-W[0],np.linalg.norm(y-W[0]*x))
+```
+
+**Answer.** The scalar error sees only the component parallel to the trial vector. The residual sees all components. The nonsymmetric transition density maps a hole to a particle. Its transpose describes a different process. A symmetric physical ground-state density does not justify symmetrizing this transition.
+
+### 13 · Does more spin quadrature repair a missing GGA channel?
+
+[Open Chapter 13](chapters/13-transverse-kernel.md). Keep just the density–density channel, then compare the first three eigenvalues to the complete PBE calculation.
+
+```python
+wrong = D + gga_product(scalar_only)
+print((np.linalg.eigvalsh(wrong)[:3]-np.linalg.eigvalsh(target)[:3])*27.211386)
+```
+
+**Answer.** Vanishing quadrature error cannot recover terms removed before integration. The scalar-only matrix differs by about 0.179 Eh in Frobenius norm even though the complete contraction agrees with Forge to numerical precision on this grid. Repeat with a larger spatial grid to isolate the other error source.
+
+### 14 · Why does a spin expectation of two fail to certify a triplet?
+
+[Open Chapter 14](chapters/14-mixed-reference.md). Use the two combinations obtained by flipping opposite high-spin determinants in the four-open-shell sector.
+
+```python
+eigenvalues = np.array([0.,2.,6.])
+mean = eigenvalues@weights
+print(mean, (eigenvalues**2)@weights-mean**2)
+```
+
+**Answer.** Both means equal two. The symmetric combination has singlet weight two thirds and quintet weight one third, giving variance eight. The other has unit triplet weight and zero variance. State labels based on the mean alone would miss this distinction.
+
+### 15 · Which native roots depend on CO–OV pairing?
+
+[Open Chapter 15](chapters/15-openqp-mrsf.md). Remove only the CO–OV couplings. Compare to the same native LiH singlet amplitudes.
+
+```python
+base,W,keep,P = mixed(data,cx,1)
+w,X = unpack(d)
+u = min(t for h,t in data[-1])
+co = np.array([data[-1][j][0]<u and data[-1][j][1]<=u+1 for j in keep])
+ov = np.array([data[-1][j][0]>=u and data[-1][j][1]>u+1 for j in keep])
+cross = np.outer(co,ov) | np.outer(ov,co)
+for M in (base+W,base+np.where(cross,0,W)):
+    print(np.linalg.norm(M@X[keep]-X[keep]*w,axis=0))
+```
+
+**Answer.** The change in the residual vector is exactly the negative omitted block applied to each eigenvector. Small errors on some roots can mean those roots barely sample the deleted couplings. The explicit seven-channel test covers the entire compact space.
+
+### 16 · Does symmetry catch a wrong basis transformation?
+
+[Open Chapter 16](chapters/16-nc-cv-mrsf.md). The final matrix called `broken` updates QQ while leaving PQ unchanged.
+
+```python
+print(np.linalg.norm(broken-broken.T))
+print(np.max(abs(np.linalg.eigvalsh(broken)-omega)))
+```
+
+**Answer.** The matrix is symmetric to roundoff yet its spectrum changes. The reference run differs by about 0.062 Eh. The correction and its parent must use the same basis on both indices. This tests the molecular control, independently of a production nc-CV-MRSF spectrum.
+
+### 17 · Which step looks best by accident?
+
+[Open Chapter 17](chapters/17-mrsf-gradients.md). Inspect the deviation of the analytic S₁ component from each central difference and the extrapolations.
+
+```python
+print(np.c_[steps,fd[:,1]-analytic[1]])
+print(richardson[:,1]-analytic[1])
+```
+
+**Answer.** At 0.01 bohr the S₁ central difference nearly coincides with the analytic value. The extrapolated sequence instead indicates an offset of about 0.000019 Eh per bohr. A single successful displacement can hide cancellation.
+
+### 18 · Is the smallest gap also stationary along the seam?
+
+[Open Chapter 18](chapters/18-state-tracking.md). Remove the component of the mean gradient along the gap gradient at the final structure.
+
+```python
+g0,g1 = path[-1][2]['grad'][1:3].reshape(2,-1)
+b = g1-g0
+b /= np.linalg.norm(b)
+mean = (g1+g0)/2
+print(np.linalg.norm(mean-b*(b@mean)))
+```
+
+**Answer.** The descent procedure only targets the energy difference. The quantity above removes one direction. A second independent coupling direction and a well-defined treatment of the degenerate subspace are needed to evaluate stationarity along the seam. The water vector belongs to another molecule and cannot provide that missing direction.
+
+### 19 · Which changes alter spacings and which shift every line?
+
+[Open Chapter 19](chapters/19-soc-xas.md). Remove the two-electron SOC contribution. Separately, switch the zero of the HCN core response.
+
+```python
+unshielded = np.linalg.eigvalsh(np.diag(diagonal)+one)
+print(np.ptp(unshielded[1:4]),np.ptp(z[1:4]))
+print(np.max(abs(np.diff(internal)-np.diff(separate))))
+```
+
+**Answer.** Removing an interaction changes the matrix and generally changes its splittings. Subtracting one constant from the same list of core energies leaves all spacings invariant. Orbital relaxation can change the spacings as well as the absolute positions.
+
 ## Papers and software
 
 - [Becke, 1988](https://doi.org/10.1103/PhysRevA.38.3098) derives the exchange correction used in B88.

@@ -8,6 +8,16 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "10": "Spin-resolved spectra of hydrogen and lithium hydride",
+    "11": "Open-shell subspace overlaps along ethylene torsion",
+    "12": "Spin content of the water response roots",
+    "13": "Convergence of transverse spin response and the effect of backward amplitudes",
+    "14": "Spin closure of the four open shells and water root energies",
+    "15": "Separate response and spin-pairing matrices for lithium hydride",
+    "16": "Signed changes to the triplet response matrix by spin block",
+    "17": "Numerical derivative errors on two water surfaces",
+    "18": "Energy surfaces and gaps along distorted ethylene scans",
+    "19": "Spin-orbit fine structure in water and core excitations of hydrogen cyanide",
     "03": "Spin densities along triplet oxygen and the effect of omitting the mixed gradient",
     "04": "Kinetic energy densities, iso-orbital indicator and r²SCAN interpolation",
     "05": "Exchange fraction against separation and exchange energy under screening",

@@ -119,3 +119,24 @@ The chapters link to [a fixed PySCF source snapshot](https://github.com/Dilawars
 For the Python side, follow [PySCF numerical integration](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/numint.py) through [the XC wrapper](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/libxc.py) and [the C bridge](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/lib/dft/libxc_itrf.c). The notebooks query the installed implementation and link to exact files in both source trees.
 
 For Libxc 7.1.2, look first at [the mathematical definitions](https://gitlab.com/libxc/libxc/-/tree/7.1.2/maple), then [the C records and evaluation routines](https://gitlab.com/libxc/libxc/-/tree/7.1.2/src). Chapter 05 traces a mixture and chapter 06 shows which part of VV10 is evaluated by PySCF. For response, keep the [PySCF TDDFT guide](https://pyscf.org/user/tddft.html) open. Chapter 09 uses the [coupled-cluster interface](https://pyscf.org/user/cc.html).
+
+## 10–12 · Spin algebra, open shells and spin-flip TDA
+
+- [Sherrill and Schaefer, configuration interaction](https://doi.org/10.1016/S0065-3276(08)60532-8) · `Sherrill_1999`. Read the determinant selection rules alongside the explicit creation and annihilation operators in 10.
+- [Pople and Nesbet, unrestricted orbitals](https://doi.org/10.1063/1.1740120) · Compare the two occupied subspaces in 11.
+- [Shao, Head-Gordon and Krylov, spin-flip TDDFT](https://doi.org/10.1063/1.1545679) · `Shao_2003`. Follow the construction of the target states from a high-spin determinant.
+- [Davidson, iterative diagonalization](https://doi.org/10.1016/0021-9991(75)90065-0) · `Davidson_1975`. Compare the correction equation with the residual history in 12.
+
+## 13–16 · Transverse response and spin completeness
+
+- [Li et al., multicollinear spin-flip TDDFT](https://doi.org/10.1021/acs.jctc.3c00059) · `Li_2023`. Work through the projected-spin quadrature before comparing [MCFun 0.3.0](https://pypi.org/project/mcfun/0.3.0/) and [PySCF-Forge 1.1.1](https://pypi.org/project/pyscf-forge/1.1.1/#files). In `pyscf/sftda` follow `numint2c_sftd.py`, `uhf_sf.get_ab_sf` and `uks_sf.CasidaTDDFT` in that order.
+- [Lee et al., the mixed-reference construction](https://doi.org/10.1063/1.5044202) · `Lee_2018`. Contrast the density average with coherent response combinations.
+- [Mironov et al., OpenQP](https://doi.org/10.1021/acs.jctc.4c01117) · `Mironov_2024`. Pair with the [versioned source guide and inputs](examples/openqp/README.md) and the [SF](https://open-quantum-platform.github.io/openqp-docs/workflows/sf-tddft/) and [MRSF](https://open-quantum-platform.github.io/openqp-docs/workflows/mrsf-tddft/) workflows.
+- [Lashkaripour, Mazaherifar and Choi, nc-CV-MRSF-TDDFT](https://doi.org/10.26434/chemrxiv.15012024/v1) · `Lashkaripour_2026`. This is a versioned ChemRxiv preprint. Compare Eqs. (1)–(10) and Table 1 with 16. The molecular control blocks check the algebra independently of the inherited response.
+
+## 17–19 · Derivatives, intersections and spectroscopy
+
+- [Lee et al., analytic MRSF gradients](https://doi.org/10.1063/1.5086895) · `Lee_2019Grad`. Identify the orbital relaxation terms before studying the water displacement.
+- [Lee et al., conical intersection benchmarks](https://doi.org/10.1021/acs.jpca.9b06142) · `Lee_2019CI`. Compare seam optimization with the constrained objective in 18.
+- [Komarov et al., relativistic MRSF](https://doi.org/10.1021/acs.jctc.2c01036) · `Komarov_2023`. Pay attention to the complex amplitudes and spin projections.
+- [Park et al., X-ray absorption](https://doi.org/10.1021/acs.jctc.2c00746) · `Park_2022`. Separate the effect of core-hole relaxation from changing the energy zero.

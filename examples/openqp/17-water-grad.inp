@@ -1,0 +1,28 @@
+[input]
+system=
+ O 0 0 0
+ H .79 .56 0
+ H -.76 .60 0
+basis=6-31g*
+functional=bhhlyp
+runtype=grad
+method=tdhf
+ispher=false
+[guess]
+type=huckel
+[scf]
+type=rohf
+multiplicity=3
+maxit=200
+conv=1e-9
+[tdhf]
+type=mrsf
+nstate=3
+multiplicity=1
+conv=1e-10
+zvconv=1e-9
+[dftgrid]
+rad_npts=110
+ang_npts=590
+[properties]
+grad=1,2

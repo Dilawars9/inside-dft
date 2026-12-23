@@ -1,0 +1,21 @@
+[input]
+system=
+ O 0 0 -0.041061554
+ H -0.533194329 0.533194329 -0.614469223
+ H 0.533194329 -0.533194329 -0.614469223
+basis=6-31g
+functional=bhhlyp
+runtype=energy
+method=tdhf
+ispher=false
+[guess]
+type=huckel
+[scf]
+type=rohf
+multiplicity=3
+maxit=200
+[tdhf]
+type=mrsf
+nstate=4
+multiplicity=3
+conv=1e-11

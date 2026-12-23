@@ -2,7 +2,7 @@
 
 **Electronic structure from equations to working code with PySCF and Libxc**
 
-Why can a calculation converge to an unstable state? Can a functional give a good hydrogen atom energy and still describe a stretched bond poorly? Explore five foundations and nine advanced chapters. Build PBE and B3LYP, derive spin and orbital-dependent potentials, predict excited states and test a functional of your own. Every chapter pairs a derivation with executable code, numerical checks and a worked investigation.
+Why can a calculation converge to an unstable state? Can a functional give a good hydrogen atom energy and still describe a stretched bond poorly? Explore five foundations and nineteen advanced chapters. Build PBE and B3LYP, derive spin and orbital-dependent potentials, predict excited states and test a functional of your own. Then follow a spin flip from determinant algebra to the OpenQP response solver, gradients and spectra. Every chapter pairs a derivation with executable code, numerical checks and a worked investigation.
 
 [Start with molecular linear algebra](chapters/P01-molecular-linear-algebra.md) · [Learning path](#learning-path) · [Run locally](#run-locally) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib)
 
@@ -33,6 +33,23 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | **07** · From the XC kernel to static polarizability | [Full chapter](chapters/07-xc-response.md) | [Notebook](notebooks/07-xc-response.ipynb) | [![Open 07 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/07-xc-response.ipynb) |
 | **08** · From transition densities to molecular spectra | [Full chapter](chapters/08-tddft.md) | [Notebook](notebooks/08-tddft.ipynb) | [![Open 08 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-tddft.ipynb) |
 | **09** · Design, fit and test a GGA | [Full chapter](chapters/09-functional-design.md) | [Notebook](notebooks/09-functional-design.ipynb) | [![Open 09 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-functional-design.ipynb) |
+
+### Spin-flip learning · Chapters 10–19
+
+**Start with [10](chapters/10-spin-algebra.md) for spin algebra, [12](chapters/12-spin-flip-tda.md) for a first SF calculation or [15](chapters/15-openqp-mrsf.md) for the OpenQP matrix.** Chapters 03, 07 and 08 provide the spin-DFT and response background. The notebooks include all molecular inputs. The [OpenQP source guide and input files](examples/openqp) are also available separately.
+
+| Chapter | Read on GitHub | See all outputs | Run |
+|---|---|---|---|
+| **10** · From determinants to spin eigenfunctions | [Full chapter](chapters/10-spin-algebra.md) | [Notebook](notebooks/10-spin-algebra.ipynb) | [![Open 10 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/10-spin-algebra.ipynb) |
+| **11** · Choosing and testing a high-spin reference | [Full chapter](chapters/11-triplet-reference.md) | [Notebook](notebooks/11-triplet-reference.ipynb) | [![Open 11 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/11-triplet-reference.ipynb) |
+| **12** · Collinear spin-flip TDA from molecular integrals | [Full chapter](chapters/12-spin-flip-tda.md) | [Notebook](notebooks/12-spin-flip-tda.ipynb) | [![Open 12 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/12-spin-flip-tda.ipynb) |
+| **13** · Noncollinear spin response and full SF-TDDFT | [Full chapter](chapters/13-transverse-kernel.md) | [Notebook](notebooks/13-transverse-kernel.ipynb) | [![Open 13 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/13-transverse-kernel.ipynb) |
+| **14** · How two triplets build a mixed reference | [Full chapter](chapters/14-mixed-reference.md) | [Notebook](notebooks/14-mixed-reference.ipynb) | [![Open 14 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/14-mixed-reference.ipynb) |
+| **15** · Rebuilding the OpenQP MRSF matrix | [Full chapter](chapters/15-openqp-mrsf.md) | [Notebook](notebooks/15-openqp-mrsf.ipynb) | [![Open 15 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/15-openqp-mrsf.ipynb) |
+| **16** · Spin-complete closed–virtual response with a noncollinear kernel | [Full chapter](chapters/16-nc-cv-mrsf.md) | [Notebook](notebooks/16-nc-cv-mrsf.ipynb) | [![Open 16 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/16-nc-cv-mrsf.ipynb) |
+| **17** · Relaxed MRSF gradients and the adjoint equation | [Full chapter](chapters/17-mrsf-gradients.md) | [Notebook](notebooks/17-mrsf-gradients.ipynb) | [![Open 17 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/17-mrsf-gradients.ipynb) |
+| **18** · Tracking states toward a conical intersection | [Full chapter](chapters/18-state-tracking.md) | [Notebook](notebooks/18-state-tracking.ipynb) | [![Open 18 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/18-state-tracking.ipynb) |
+| **19** · Spin–orbit coupling and core excitations | [Full chapter](chapters/19-soc-xas.md) | [Notebook](notebooks/19-soc-xas.ipynb) | [![Open 19 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/19-soc-xas.ipynb) |
 
 [Advanced study guide and worked problems](STUDY.md) · [Python PBE implementation](examples/pbe.py) · [Native Libxc example](examples/libxc_b3lyp_point.c)
 
@@ -104,6 +121,17 @@ The lowest calculated singlet of formaldehyde is dark. In [chapter 08](chapters/
 
 The plotted spectra are calculated vertical transitions. The fitted functional is an exercise in validation. Chapter 09 reports where its errors grow. See [the worked problems](STUDY.md#advanced-worked-problems) for one follow-up question per new chapter.
 
+## 10–19 · How does a spin flip change the accessible states?
+
+![Two distorted ethylene singlet energies and the gap along gradient steps](chapters/figures/18-state-tracking-1.png)
+
+- **10–11** · Resolve molecular FCI states by spin, quantify the space a single flip misses and test open-shell orbital gradients.
+- **12–13** · Rebuild SF-TDA in AO and MO form, implement Davidson, integrate the LSDA and PBE transverse kernels and compare TDA with full response.
+- **14–15** · Derive the mixed-reference combinations, then check the indexed matrix and all seven density channels against native OpenQP roots.
+- **16** · Work through the ten equations of the nc-CV-MRSF preprint. A projected LiH Hamiltonian tests the block assembly. Native nc-CV-MRSF energies remain outside this comparison.
+- **17–18** · Solve an adjoint system, check two gradients, approach a near-degeneracy and diagnose numerical coupling sensitivity. The path above does not establish a minimum on a crossing seam.
+- **19** · Rebuild a complex spin–orbit Hamiltonian and identify HCN core excitations in ordinary and relaxed references.
+
 ## Run locally
 
 A working knowledge of matrix multiplication, partial derivatives and molecular orbitals is helpful. Use a Python environment with PySCF wheels available. The commands below use a Unix shell.
@@ -116,6 +144,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
+
+For all 24 chapters use `python -m pip install -r requirements-spin.txt` instead of the base requirements command above. A fresh Python 3.12 environment is recommended. The new notebooks install their chemistry dependencies in Colab. Chapter 13 also reads the checksum-verified PySCF-Forge 1.1.1 source archive from PyPI. See its first section for offline setup. OpenQP creates temporary job files in isolated directories. Chapter 18 runs multiple gradient and displaced-geometry jobs and takes longer than a single energy calculation.
 
 Open `notebooks/P01-molecular-linear-algebra.ipynb` and run the cells in order. For just the PBE calculation, run `python examples/pbe.py`. The optional C exercise in lesson 2 looks for a C compiler and Libxc headers and libraries inside the PySCF installation. The Python exercises work independently of that build.
 
@@ -140,7 +170,7 @@ These are implementation checks at fixed geometries. Small basis sets and teachi
 | H₂O at the geometry in lesson 2 | B3LYP, Libxc 402 | −76.384945273916 |
 | Same H₂O | B3LYP with VWN5 | −76.347809486379 |
 
-The four calculations above use 6-31G, grid level 2 and real closed-shell RKS. The foundations give their own geometries, bases and spin settings. All saved runs use PySCF 2.15.0, Libxc 7.1.2 and SciPy 1.13.1. The foundations and 01–02 used NumPy 2.0.2. Chapters 03–09 used NumPy 1.26.4. Compare intermediate quantities with the tolerances in the notebooks. Last digits, orbital signs and iteration counts may vary.
+The four calculations above use 6-31G, grid level 2 and real closed-shell RKS. The foundations give their own geometries, bases and spin settings. All saved runs use PySCF 2.15.0 and Libxc 7.1.2. The original 14 used SciPy 1.13.1. Chapters 10–19 used NumPy 2.5.5 and SciPy 1.18.1 with OpenQP 1.2.1 or MCFun 0.3.0 where indicated. The foundations and 01–02 used NumPy 2.0.2. Chapters 03–09 used NumPy 1.26.4. Compare intermediate quantities with the tolerances in the notebooks. Last digits, orbital signs and iteration counts may vary.
 
 ### Additional numerical checks
 
@@ -155,6 +185,13 @@ Each value below is specific to the geometry, basis and numerical settings in it
 | 07 | CO PBE longitudinal polarizability | 15.92276 bohr³ |
 | 08 | Formaldehyde PBE0 lowest singlet, full response | 3.99347 eV |
 | 09 | Peroxide reduction absolute errors, 6-31G(d), parent → fitted | 6.47 → 8.00 kcal/mol |
+| 12 | Water SF/BHHLYP, 6-31G, first target spin expectation | 0.01725 |
+| 13 | CH₂ full LSDA response, magnitude of the spin rotation energy | below 10⁻⁸ Eh |
+| 15 | Largest absolute error of four reconstructed singlet roots on water | below 10⁻⁶ Eh |
+| 16 | LiH active-space electronic FCI control | −8.87337647 Eh |
+| 17 | Water S₀ derivative, first H x component | 0.019410 Eh/bohr |
+| 18 | Ethylene singlet gap after six steps | 0.00235 eV |
+| 19 | Water first triplet sublevel range | 0.26166 cm⁻¹ |
 
 ## Keep the chapters reproducible
 
@@ -164,7 +201,7 @@ Edit the notebooks first. The [chapter builder](tools/chapters.py) extracts the 
 python tools/chapters.py --check  # verify that saved notebooks and chapters agree
 python tools/chapters.py          # render the existing saved outputs
 python tools/chapters.py --run --only P03  # run one chapter and regenerate its Markdown
-python tools/chapters.py --run    # execute all fourteen notebooks and regenerate all chapters
+python tools/chapters.py --run    # execute all 24 notebooks and regenerate all chapters
 ```
 
-The `--run` option executes notebook code. Running all fourteen includes the optional C example. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.
+The `--run` option executes notebook code. Running all 24 includes the optional C example and the spin-flip dependencies. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.

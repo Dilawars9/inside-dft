@@ -1,0 +1,26 @@
+[input]
+system=
+ C -1.66993513000 0.15372492000 -1.54598035000
+ C -1.80794153000 -0.03860757000 -0.16020698000
+ H -2.66095678000 0.25722907000 -2.02903596000
+ H -1.28985040000 -0.75685246000 -2.04704287000
+ H -1.30963988000 0.65571183000 0.53960523000
+ H -2.38208430000 -0.79838133000 0.43085176000
+basis=6-31g
+functional=bhhlyp
+runtype=grad
+method=tdhf
+ispher=false
+[guess]
+type=huckel
+[scf]
+type=rohf
+multiplicity=3
+maxit=200
+[tdhf]
+type=mrsf
+nstate=4
+multiplicity=1
+conv=1e-9
+[properties]
+grad=1,2
