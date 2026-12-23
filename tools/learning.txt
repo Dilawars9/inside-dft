@@ -12,17 +12,17 @@ M09 | Gradients, Hessians and chain rules | M04 M08 | Transform the Hessian of w
 M10 | Tensor notation and contractions | M04 M05 | Transform LiH integrals and verify a spin-summed MP2 energy.
 
 # 02-quantum-mechanics | Quantum mechanics
-Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Start with Q01 or follow the background links for a mathematics refresher.
+Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Then vary a trial orbital, derive a molecular force and follow LiH⁺ from a Slater determinant to a complete Hamiltonian. Finish by recovering the density and energy of neutral LiH from its correlated wavefunction.
 Q01 | Wavefunctions and probability | M02 M07 M08 | Derive hydrogen probabilities and follow a wave packet across H₂⁺.
 Q02 | Hilbert spaces and bra–ket notation | Q01 M03 | Build a dual basis and compare orbital projections in HeH⁺.
 Q03 | Operators and observables | Q02 M04 | Measure energy, position uncertainty and axial response in H₂⁺.
 Q04 | Schrödinger equation | Q03 M09 | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings.
 Q05 | Angular momentum and spin | Q03 M10 | Resolve the p manifold, couple two spins and test triplet oxygen.
-Q06 | Variational principle | Q04 M05 | Optimize atomic trial functions.
-Q07 | Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve.
-Q08 | Antisymmetry and determinants | Q05 Q07 | Antisymmetrize three electrons.
-Q09 | Slater–Condon rules | Q08 | Explain exchange splitting.
-Q10 | Reduced density matrices | Q09 | Read natural occupations during dissociation.
+Q06 | Variational principle | Q04 M05 | Optimize H and He trial functions and enlarge the orbital space for H₂⁺.
+Q07 | Molecular Hamiltonian | Q06 | Derive two-centre H₂⁺ integrals and verify the force in a moving basis.
+Q08 | Antisymmetry and determinants | Q05 Q07 | Build a three-electron LiH⁺ determinant and integrate its exchange hole.
+Q09 | Slater–Condon rules | Q08 | Rebuild all 8,100 LiH⁺ Hamiltonian entries and isolate exchange splitting.
+Q10 | Reduced density matrices | Q09 | Recover both LiH density matrices and track natural occupations during dissociation.
 
 # 03-electronic-structure | Electronic structure
 Move from a finite orbital expansion to an electronic structure solver. If you can already explain why an overlap matrix appears, begin with P02 or P03.

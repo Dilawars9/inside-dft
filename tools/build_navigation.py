@@ -74,7 +74,9 @@ def documents():
              "## Choose a starting point"]
     routes = [
         ("Start with vectors", "M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 P01", "Recover the electron count of water."),
-        ("Learn quantum mechanics", "Q01 Q02 Q03 Q04 Q05 P02", "Follow probability, measurement, confinement and spin into many-electron states."),
+        ("Learn quantum mechanics", "Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 P01 P02", "Follow a wavefunction from probability and spin to a correlated molecular density."),
+        ("Calculate a bond force", "M05 Q06 Q07 Q04", "Vary the trial space at fixed geometry, then vary the geometry and keep the overlap derivative."),
+        ("Connect determinants to DFT", "Q05 Q08 Q09 Q10 P02 P05 01", "Build an antisymmetric state, recover the pair density and identify the information lost in the electron density."),
         ("Connect a state to a property", "M02 M07 Q01 Q02 Q03 07", "Use energy differences and transition integrals to calculate a response."),
         ("Compare isotopes", "M08 M09 Q04 P04", "Separate boundary errors, potential errors and nuclear mass effects."),
         ("Understand the basis", "M03 M05 M06 M07 P01", "Decide whether a small residual implies an accurate orbital."),
@@ -104,11 +106,16 @@ def documents():
                   ("Q02","Switch from overlapping orbital tests to perpendicular alternatives.","The state is fixed. Only the exclusive alternatives must sum to one."),
                   ("Q03","Vary relative phase at fixed energy populations.","The position distribution changes while the energy spread is fixed."),
                   ("Q04","Switch H₂ to D₂ at the same vibrational index.","The electronic potential and node count are unchanged. The level spacing changes."),
-                  ("Q05","Take the coupled-spin phase from 0° to 180°.","Total z projection remains zero while triplet becomes singlet.")]),
+                  ("Q05","Take the coupled-spin phase from 0° to 180°.","Total z projection remains zero while triplet becomes singlet."),
+                  ("Q06","Set the He exponent to 2, then to 1.6875.","The more diffuse orbital lowers the energy even though the nuclear charge stays fixed."),
+                  ("Q07","Move the protons through 2.49 bohr separation.","The nuclear and electronic forces cancel at the minimum of the two-function curve."),
+                  ("Q08","Move the fixed alpha electron from Li towards H.","The same-spin conditional density vanishes at the moving anchor. The integrated exchange hole stays at −1."),
+                  ("Q09","Choose a new ket, then lower the magnitude cutoff by raising p.","More weak couplings can appear. Triple substitutions remain zero at every threshold."),
+                  ("Q10","Compare LiH at 1.6 and 5.2 Å.","Two natural occupations approach one each. The trace stays at four.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
-              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes."]
+              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves."]
     for section in ["chapters", "notebooks"]:
         d = ROOT/section
         landing = [f"# {section.capitalize()}", "[Learning guide](../LEARNING.md) · [Home](../README.md)"]
@@ -136,7 +143,7 @@ def documents():
             if folder == "02-quantum-mechanics":
                 page += ["[Reusable quantum functions](../../src/insidedft/quantum/__init__.py) · "
                          "[Reference values](../../benchmarks/README.md) · "
-                         "[Run the five experiments](../../LEARNING.md#quantum-mechanics-experiments)"]
+                         "[Run the ten experiments](../../LEARNING.md#quantum-mechanics-experiments)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -150,7 +157,7 @@ def documents():
                + overview(ROOT) + "\n\n### Mathematical foundations\n\n" +
                table([r for r in groups[0][3] if r[0] in books], ROOT) +
                "\n\n### Quantum mechanics\n\n"
-               "[Five interactive experiments](LEARNING.md#quantum-mechanics-experiments) · "
+               "[Ten interactive experiments](LEARNING.md#quantum-mechanics-experiments) · "
                "[Quantum mechanics index](chapters/02-quantum-mechanics/README.md)\n\n" +
                table([r for r in groups[1][3] if r[0] in books], ROOT))
     yield readme, before+start+"\n"+summary+"\n"+end+after

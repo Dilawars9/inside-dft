@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "Q06": "Variational hydrogen and helium energies as the trial orbitals change size",
+    "Q07": "H₂⁺ energy curves and nuclear and electronic contributions to the bond force",
+    "Q08": "Conditional densities around a fixed alpha electron and the same-spin exchange hole in LiH⁺",
+    "Q09": "LiH⁺ Hamiltonian couplings and allowed substitutions from the selected determinant",
+    "Q10": "Natural occupations and correlation in LiH as the bond stretches",
     "Q01": "H₂⁺ wavefunction density along the bond and probability of finding the electron on the right",
     "Q02": "Nonorthogonal measurement directions and projection probabilities for HeH⁺",
     "Q03": "Energy outcomes and the spread of the H₂⁺ position distribution",

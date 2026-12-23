@@ -34,6 +34,16 @@ For a first reading use Griffiths and Schroeter, [Introduction to Quantum Mechan
 - **Q04** derives the [radial equation](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/d1dbe77bd49b6a2eab52401dba351f64_MIT8_04S16_LecNotes20_21.pdf) and uses mass ratios and unit conversions from SciPy. See [CODATA 2022](https://doi.org/10.1063/5.0279860) (`Mohr_2025`) and compare the harmonic prediction with the ground-state row of [NIST hydrogen](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000) (`NIST_H2`).
 - **Q05** uses the ground-state term and 1.20752 Å equilibrium distance in [NIST oxygen](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000) (`NIST_O2`). Read the [MIT angular momentum notes](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/e765f050b2fd50a9d87d2ae801e9c52f_MIT8_05F13_Chap_09.pdf) and inspect the [ROHF source](https://pyscf.org/_modules/pyscf/scf/rohf.html) before interpreting orbital projections and total spin.
 
+## Q06–Q10 · From trial functions to the pair density
+
+Read the [derivations](chapters/02-quantum-mechanics/README.md) alongside the [NumPy functions](src/insidedft/quantum/__init__.py). In Q08–Q10 keep a separate record of spin projection, determinant order and tensor index order.
+
+- **Q06** uses [MIT 5.61 on helium](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/a851bf63608742b9982e5866130276aa_DpNZ70Uam0M.pdf). Check which terms scale linearly with the exponent and which scale quadratically before optimizing.
+- **Q07** starts with [Born and Oppenheimer](https://doi.org/10.1002/andp.19273892002) (`Born_Oppenheimer_1927`). Compare the nuclear kinetic terms left out of the clamped calculation with the overlap derivative retained by [PySCF's gradient implementation](https://pyscf.org/_modules/pyscf/grad/rhf.html).
+- **Q08** connects [Slater's determinants](https://doi.org/10.1103/PhysRev.34.1293) (`Slater_1929`) to the spin blocks of [PySCF's ROHF density](https://pyscf.org/_modules/pyscf/scf/rohf.html). Derive the same-spin conditional density before integrating the hole.
+- **Q09** pairs the [configuration interaction review by Sherrill and Schaefer](https://doi.org/10.1016/S0065-3276%2808%2960532-8) with [PySCF's string enumeration](https://pyscf.org/_modules/pyscf/fci/cistring.html). Match one column of the Hamiltonian in a common determinant order before comparing spectra.
+- **Q10** uses [Löwdin's density matrices and natural spin orbitals](https://doi.org/10.1103/PhysRev.97.1474) (`Lowdin_1955`). Distinguish individual spin orbitals from the spin-summed spatial occupations in the [PySCF FCI solver](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html#make_rdm12).
+
 ## P01 and P02 · Orbitals and many-electron states
 
 Use the first paper for the metric transformation and the book for determinant algebra, basis transformations and density matrices.

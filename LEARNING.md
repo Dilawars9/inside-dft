@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**39 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**44 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
@@ -11,8 +11,16 @@
 Recover the electron count of water.
 
 **Learn quantum mechanics**<br>
-[Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) → [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [P02](chapters/P02-electrons-and-correlation.md)<br>
-Follow probability, measurement, confinement and spin into many-electron states.
+[Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) → [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) → [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) → [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) → [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) → [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) → [P01](chapters/P01-molecular-linear-algebra.md) → [P02](chapters/P02-electrons-and-correlation.md)<br>
+Follow a wavefunction from probability and spin to a correlated molecular density.
+
+**Calculate a bond force**<br>
+[M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) → [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) → [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md)<br>
+Vary the trial space at fixed geometry, then vary the geometry and keep the overlap derivative.
+
+**Connect determinants to DFT**<br>
+[Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) → [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) → [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) → [P02](chapters/P02-electrons-and-correlation.md) → [P05](chapters/P05-foundations-of-dft.md) → [01](chapters/01-density-to-pbe.md)<br>
+Build an antisymmetric state, recover the pair density and identify the information lost in the electron density.
 
 **Connect a state to a property**<br>
 [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [07](chapters/07-xc-response.md)<br>
@@ -77,13 +85,18 @@ Use the controls after running each notebook. Write down a prediction before mov
 | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | Vary relative phase at fixed energy populations. | The position distribution changes while the energy spread is fixed. |
 | [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | Switch H₂ to D₂ at the same vibrational index. | The electronic potential and node count are unchanged. The level spacing changes. |
 | [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | Take the coupled-spin phase from 0° to 180°. | Total z projection remains zero while triplet becomes singlet. |
+| [Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) | Set the He exponent to 2, then to 1.6875. | The more diffuse orbital lowers the energy even though the nuclear charge stays fixed. |
+| [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | Move the protons through 2.49 bohr separation. | The nuclear and electronic forces cancel at the minimum of the two-function curve. |
+| [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | Move the fixed alpha electron from Li towards H. | The same-spin conditional density vanishes at the moving anchor. The integrated exchange hole stays at −1. |
+| [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | Choose a new ket, then lower the magnitude cutoff by raising p. | More weak couplings can appear. Triple substitutions remain zero at every threshold. |
+| [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Compare LiH at 1.6 and 5.2 Å. | Two natural occupations approach one each. The trace stays at four. |
 
 ## Find a subject
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
-| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 5 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 10 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
 | 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
@@ -93,7 +106,7 @@ Use the controls after running each notebook. Write down a prediction before mov
 | 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
-Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes.
+Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves.
 
 ## 01 · Mathematical foundations
 
@@ -114,7 +127,7 @@ Build the algebra behind a molecular calculation. Start with arithmetic, angles 
 
 ## 02 · Quantum mechanics
 
-Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Start with Q01 or follow the background links for a mathematics refresher.
+Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Then vary a trial orbital, derive a molecular force and follow LiH⁺ from a Slater determinant to a complete Hamiltonian. Finish by recovering the density and energy of neutral LiH from its correlated wavefunction.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
@@ -123,11 +136,11 @@ Follow one electron from position probabilities to energy measurements. Build a 
 | [Q03 · Operators and observables](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Measure energy, position uncertainty and axial response in H₂⁺. | [View](notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) |
 | [Q04 · Schrödinger equation](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings. | [View](notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) |
 | [Q05 · Angular momentum and spin](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | Resolve the p manifold, couple two spins and test triplet oxygen. | [View](notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) |
-| Q06 · Variational principle | [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize atomic trial functions. | Planned |
-| Q07 · Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve. | Planned |
-| Q08 · Antisymmetry and determinants | [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) Q07 | Antisymmetrize three electrons. | Planned |
-| Q09 · Slater–Condon rules | Q08 | Explain exchange splitting. | Planned |
-| Q10 · Reduced density matrices | Q09 | Read natural occupations during dissociation. | Planned |
+| [Q06 · Variational principle](chapters/02-quantum-mechanics/Q06-variational-principle.md) | [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize H and He trial functions and enlarge the orbital space for H₂⁺. | [View](notebooks/02-quantum-mechanics/Q06-variational-principle.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q06-variational-principle.ipynb) |
+| [Q07 · Molecular Hamiltonian](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | [Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) | Derive two-centre H₂⁺ integrals and verify the force in a moving basis. | [View](notebooks/02-quantum-mechanics/Q07-molecular-hamiltonian.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q07-molecular-hamiltonian.ipynb) |
+| [Q08 · Antisymmetry and determinants](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | Build a three-electron LiH⁺ determinant and integrate its exchange hole. | [View](notebooks/02-quantum-mechanics/Q08-antisymmetry-and-determinants.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q08-antisymmetry-and-determinants.ipynb) |
+| [Q09 · Slater–Condon rules](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | Rebuild all 8,100 LiH⁺ Hamiltonian entries and isolate exchange splitting. | [View](notebooks/02-quantum-mechanics/Q09-slater-condon-rules.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q09-slater-condon-rules.ipynb) |
+| [Q10 · Reduced density matrices](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | Recover both LiH density matrices and track natural occupations during dissociation. | [View](notebooks/02-quantum-mechanics/Q10-reduced-density-matrices.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q10-reduced-density-matrices.ipynb) |
 
 ## 03 · Electronic structure
 
@@ -147,7 +160,7 @@ Understand what an exact density functional would have to reproduce. Read P05 an
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| T01 · From wavefunction to density | [P02](chapters/P02-electrons-and-correlation.md) Q10 | Contract an FCI density matrix. | Planned |
+| T01 · From wavefunction to density | [P02](chapters/P02-electrons-and-correlation.md) [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Contract an FCI density matrix. | Planned |
 | T02 · Functional derivatives | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) [P05](chapters/P05-foundations-of-dft.md) | Verify a potential with a density perturbation. | Planned |
 | T03 · Hohenberg–Kohn theorems | T01 | Compare external potentials. | Planned |
 | T04 · Levy–Lieb formulation | T03 | Set up a finite constrained search. | Planned |

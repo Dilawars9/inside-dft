@@ -17,12 +17,12 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
 
 <!-- learning:start -->
-**39 chapters available · 68 in the full learning plan**
+**44 chapters available · 68 in the full learning plan**
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
-| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 5 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 10 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
 | 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
@@ -49,7 +49,7 @@ Read the **full chapter** for the equations, code, results and plots in one page
 
 ### Quantum mechanics
 
-[Five interactive experiments](LEARNING.md#quantum-mechanics-experiments) · [Quantum mechanics index](chapters/02-quantum-mechanics/README.md)
+[Ten interactive experiments](LEARNING.md#quantum-mechanics-experiments) · [Quantum mechanics index](chapters/02-quantum-mechanics/README.md)
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
@@ -58,6 +58,11 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | [Q03 · Operators and observables](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Measure energy, position uncertainty and axial response in H₂⁺. | [View](notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) |
 | [Q04 · Schrödinger equation](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings. | [View](notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) |
 | [Q05 · Angular momentum and spin](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | Resolve the p manifold, couple two spins and test triplet oxygen. | [View](notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) |
+| [Q06 · Variational principle](chapters/02-quantum-mechanics/Q06-variational-principle.md) | [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize H and He trial functions and enlarge the orbital space for H₂⁺. | [View](notebooks/02-quantum-mechanics/Q06-variational-principle.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q06-variational-principle.ipynb) |
+| [Q07 · Molecular Hamiltonian](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | [Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) | Derive two-centre H₂⁺ integrals and verify the force in a moving basis. | [View](notebooks/02-quantum-mechanics/Q07-molecular-hamiltonian.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q07-molecular-hamiltonian.ipynb) |
+| [Q08 · Antisymmetry and determinants](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | Build a three-electron LiH⁺ determinant and integrate its exchange hole. | [View](notebooks/02-quantum-mechanics/Q08-antisymmetry-and-determinants.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q08-antisymmetry-and-determinants.ipynb) |
+| [Q09 · Slater–Condon rules](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | Rebuild all 8,100 LiH⁺ Hamiltonian entries and isolate exchange splitting. | [View](notebooks/02-quantum-mechanics/Q09-slater-condon-rules.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q09-slater-condon-rules.ipynb) |
+| [Q10 · Reduced density matrices](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | Recover both LiH density matrices and track natural occupations during dissociation. | [View](notebooks/02-quantum-mechanics/Q10-reduced-density-matrices.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q10-reduced-density-matrices.ipynb) |
 <!-- learning:end -->
 
 [Reusable Python](src/insidedft/README.md) · [Geometries](molecules/README.md) · [Benchmarks](benchmarks/README.md) · [Examples](examples/README.md) · [Research questions](research/README.md)
@@ -205,7 +210,7 @@ For the reusable functions run `python -m pip install -e .`. The notebooks inclu
 
 ## Reference calculations
 
-[Mathematical foundations checks](benchmarks/README.md) collect five numerical predictions and explain how to reproduce them.
+The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10 and Q01–Q10.
 
 These are implementation checks at fixed geometries. Small basis sets and teaching grids make the examples practical on a CPU. Test basis convergence, the electronic state and the physical model before using them for a scientific prediction.
 

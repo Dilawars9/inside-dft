@@ -24,5 +24,12 @@ Run `python tools/chapters.py --run --only M Q` in a clean checkout to reproduce
 | Q04 · Hydrogen, 60 bohr wall and 0.02 bohr step | Discrete 1s energy in Eh | −0.49995001 | 1e-7 |
 | Q04 · H₂ and D₂ on one RHF/cc-pVDZ curve | First vibrational intervals in cm⁻¹ | 4377.66 and 3138.58 | 0.1 |
 | Q05 · O₂, 1.20752 Å, ROHF/cc-pVDZ | Open-shell axial projections in units of ℏ | −1 and +1 | 1e-6 |
+| Q06 · Helium, single product of screened 1s orbitals | Minimum energy in Eh at exponent 27/16 | −2.84765625 | 1e-9 |
+| Q07 · H₂⁺, two unscaled Slater 1s functions | Minimizing separation in bohr | 2.49283041 | 1e-6 |
+| Q07 · H₂⁺, cc-pVDZ at 2 bohr | Energy derivative in Eh per bohr | 0.00220297 | 1e-6 |
+| Q08 · LiH⁺, ROHF/STO-3G at 1.60 Å | Integral of the same-spin exchange hole | −1 | 1e-5 |
+| Q09 · LiH⁺, full CI/STO-3G at 1.60 Å | Total energy in Eh | −7.61415650 | 1e-7 |
+| Q10 · LiH, full CI/STO-3G at 1.60 Å | Total energy in Eh | −7.88232438 | 1e-7 |
+| Q10 · LiH, full CI/STO-3G at 5.20 Å | Second and third natural occupations in descending order | 1.036196 and 0.963689 | 1e-5 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

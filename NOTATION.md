@@ -53,3 +53,8 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - Q03 uses $\Delta A$ for a standard deviation and $[A,B]=AB-BA$ for a commutator. Position squared is component zz of `int1e_rr`.
 - Q04 uses $u(r)=rR_\ell(r)$ for the reduced radial wavefunction. Here $R$ can also denote the internuclear distance when the independent variable describes nuclear motion.
 - Q05 uses $S$ for spin and $G$ for the oxygen AO overlap. Matrices use descending magnetic quantum number. The two-spin product order is $\alpha\alpha,\alpha\beta,\beta\alpha,\beta\beta$. The PySCF input `spin` is the alpha electron count minus the beta count.
+- Q06 uses $a$ for a Gaussian exponent in bohr$^{-2}$ and $\zeta$ for an exponential orbital parameter in bohr$^{-1}$. The helium nuclear charge stays at $Z=2$ while $\zeta$ varies.
+- Q07 uses $S$ for the scalar overlap of two hydrogen orbitals in the analytic example and for a matrix in the Gaussian example. $U(R)$ includes nuclear repulsion. The force conjugate to increasing separation is $-dU/dR$.
+- Q08 uses $x=(\mathbf r,\sigma)$ for a combined electron coordinate. Rows of the Slater matrix label electrons. Columns label occupied spin orbitals.
+- Q09 orders spin orbitals with all alpha indices before beta indices. The tensor $g_{pqrs}=\langle pq\Vert rs\rangle$ uses antisymmetrized spin-orbital integrals. CI array rows label alpha strings and columns label beta strings.
+- Q10 uses orthonormal spatial orbitals. With $E_{pq}=\sum_\sigma a^\dagger_{p\sigma}a_{q\sigma}$, the first array is $D_{pq}=\langle E_{qp}\rangle$. The second is $G_{pqrs}=\langle E_{pq}E_{rs}\rangle-\delta_{qr}D_{sp}$ and contracts with unmodified chemists’ integrals $(pq|rs)$. Its trace counts ordered pairs.

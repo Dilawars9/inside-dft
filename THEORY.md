@@ -140,3 +140,38 @@ $$
 [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) changes to a sampled radial representation. For grid spacing $h$, the metric for reduced radial function samples is $hI$. A Euclidean-normalized eigenvector must be divided by $\sqrt h$. Vary the spacing and the outer wall separately.
 
 [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) changes to a spin product basis. In the two-spin-½ space, the only eigenvalues of total spin squared are 0 and 2 in atomic units. The corresponding triplet and singlet projectors are $S^2/2$ and $I-S^2/2$. Additional spin sectors require a new spectral decomposition.
+
+## From a trial orbital to a correlated density
+
+[Q06](chapters/02-quantum-mechanics/Q06-variational-principle.md) minimizes the Rayleigh quotient in a linearly independent basis. For a normalized, isolated stationary root, [Q07](chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) differentiates the generalized eigenproblem with respect to a nuclear distance $R$. Left multiplication by $c^\dagger$ cancels the terms containing $c'$ since $c^\dagger H=\epsilon c^\dagger S$.
+
+$$
+Hc=\epsilon Sc,\qquad c^\dagger Sc=1,\qquad
+\frac{dU}{dR}=c^\dagger(H'-\epsilon S')c+V_{NN}'.
+$$
+
+Here $H$ is the one-electron Hamiltonian of H₂⁺. The primes include changes of the basis functions. Negate this derivative for the bond force. Adding the nuclear term twice or dropping the overlap term will spoil the comparison with a central difference.
+
+[Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) takes a different step. It forms a normalized antisymmetric product of orthonormal spin orbitals. Let $x$ denote position and spin. For one determinant with occupied kernel $\gamma(x,y)$ the ordered pair density factorizes.
+
+$$
+P(x,y)=\gamma(x,x)\gamma(y,y)-|\gamma(x,y)|^2,\qquad
+\int |\gamma(x,y)|^2\,dy=\gamma(x,x).
+$$
+
+Dividing by the density at the fixed electron and subtracting the unconditional density leaves a hole integrating to $-1$. For a superposition of determinants the pair density generally requires additional information. [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) constructs the Hamiltonian connecting determinants by at most two substitutions. [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) contracts the resulting state into $D$ and $G$.
+
+$$
+D_{pq}=\langle E_{qp}\rangle,\qquad
+G_{pqrs}=\langle E_{pq}E_{rs}\rangle-\delta_{qr}D_{sp},\qquad
+\sum_r G_{pqrr}=(N-1)D_{qp}.
+$$
+
+For spin-summed substitutions $E_{pq}$ and chemists' integrals, the energy in this orthonormal spatial basis is
+
+$$
+E=\sum_{pq}h_{pq}D_{qp}
++\frac12\sum_{pqrs}(pq|rs)G_{pqrs}+V_{NN}.
+$$
+
+The one-particle density fixes the first sum. Q10 changes a relative sign between double occupations to change the second sum while preserving the first. In [P05](chapters/P05-foundations-of-dft.md), ask how minimizing over states with a prescribed density changes this question.

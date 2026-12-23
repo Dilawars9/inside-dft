@@ -42,9 +42,9 @@ np.testing.assert_allclose(C.T@S@C,np.eye(2),atol=1e-12)
 np.testing.assert_allclose(H@C,(S@C)*eps,atol=1e-12)
 ```
 
-## Q01–Q05 · Quantum mechanics
+## Q01–Q10 · Quantum mechanics
 
-The [quantum module](quantum/__init__.py) contains the same five functions as the [standalone notebooks](../../notebooks/02-quantum-mechanics/README.md). They require NumPy. The molecular examples also use PySCF and SciPy.
+The [quantum module](quantum/__init__.py) contains the same ten functions as the [standalone notebooks](../../notebooks/02-quantum-mechanics/README.md). They require NumPy. The molecular examples also use PySCF and SciPy.
 
 ```python
 import numpy as np
@@ -63,3 +63,23 @@ np.testing.assert_allclose(x@y-y@x, 1j*z)
 | `spectral_moments(values, amplitudes)` | Discrete values and one normalized vector of amplitudes | Mean and standard deviation |
 | `radial_diagonals(r, potential, mass, ell)` | Equally spaced interior radii in bohr, energy in hartree, mass in electron masses | Main and adjacent diagonals with zero Dirichlet endpoints |
 | `angular_momentum(j)` | Nonnegative integer or half-integer | Three generators in descending m order with ℏ = 1 |
+| `gaussian_hydrogen(exponents, charge)` | Positive exponents in inverse bohr squared, nuclear charge in atomic units | Overlap and one-electron matrices of concentric normalized s Gaussians |
+| `h2plus_1s(distance)` | Positive separation in bohr | Overlap, diagonal and off-diagonal electronic matrix elements for two hydrogen 1s functions |
+| `slater_amplitude(values)` | Rows are electron coordinates, columns are orthonormal spin orbitals | Antisymmetric amplitude including the factorial normalization |
+| `slater_condon(bra, ket, h, g)` | Sorted occupation tuples, spin-orbital one-body matrix and antisymmetrized physicists’ integrals | Electronic Hamiltonian entry in the specified determinant phases |
+| `ci_rdms(ci, n, electrons)` | Normalized CI array in PySCF string order, spatial orbital count and (alpha, beta) populations | Spin-summed one- and two-particle matrices in the Q10 convention |
+
+For a minimal check, put two electrons in a superposition of doubly occupied orbitals. The relative phase changes the pair transfer amplitude while leaving both occupations fixed.
+
+```python
+import numpy as np
+from insidedft.quantum import ci_rdms
+
+for sign in (1, -1):
+    ci = np.diag([1., sign]) / np.sqrt(2)
+    D, G = ci_rdms(ci, 2, (1, 1))
+    np.testing.assert_allclose(D, np.eye(2))
+    print(sign, G[0,1,0,1])  # +1 or -1
+```
+
+Use these functions for small systems. The explicit permutation sum takes factorial time. The CI calculation stores one vector per ordered spatial orbital pair.

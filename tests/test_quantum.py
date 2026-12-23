@@ -1,4 +1,4 @@
-"""Q01–Q05. Independent analytical checks and parity with the teaching copies."""
+"""Q01–Q10. Independent analytical checks and parity with the teaching copies."""
 import inspect
 import json
 from pathlib import Path
@@ -64,9 +64,70 @@ class QuantumTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             qm.angular_momentum(.75)
 
+    def test_hydrogen_scaling(self):
+        a = 8/(9*np.pi)
+        S,H = qm.gaussian_hydrogen([a,2*a])
+        np.testing.assert_allclose(S.diagonal(),1)
+        self.assertAlmostEqual(H[0,0],-4/(3*np.pi))
+        # Rescale every length by 1/Z in the whole basis.
+        S2,H2 = qm.gaussian_hydrogen([4*a,8*a],charge=2.)
+        np.testing.assert_allclose(S2,S)
+        np.testing.assert_allclose(H2,4*H)
+        with self.assertRaises(ValueError):
+            qm.gaussian_hydrogen([a,0.])
+
+    def test_h2plus_curve(self):
+        S,A,B = qm.h2plus_1s([2.49283041,60.])
+        U = (A+B)/(1+S)+1/np.array([2.49283041,60.])
+        np.testing.assert_allclose(U,[-.56483099237,-.5],atol=1e-10,rtol=0)
+        with self.assertRaises(ValueError):
+            qm.h2plus_1s(0.)
+
+    def test_slater_exchange(self):
+        M = np.array([[1,2j,0],[.7,-.1,.8j],[2,-1j,1]])
+        value = np.linalg.det(M)/np.sqrt(6)
+        self.assertAlmostEqual(qm.slater_amplitude(M),value)
+        self.assertAlmostEqual(qm.slater_amplitude(M[[1,0,2]]),-value)
+        self.assertAlmostEqual(qm.slater_amplitude(M[[1,1,2]]),0.)
+
+    def test_signed_substitutions(self):
+        h,g = np.zeros((6,6)),np.zeros((6,)*4)
+        h[0,2],g[0,1,2,1],g[0,4,2,5] = 2.,3.,7.
+        bra = (0,1,4)
+        self.assertEqual(qm.slater_condon(bra,(1,2,4),h,g),-5.)
+        self.assertEqual(qm.slater_condon(bra,(1,2,5),h,g),-7.)
+        self.assertEqual(qm.slater_condon(bra,(2,3,5),h,g),0.)
+        with self.assertRaises(ValueError):
+            qm.slater_condon(bra,(2,1,4),h,g)
+
+    def test_complex_pair_density(self):
+        # One alpha and one beta. Trace out each spin directly in the CI table.
+        c = np.array([[0,2,1j],[1,1j,1],[3j,0,1]])
+        c = c/np.linalg.norm(c)
+        D,G = qm.ci_rdms(c,3,(1,1))
+        one = c@c.conj().T+c.T@c.conj()
+        pair = (np.einsum("pr,qs->pqrs",c.conj(),c)
+                +np.einsum("rp,sq->pqrs",c.conj(),c))
+        np.testing.assert_allclose(D,one,atol=1e-14)
+        np.testing.assert_allclose(G,pair,atol=1e-14)
+        np.testing.assert_allclose(np.einsum("pqrr->pq",G),D.T,atol=1e-14)
+
+    def test_three_electron_exchange(self):
+        # Mix alpha strings 011 and 110, with one beta electron in orbital 0.
+        # The occupied middle alpha orbital gives the replacement a minus sign.
+        c = np.zeros((3,3))
+        c[[0,2],0] = 1/np.sqrt(2)
+        D,G = qm.ci_rdms(c,3,(2,1))
+        np.testing.assert_allclose(D,[[1.5,0,-.5],[0,1,0],[-.5,0,.5]],atol=1e-14)
+        np.testing.assert_allclose(np.einsum("pqrr->pq",G),2*D.T,atol=1e-14)
+        self.assertAlmostEqual(np.einsum("pprr->",G),6)
+        with self.assertRaises(ValueError):
+            qm.ci_rdms(c*2,3,(2,1))
+
     def test_sources_and_titles(self):
         funcs = [qm.two_state,qm.metric_projector,qm.spectral_moments,
-                 qm.radial_diagonals,qm.angular_momentum]
+                 qm.radial_diagonals,qm.angular_momentum,qm.gaussian_hydrogen,
+                 qm.h2plus_1s,qm.slater_amplitude,qm.slater_condon,qm.ci_rdms]
         for number,fn in enumerate(funcs,1):
             book, = (root/"notebooks").rglob(f"Q{number:02}-*.ipynb")
             cells = json.loads(book.read_text())["cells"]

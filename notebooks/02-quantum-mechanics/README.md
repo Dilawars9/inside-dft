@@ -2,7 +2,7 @@
 
 [← Previous subject](../01-mathematical-foundations/README.md) · [All subjects](../README.md) · [Learning guide](../../LEARNING.md) · [Theory](../../THEORY.md) · [References](../../REFERENCES.md) · [Next subject →](../03-electronic-structure/README.md)
 
-Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Start with Q01 or follow the background links for a mathematics refresher.
+Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Then vary a trial orbital, derive a molecular force and follow LiH⁺ from a Slater determinant to a complete Hamiltonian. Finish by recovering the density and energy of neutral LiH from its correlated wavefunction.
 
 Open a chapter for the full derivation, View for saved outputs, or Colab to run it.
 
@@ -13,13 +13,10 @@ Open a chapter for the full derivation, View for saved outputs, or Colab to run 
 | [Q03 · Operators and observables](../../chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | [Q02](../../chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) [M04](../../chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Measure energy, position uncertainty and axial response in H₂⁺. | [View](Q03-operators-and-observables.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) |
 | [Q04 · Schrödinger equation](../../chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | [Q03](../../chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M09](../../chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings. | [View](Q04-schrodinger-equation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) |
 | [Q05 · Angular momentum and spin](../../chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | [Q03](../../chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M10](../../chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | Resolve the p manifold, couple two spins and test triplet oxygen. | [View](Q05-angular-momentum-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) |
+| [Q06 · Variational principle](../../chapters/02-quantum-mechanics/Q06-variational-principle.md) | [Q04](../../chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) [M05](../../chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize H and He trial functions and enlarge the orbital space for H₂⁺. | [View](Q06-variational-principle.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q06-variational-principle.ipynb) |
+| [Q07 · Molecular Hamiltonian](../../chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | [Q06](../../chapters/02-quantum-mechanics/Q06-variational-principle.md) | Derive two-centre H₂⁺ integrals and verify the force in a moving basis. | [View](Q07-molecular-hamiltonian.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q07-molecular-hamiltonian.ipynb) |
+| [Q08 · Antisymmetry and determinants](../../chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | [Q05](../../chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) [Q07](../../chapters/02-quantum-mechanics/Q07-molecular-hamiltonian.md) | Build a three-electron LiH⁺ determinant and integrate its exchange hole. | [View](Q08-antisymmetry-and-determinants.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q08-antisymmetry-and-determinants.ipynb) |
+| [Q09 · Slater–Condon rules](../../chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | [Q08](../../chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) | Rebuild all 8,100 LiH⁺ Hamiltonian entries and isolate exchange splitting. | [View](Q09-slater-condon-rules.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q09-slater-condon-rules.ipynb) |
+| [Q10 · Reduced density matrices](../../chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | [Q09](../../chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | Recover both LiH density matrices and track natural occupations during dissociation. | [View](Q10-reduced-density-matrices.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q10-reduced-density-matrices.ipynb) |
 
-[Reusable quantum functions](../../src/insidedft/quantum/__init__.py) · [Reference values](../../benchmarks/README.md) · [Run the five experiments](../../LEARNING.md#quantum-mechanics-experiments)
-
-## Planned
-
-- Q06 · Variational principle
-- Q07 · Molecular Hamiltonian
-- Q08 · Antisymmetry and determinants
-- Q09 · Slater–Condon rules
-- Q10 · Reduced density matrices
+[Reusable quantum functions](../../src/insidedft/quantum/__init__.py) · [Reference values](../../benchmarks/README.md) · [Run the ten experiments](../../LEARNING.md#quantum-mechanics-experiments)
