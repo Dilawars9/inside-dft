@@ -2,7 +2,17 @@
 
 [Learning path](README.md#learning-path) · [Download BibTeX](https://raw.githubusercontent.com/Dilawars9/inside-dft/main/REFERENCES.bib) · [View bibliography](REFERENCES.bib)
 
-Choose a section by the question you are working on. Each linked title resolves through its DOI. Citation keys match the UTF-8 BibTeX file. Bibliographic metadata was retrieved from Crossref and normalized for this project.
+Choose a section by the question you are working on. The references include books, experimental data, lecture notes and articles. Citation keys match the UTF-8 BibTeX file. The original article records use Crossref metadata.
+
+## M01–M05 · Mathematical foundations
+
+[Read the series](chapters/01-mathematical-foundations/README.md) · [Equation guide](THEORY.md) · [Notation](NOTATION.md)
+
+- **M01 and M04** use the equilibrium O–H distance and angle in [NIST CCCBDB, water](https://cccbdb.nist.gov/exp2x.asp?casno=7732185) (`NIST_Water`). Check the H–H distance against the other two observables.
+- **M01 and M03** apply the least-squares projection argument in [Strang, MIT 18.06 lecture 16](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/) (`Strang_2010`). Replace Cartesian coordinates by overlap integrals to see the same normal equations.
+- **M02 and M04** use [Szabo and Ostlund, Modern Quantum Chemistry](https://store.doverpublications.com/products/9780486691862) (`Szabo_1996`) for complex inner products and one-electron expectation values. Continue to `Helgaker_2000` for basis and orbital transformations.
+- **M03** compares contracted hydrogen bases. Inspect the primitives with the [Basis Set Exchange](https://www.basissetexchange.org/) and read the [database paper](https://doi.org/10.1021/acs.jcim.9b00725) (`Pritchard_2019`).
+- **M05** follows the secular problem from ethylene to benzene. Compare the ring eigenvectors with [MIT 5.61, lecture 26](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/0d3d7427e4180c2e1b59bb0c09827092_MIT5_61F17_lec26.pdf) (`MIT_Huckel`). The RHF spectrum is an independent computation at a specified ideal geometry.
 
 ## P01 and P02 · Orbitals and many-electron states
 

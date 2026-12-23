@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "M01": "Water bond vectors and nuclear repulsion along a fixed-length bend",
+    "M02": "Relative phase, interference density and one-electron energy in hydrogen",
+    "M03": "Small-basis projections and residuals for the hydrogen molecule",
+    "M04": "Rotating water in space and redistributing its orbital dipoles",
+    "M05": "Benzene pi levels, orbital amplitudes and bond orders",
     "10": "Spin-resolved spectra of hydrogen and lithium hydride",
     "11": "Open-shell subspace overlaps along ethylene torsion",
     "12": "Spin content of the water response roots",
@@ -84,7 +89,7 @@ def main():
     args = parser.parse_args()
     if args.check and args.run:
         parser.error("Use --check on saved outputs, or --run to regenerate them")
-    paths = sorted(p for p in (root / "notebooks").glob("*.ipynb")
+    paths = sorted(p for p in (root / "notebooks").rglob("*.ipynb")
                    if p.stem.startswith(args.only or ""))
     if not paths:
         parser.error("No matching notebooks")
@@ -94,9 +99,18 @@ def main():
             book = nbformat.read(path, as_version=4)
             NotebookClient(book, kernel_name="python3", timeout=180, record_timing=False).execute()
             book.metadata.pop("language_info", None)
+            # Keep static plots portable. Recreate live controls only on Run all.
+            if path.stem.startswith("M"):
+                book.metadata.pop("widgets", None)
+                for cell in book.cells:
+                    if "interactive" in cell.metadata.get("tags", []):
+                        if any(o.output_type == "error" or o.output_type == "stream"
+                               for o in cell.outputs):
+                            raise RuntimeError(f"Inspect widget output in {path}")
+                        cell.outputs = []
             nbformat.write(book, path)
         for name, data in render(path).items():
-            file = destination / name
+            file = destination / path.parent.relative_to(root / "notebooks") / name
             if args.check:
                 if not file.exists() or file.read_bytes() != data:
                     raise SystemExit(f"Out of date: {name}")

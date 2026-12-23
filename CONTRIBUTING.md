@@ -1,0 +1,17 @@
+# Contributing a lesson
+
+Keep published chapter paths stable. Start a new standalone notebook under its subject in `notebooks/`. Its filename starts with the identifier in [the catalog](tools/learning.txt), followed by a hyphen. Include the complete derivation, inputs and units, source references, independent numerical checks and a worked extension. Save a static figure before each live control. Mark cells that only display a control with the `interactive` tag.
+
+For example, after editing M03 run the following from the root in the [local environment](README.md#run-locally).
+
+```bash
+python tools/chapters.py --run --only M03
+python tools/build_navigation.py
+python tools/chapters.py --check
+python tools/build_navigation.py --check
+python tools/validate_links.py
+python -m unittest discover -s tests
+python tools/test_controls.py
+```
+
+The first command executes the notebook and rewrites its paired Markdown and figures. The navigation builder derives availability from file pairs. Edit the catalog for topic titles, prerequisites and investigations. Edit the README outside the generated learning markers. Review rendered math, saved outputs, figures and the staged diff before publishing.

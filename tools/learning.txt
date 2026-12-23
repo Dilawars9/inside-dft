@@ -1,0 +1,97 @@
+# 01-mathematical-foundations | Mathematical foundations
+Build the algebra behind a molecular calculation. Start with arithmetic, angles and basic Python. Use the numerical results as checkpoints before moving to P01.
+M01 | Vectors, lengths and inner products | — | Reconstruct water's angle and differentiate its nuclear repulsion.
+M02 | Complex numbers and phase | M01 | Separate a global phase from interference in H₂⁺.
+M03 | Vector spaces, bases and projection | M01 M02 | Quantify the lost norm of an H₂ orbital in a smaller basis.
+M04 | Matrices and operators | M03 | Rotate water and its occupied orbitals independently.
+M05 | Eigenvalues and eigenvectors | M02 M04 | Derive benzene's π spectrum and compare with PySCF.
+M06 | Orthogonalization, QR and SVD | M05 | Diagnose redundant functions.
+M07 | Nonorthogonal eigenproblems | M06 | Solve H₂⁺ in a metric.
+M08 | Differential and integral calculus | M01 | Normalize hydrogenic orbitals.
+M09 | Gradients, Hessians and chain rules | M08 | Relate derivatives to molecular distortion.
+M10 | Tensor notation and contractions | M04 | Transform four-index integrals.
+
+# 02-quantum-mechanics | Quantum mechanics
+Connect amplitudes and operators with measurements and fermionic states. M02 and M05 provide working examples while these chapters are in development.
+Q01 | Wavefunctions and probability | M02 M08 | Normalize a hydrogen wavefunction.
+Q02 | Hilbert spaces and bra–ket notation | Q01 M03 | Compare orbital overlaps.
+Q03 | Operators and observables | Q02 M04 | Evaluate kinetic and potential energies.
+Q04 | Schrödinger equation | Q03 M09 | Solve a radial equation.
+Q05 | Angular momentum and spin | Q03 | Resolve the hydrogen 2p manifold.
+Q06 | Variational principle | Q04 M05 | Optimize atomic trial functions.
+Q07 | Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve.
+Q08 | Antisymmetry and determinants | Q05 Q07 | Antisymmetrize three electrons.
+Q09 | Slater–Condon rules | Q08 | Explain exchange splitting.
+Q10 | Reduced density matrices | Q09 | Read natural occupations during dissociation.
+
+# 03-electronic-structure | Electronic structure
+Move from a finite orbital expansion to an electronic structure solver. If you can already explain why an overlap matrix appears, begin with P02 or P03.
+P01 | Molecular linear algebra | M03 M04 M05 | Count electrons in water and rotate benzene orbitals.
+P02 | Electrons and correlation | P01 | Compare H₂ and LiH along dissociation.
+P03 | Gaussian integrals | P01 | Trace a contracted integral to libcint.
+P04 | Hartree–Fock and SCF | P02 P03 | Diagnose an unstable solution.
+P05 | Foundations of DFT | P04 | Test self-interaction and fractional charge.
+
+# 04-dft-theory | DFT theory
+Understand what an exact density functional would have to reproduce. Read P05 and the theory guide first for a worked introduction.
+T01 | From wavefunction to density | P02 Q10 | Contract an FCI density matrix.
+T02 | Functional derivatives | M09 P05 | Verify a potential with a density perturbation.
+T03 | Hohenberg–Kohn theorems | T01 | Compare external potentials.
+T04 | Levy–Lieb formulation | T03 | Set up a finite constrained search.
+T05 | Kohn–Sham theory | T02 T04 | Derive and solve the orbital equations.
+T06 | Exchange-correlation hole | T05 | Test sum rules in atoms.
+T07 | Adiabatic connection | T06 | Follow the coupling strength.
+T08 | Constraints and scaling | T05 | Scale a density without changing charge.
+T09 | Derivative discontinuity | T05 | Separate orbital and fundamental gaps.
+T10 | Errors in DFT | T08 T09 | Distinguish charge and spin errors.
+
+# 05-functional-implementations | Functional implementations
+Follow energy ingredients through derivatives, quadrature and matrix assembly. Start with 01 for semilocal exchange or 02 for the Libxc interface.
+01 | Density to PBE | P01 P04 P05 | Build a grid potential and close the SCF loop.
+02 | B3LYP and Libxc | 01 | Recover a hybrid's ingredients in Python and C.
+03 | Spin PBE | 01 | Resolve gradients for two spin channels.
+04 | r²SCAN | 01 | Track the kinetic energy density.
+05 | CAM-B3LYP | 02 | Split short- and long-range exchange.
+06 | VV10 | 01 | Examine a nonlocal pair energy.
+
+# 06-response-and-functional-design | Response and functional design
+Perturb a density, compute a spectrum or fit parameters. For the design exercise reserve the test reactions before fitting.
+07 | Exchange-correlation response | 01 03 | Check a kernel by finite differences.
+08 | Time-dependent DFT | 07 | Compare TDA and full response.
+09 | Functional design | 01 | Evaluate held-out reaction errors.
+
+# 07-spin-flip-and-excited-states | Spin-flip and excited states
+Use the spin environment in requirements-spin.txt. Follow the determinant labels before comparing roots. Treat the equation walk-through in 16 separately from a production implementation.
+10 | Spin algebra | P02 | Construct spin eigenfunctions.
+11 | Triplet references | 03 10 | Track open shells under torsion.
+12 | Spin-flip TDA | 08 11 | Assemble a collinear response matrix.
+13 | Transverse response | 07 12 | Inspect backward amplitudes.
+14 | Mixed references | 10 12 | Combine two triplet references.
+15 | OpenQP and MRSF | 14 | Reconstruct the response matrix.
+16 | Noncollinear closed–virtual MRSF | 13 15 | Inspect response blocks and spin completion.
+17 | MRSF gradients | 15 | Compare analytic and displaced results.
+18 | State tracking | 17 | Follow states near an intersection.
+19 | Spin–orbit coupling and XAS | 15 | Compare valence and core spectroscopy.
+
+# 08-local-and-semilocal-functionals | Local and semilocal functionals
+Study individual functional families in depth. The existing PBE, B3LYP and r²SCAN chapters introduce several of these ingredients.
+20 | LDA exchange | 01 | Derive uniform-gas exchange.
+21 | VWN and PW92 | 20 | Compare spin interpolation.
+22 | BLYP | 02 21 | Separate exchange and correlation.
+23 | PW91 | 21 | Examine gradient constraints.
+24 | revPBE, RPBE and PBEsol | 01 23 | Compare enhancement factors.
+25 | TPSS | 04 | Resolve kinetic-energy dependence.
+26 | SCAN and rSCAN | 04 25 | Compare interpolation and grid sensitivity.
+
+# 09-hybrid-and-double-hybrid-functionals | Hybrid and double-hybrid functionals
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Chapters 02, 05 and 06 provide working examples.
+27 | PBE0 | 01 T07 | Vary exact exchange.
+28 | HSE06 | 05 27 | Screen the exchange interaction.
+29 | M06-2X | 25 27 | Examine a parameterized hybrid meta-GGA.
+30 | ωB97X and ωB97X-V | 05 06 | Combine range separation with nonlocal correlation.
+31 | B2PLYP | 22 27 | Add perturbative correlation.
+32 | DSD double hybrids | 31 | Scale like- and unlike-spin contributions.
+
+# 10-benchmarking | Benchmarking
+Design comparisons with explicit observables, fixed geometries and separate numerical convergence tests. Start with the held-out examples in 09.
+33 | Functional benchmarking | 09 32 | Compare error distributions and computational cost.

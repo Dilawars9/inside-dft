@@ -1,0 +1,182 @@
+# Learning Inside DFT
+
+[Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
+
+**29 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+
+## Choose a starting point
+
+**Start with vectors**<br>
+[M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) → [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
+Recover the electron count of water.
+
+**Build a functional**<br>
+[P03](chapters/P03-gaussian-integrals.md) → [P04](chapters/P04-hartree-fock-scf.md) → [P05](chapters/P05-foundations-of-dft.md) → [01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md) → [03](chapters/03-spin-pbe.md) → [04](chapters/04-r2scan.md)<br>
+Compare your potential with Libxc.
+
+**Study exchange and dispersion**<br>
+[01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md) → [05](chapters/05-cam-b3lyp.md) → [06](chapters/06-vv10.md) → [09](chapters/09-functional-design.md)<br>
+Separate local and nonlocal terms.
+
+**Follow a spin flip**<br>
+[P02](chapters/P02-electrons-and-correlation.md) → [03](chapters/03-spin-pbe.md) → [07](chapters/07-xc-response.md) → [08](chapters/08-tddft.md) → [10](chapters/10-spin-algebra.md) → [11](chapters/11-triplet-reference.md) → [12](chapters/12-spin-flip-tda.md) → [13](chapters/13-transverse-kernel.md) → [14](chapters/14-mixed-reference.md) → [15](chapters/15-openqp-mrsf.md) → [16](chapters/16-nc-cv-mrsf.md)<br>
+Track the reference and spin blocks.
+
+**Read a gradient or spectrum**<br>
+[15](chapters/15-openqp-mrsf.md) → [17](chapters/17-mrsf-gradients.md) → [18](chapters/18-state-tracking.md) → [19](chapters/19-soc-xas.md)<br>
+Check state identity before interpreting energies.
+
+## Find a subject
+
+| Part | Topic | Available |
+|---|---|---|
+| 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 5 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 0 of 10 |
+| 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
+| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
+| 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
+| 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
+| 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
+| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 0 of 7 |
+| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
+| 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
+
+Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M05 use small CPU calculations.
+
+## 01 · Mathematical foundations
+
+Build the algebra behind a molecular calculation. Start with arithmetic, angles and basic Python. Use the numerical results as checkpoints before moving to P01.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [M01 · Vectors, lengths and inner products](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Begin here | Reconstruct water's angle and differentiate its nuclear repulsion. | [View](notebooks/01-mathematical-foundations/M01-vectors-and-inner-products.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M01-vectors-and-inner-products.ipynb) |
+| [M02 · Complex numbers and phase](chapters/01-mathematical-foundations/M02-complex-numbers.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Separate a global phase from interference in H₂⁺. | [View](notebooks/01-mathematical-foundations/M02-complex-numbers.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M02-complex-numbers.ipynb) |
+| [M03 · Vector spaces, bases and projection](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) | Quantify the lost norm of an H₂ orbital in a smaller basis. | [View](notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) |
+| [M04 · Matrices and operators](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Rotate water and its occupied orbitals independently. | [View](notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) |
+| [M05 · Eigenvalues and eigenvectors](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Derive benzene's π spectrum and compare with PySCF. | [View](notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) |
+| M06 · Orthogonalization, QR and SVD | [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Diagnose redundant functions. | Planned |
+| M07 · Nonorthogonal eigenproblems | M06 | Solve H₂⁺ in a metric. | Planned |
+| M08 · Differential and integral calculus | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Normalize hydrogenic orbitals. | Planned |
+| M09 · Gradients, Hessians and chain rules | M08 | Relate derivatives to molecular distortion. | Planned |
+| M10 · Tensor notation and contractions | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Transform four-index integrals. | Planned |
+
+## 02 · Quantum mechanics
+
+Connect amplitudes and operators with measurements and fermionic states. M02 and M05 provide working examples while these chapters are in development.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| Q01 · Wavefunctions and probability | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) M08 | Normalize a hydrogen wavefunction. | Planned |
+| Q02 · Hilbert spaces and bra–ket notation | Q01 [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Compare orbital overlaps. | Planned |
+| Q03 · Operators and observables | Q02 [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Evaluate kinetic and potential energies. | Planned |
+| Q04 · Schrödinger equation | Q03 M09 | Solve a radial equation. | Planned |
+| Q05 · Angular momentum and spin | Q03 | Resolve the hydrogen 2p manifold. | Planned |
+| Q06 · Variational principle | Q04 [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize atomic trial functions. | Planned |
+| Q07 · Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve. | Planned |
+| Q08 · Antisymmetry and determinants | Q05 Q07 | Antisymmetrize three electrons. | Planned |
+| Q09 · Slater–Condon rules | Q08 | Explain exchange splitting. | Planned |
+| Q10 · Reduced density matrices | Q09 | Read natural occupations during dissociation. | Planned |
+
+## 03 · Electronic structure
+
+Move from a finite orbital expansion to an electronic structure solver. If you can already explain why an overlap matrix appears, begin with P02 or P03.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [P01 · Molecular linear algebra](chapters/P01-molecular-linear-algebra.md) | [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Count electrons in water and rotate benzene orbitals. | [View](notebooks/P01-molecular-linear-algebra.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P01-molecular-linear-algebra.ipynb) |
+| [P02 · Electrons and correlation](chapters/P02-electrons-and-correlation.md) | [P01](chapters/P01-molecular-linear-algebra.md) | Compare H₂ and LiH along dissociation. | [View](notebooks/P02-electrons-and-correlation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P02-electrons-and-correlation.ipynb) |
+| [P03 · Gaussian integrals](chapters/P03-gaussian-integrals.md) | [P01](chapters/P01-molecular-linear-algebra.md) | Trace a contracted integral to libcint. | [View](notebooks/P03-gaussian-integrals.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P03-gaussian-integrals.ipynb) |
+| [P04 · Hartree–Fock and SCF](chapters/P04-hartree-fock-scf.md) | [P02](chapters/P02-electrons-and-correlation.md) [P03](chapters/P03-gaussian-integrals.md) | Diagnose an unstable solution. | [View](notebooks/P04-hartree-fock-scf.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P04-hartree-fock-scf.ipynb) |
+| [P05 · Foundations of DFT](chapters/P05-foundations-of-dft.md) | [P04](chapters/P04-hartree-fock-scf.md) | Test self-interaction and fractional charge. | [View](notebooks/P05-foundations-of-dft.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P05-foundations-of-dft.ipynb) |
+
+## 04 · DFT theory
+
+Understand what an exact density functional would have to reproduce. Read P05 and the theory guide first for a worked introduction.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| T01 · From wavefunction to density | [P02](chapters/P02-electrons-and-correlation.md) Q10 | Contract an FCI density matrix. | Planned |
+| T02 · Functional derivatives | M09 [P05](chapters/P05-foundations-of-dft.md) | Verify a potential with a density perturbation. | Planned |
+| T03 · Hohenberg–Kohn theorems | T01 | Compare external potentials. | Planned |
+| T04 · Levy–Lieb formulation | T03 | Set up a finite constrained search. | Planned |
+| T05 · Kohn–Sham theory | T02 T04 | Derive and solve the orbital equations. | Planned |
+| T06 · Exchange-correlation hole | T05 | Test sum rules in atoms. | Planned |
+| T07 · Adiabatic connection | T06 | Follow the coupling strength. | Planned |
+| T08 · Constraints and scaling | T05 | Scale a density without changing charge. | Planned |
+| T09 · Derivative discontinuity | T05 | Separate orbital and fundamental gaps. | Planned |
+| T10 · Errors in DFT | T08 T09 | Distinguish charge and spin errors. | Planned |
+
+## 05 · Functional implementations
+
+Follow energy ingredients through derivatives, quadrature and matrix assembly. Start with 01 for semilocal exchange or 02 for the Libxc interface.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [01 · Density to PBE](chapters/01-density-to-pbe.md) | [P01](chapters/P01-molecular-linear-algebra.md) [P04](chapters/P04-hartree-fock-scf.md) [P05](chapters/P05-foundations-of-dft.md) | Build a grid potential and close the SCF loop. | [View](notebooks/01-density-to-pbe.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-density-to-pbe.ipynb) |
+| [02 · B3LYP and Libxc](chapters/02-b3lyp-and-libxc.md) | [01](chapters/01-density-to-pbe.md) | Recover a hybrid's ingredients in Python and C. | [View](notebooks/02-b3lyp-and-libxc.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-b3lyp-and-libxc.ipynb) |
+| [03 · Spin PBE](chapters/03-spin-pbe.md) | [01](chapters/01-density-to-pbe.md) | Resolve gradients for two spin channels. | [View](notebooks/03-spin-pbe.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/03-spin-pbe.ipynb) |
+| [04 · r²SCAN](chapters/04-r2scan.md) | [01](chapters/01-density-to-pbe.md) | Track the kinetic energy density. | [View](notebooks/04-r2scan.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-r2scan.ipynb) |
+| [05 · CAM-B3LYP](chapters/05-cam-b3lyp.md) | [02](chapters/02-b3lyp-and-libxc.md) | Split short- and long-range exchange. | [View](notebooks/05-cam-b3lyp.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/05-cam-b3lyp.ipynb) |
+| [06 · VV10](chapters/06-vv10.md) | [01](chapters/01-density-to-pbe.md) | Examine a nonlocal pair energy. | [View](notebooks/06-vv10.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/06-vv10.ipynb) |
+
+## 06 · Response and functional design
+
+Perturb a density, compute a spectrum or fit parameters. For the design exercise reserve the test reactions before fitting.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [07 · Exchange-correlation response](chapters/07-xc-response.md) | [01](chapters/01-density-to-pbe.md) [03](chapters/03-spin-pbe.md) | Check a kernel by finite differences. | [View](notebooks/07-xc-response.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/07-xc-response.ipynb) |
+| [08 · Time-dependent DFT](chapters/08-tddft.md) | [07](chapters/07-xc-response.md) | Compare TDA and full response. | [View](notebooks/08-tddft.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-tddft.ipynb) |
+| [09 · Functional design](chapters/09-functional-design.md) | [01](chapters/01-density-to-pbe.md) | Evaluate held-out reaction errors. | [View](notebooks/09-functional-design.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-functional-design.ipynb) |
+
+## 07 · Spin-flip and excited states
+
+Use the spin environment in requirements-spin.txt. Follow the determinant labels before comparing roots. Treat the equation walk-through in 16 separately from a production implementation.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [10 · Spin algebra](chapters/10-spin-algebra.md) | [P02](chapters/P02-electrons-and-correlation.md) | Construct spin eigenfunctions. | [View](notebooks/10-spin-algebra.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/10-spin-algebra.ipynb) |
+| [11 · Triplet references](chapters/11-triplet-reference.md) | [03](chapters/03-spin-pbe.md) [10](chapters/10-spin-algebra.md) | Track open shells under torsion. | [View](notebooks/11-triplet-reference.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/11-triplet-reference.ipynb) |
+| [12 · Spin-flip TDA](chapters/12-spin-flip-tda.md) | [08](chapters/08-tddft.md) [11](chapters/11-triplet-reference.md) | Assemble a collinear response matrix. | [View](notebooks/12-spin-flip-tda.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/12-spin-flip-tda.ipynb) |
+| [13 · Transverse response](chapters/13-transverse-kernel.md) | [07](chapters/07-xc-response.md) [12](chapters/12-spin-flip-tda.md) | Inspect backward amplitudes. | [View](notebooks/13-transverse-kernel.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/13-transverse-kernel.ipynb) |
+| [14 · Mixed references](chapters/14-mixed-reference.md) | [10](chapters/10-spin-algebra.md) [12](chapters/12-spin-flip-tda.md) | Combine two triplet references. | [View](notebooks/14-mixed-reference.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/14-mixed-reference.ipynb) |
+| [15 · OpenQP and MRSF](chapters/15-openqp-mrsf.md) | [14](chapters/14-mixed-reference.md) | Reconstruct the response matrix. | [View](notebooks/15-openqp-mrsf.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/15-openqp-mrsf.ipynb) |
+| [16 · Noncollinear closed–virtual MRSF](chapters/16-nc-cv-mrsf.md) | [13](chapters/13-transverse-kernel.md) [15](chapters/15-openqp-mrsf.md) | Inspect response blocks and spin completion. | [View](notebooks/16-nc-cv-mrsf.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/16-nc-cv-mrsf.ipynb) |
+| [17 · MRSF gradients](chapters/17-mrsf-gradients.md) | [15](chapters/15-openqp-mrsf.md) | Compare analytic and displaced results. | [View](notebooks/17-mrsf-gradients.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/17-mrsf-gradients.ipynb) |
+| [18 · State tracking](chapters/18-state-tracking.md) | [17](chapters/17-mrsf-gradients.md) | Follow states near an intersection. | [View](notebooks/18-state-tracking.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/18-state-tracking.ipynb) |
+| [19 · Spin–orbit coupling and XAS](chapters/19-soc-xas.md) | [15](chapters/15-openqp-mrsf.md) | Compare valence and core spectroscopy. | [View](notebooks/19-soc-xas.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/19-soc-xas.ipynb) |
+
+## 08 · Local and semilocal functionals
+
+Study individual functional families in depth. The existing PBE, B3LYP and r²SCAN chapters introduce several of these ingredients.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| 20 · LDA exchange | [01](chapters/01-density-to-pbe.md) | Derive uniform-gas exchange. | Planned |
+| 21 · VWN and PW92 | 20 | Compare spin interpolation. | Planned |
+| 22 · BLYP | [02](chapters/02-b3lyp-and-libxc.md) 21 | Separate exchange and correlation. | Planned |
+| 23 · PW91 | 21 | Examine gradient constraints. | Planned |
+| 24 · revPBE, RPBE and PBEsol | [01](chapters/01-density-to-pbe.md) 23 | Compare enhancement factors. | Planned |
+| 25 · TPSS | [04](chapters/04-r2scan.md) | Resolve kinetic-energy dependence. | Planned |
+| 26 · SCAN and rSCAN | [04](chapters/04-r2scan.md) 25 | Compare interpolation and grid sensitivity. | Planned |
+
+## 09 · Hybrid and double-hybrid functionals
+
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Chapters 02, 05 and 06 provide working examples.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| 27 · PBE0 | [01](chapters/01-density-to-pbe.md) T07 | Vary exact exchange. | Planned |
+| 28 · HSE06 | [05](chapters/05-cam-b3lyp.md) 27 | Screen the exchange interaction. | Planned |
+| 29 · M06-2X | 25 27 | Examine a parameterized hybrid meta-GGA. | Planned |
+| 30 · ωB97X and ωB97X-V | [05](chapters/05-cam-b3lyp.md) [06](chapters/06-vv10.md) | Combine range separation with nonlocal correlation. | Planned |
+| 31 · B2PLYP | 22 27 | Add perturbative correlation. | Planned |
+| 32 · DSD double hybrids | 31 | Scale like- and unlike-spin contributions. | Planned |
+
+## 10 · Benchmarking
+
+Design comparisons with explicit observables, fixed geometries and separate numerical convergence tests. Start with the held-out examples in 09.
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| 33 · Functional benchmarking | [09](chapters/09-functional-design.md) 32 | Compare error distributions and computational cost. | Planned |

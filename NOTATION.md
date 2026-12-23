@@ -1,0 +1,35 @@
+# Notation and array shapes
+
+[Theory](THEORY.md) · [Learning guide](LEARNING.md) · [Glossary](GLOSSARY.md)
+
+## One convention to follow through the notebooks
+
+Count $K$ atomic orbitals, $L$ molecular orbitals, $G$ grid points and $A$ atoms. Python numbers axes from zero. Greek indices label basis functions, $i,j$ label orbitals and $g$ labels points. In response theory $i,j$ often denote occupied columns and $a,b$ virtual columns. Individual chapters identify local conventions.
+
+| Quantity | Shape | Meaning in code |
+|---|---|---|
+| Nuclear coordinates | (A, 3) | `mol.atom_coords()` returns bohr by default |
+| $C_{\mu i}$ | (K, L) | `C[:,i]` is one orbital in AO coefficients |
+| $n_i$ | (L,) | Occupancy per orbital, 0 or 2 for ordinary closed-shell RHF |
+| $S_{\mu\nu}$ | (K, K) | AO overlap, the metric for coefficient vectors |
+| $D_{\mu\nu}$ | (K, K) | `(C*n) @ C.conj().T` |
+| $F_{\mu\nu}$ | (K, K) | Fock or Kohn–Sham integral matrix |
+| $\epsilon_i$ | (L,) | Orbital energies in hartree |
+| $A_{g\mu}$ | (G, K) | Spatial AO values at grid points |
+| $w_g$ | (G,) | Integration weights, volume in bohr cubed |
+| $\rho_g$ | (G,) | Electron count per volume |
+| $\nabla\rho$ | (3, G) | Cartesian components in the spin-free GGA examples |
+| $X_{k\mu\nu}$ | (3, K, K) | Position integral matrices for x, y, z |
+| $(\mu\nu\mid\lambda\eta)$ | (K, K, K, K) | Unpacked two-electron integrals in chemists' notation |
+
+## Operations
+
+- `@` contracts a matrix column index with the next row index. `*` multiplies element by element and may broadcast.
+- `C.T` interchanges axes for a matrix. `C.conj().T` takes the adjoint. `np.vdot(x,y)` conjugates the first vector.
+- `np.einsum("ij,ji->",D,S)` gives the trace of the product. For real symmetric matrices an accidental transposition may go undetected.
+- In $H v = E v$, $E$ is an eigenvalue. A Kohn–Sham orbital energy and a molecular total energy answer different questions.
+- M05 uses $\alpha,\beta$ for Hückel parameters. In spin calculations these symbols label spin channels. In M02 $i$ inside an exponential is the imaginary unit, written `1j` in Python.
+
+## Units
+
+Use atomic units for integrals. `pyscf.lib.param.BOHR` gives ångström per bohr, so divide a distance in ångström by this number to convert to bohr. Convert degrees to radians before differentiating a trigonometric function. An mEh is one thousandth of a hartree. M05's dimensionless model levels are in units of the magnitude of the hopping integral.

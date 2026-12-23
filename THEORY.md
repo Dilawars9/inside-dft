@@ -1,0 +1,96 @@
+# Theory · From a displacement to a Kohn–Sham matrix
+
+[Learning guide](LEARNING.md) · [Symbols and shapes](NOTATION.md) · [Glossary](GLOSSARY.md) · [Reading](REFERENCES.md)
+
+Use this page to follow one quantity through several chapters. The full calculations live in the linked lessons. The T01–T10 theory series is on the [roadmap](chapters/04-dft-theory/README.md).
+
+## 1 · Coordinate, function, coefficient
+
+In Cartesian coordinates, the squared length of a bond is the sum of squared components. For a function, replace the sum by an integral and conjugate the first argument. Substitute a finite expansion twice.
+
+$$
+\begin{aligned}
+\psi_i(\mathbf r)&=\sum_\mu \chi_\mu(\mathbf r) C_{\mu i},\\
+\langle \psi_i|\psi_j\rangle
+&=\sum_{\mu\nu} C_{\mu i}^* \left(\int\chi_\mu^*\chi_\nu\,d^3r\right)C_{\nu j}
+=(C^\dagger S C)_{ij}.
+\end{aligned}
+$$
+
+The choice of coordinates determines the metric. Use `np.vdot(c,S@d)` for two orbital columns. `np.vdot(c,d)` implicitly assumes orthonormal AOs. A global phase cancels in the norm, while a relative phase affects cross terms.
+
+[Bond geometry](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) · [Complex phases](chapters/01-mathematical-foundations/M02-complex-numbers.md) · [Overlap metric](chapters/P01-molecular-linear-algebra.md)
+
+## 2 · Projection and the generalized eigenproblem
+
+The best approximation to a target $Yc$ in the space spanned by $X$ leaves a residual perpendicular to every column of $X$. If the functions are independent, solve the normal equations. Similarly project the orbital equation onto the bras of the AO basis.
+
+$$
+X^\dagger(Yc-Xa)=0\ \Longrightarrow\ Sa=Bc,\quad B=X^\dagger Y,
+\qquad \hat f\psi_i=\epsilon_i\psi_i\ \Longrightarrow\ Fc_i=Sc_i\epsilon_i.
+$$
+
+The dagger on a function list includes the spatial inner product. In a finite basis, solving the projected equation sets the **projected** residual to zero. Components outside the span can remain. Test `F@C-(S@C)*eps` and separately check `C.conj().T@S@C`. At degeneracy compare entire subspaces.
+
+[Compression of H₂](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) · [Benzene spectrum](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) · [SCF](chapters/P04-hartree-fock-scf.md)
+
+## 3 · Density and expectations
+
+Let $n_i$ be spatial orbital occupations. The diagonal of the one-particle kernel gives the electron density.
+
+$$
+D=C\,\mathrm{diag}(n)C^\dagger,\qquad
+\rho(\mathbf r)=\sum_{\mu\nu}\chi_\mu(\mathbf r)D_{\mu\nu}\chi_\nu^*(\mathbf r),
+\qquad N=\int\rho\,d^3r=\mathrm{Tr}(DS).
+$$
+
+A one-electron observable with AO integrals $A$ has expectation $\mathrm{Tr}(DA)$. Rotate a set of equally occupied columns by a unitary matrix. The orbital decomposition changes while $D$ stays fixed. With occupations 0 or 2 one has $DSD=2D$. Fractional occupations remove this particular identity.
+
+[Dipole of water](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) · [Correlated density matrices](chapters/P02-electrons-and-correlation.md)
+
+## 4 · What Kohn–Sham theory separates
+
+For a fixed nuclear geometry, group kinetic energy and electron repulsion in the universal constrained search over normalized antisymmetric states yielding the chosen density.
+
+$$
+F[\rho]=\inf_{\Psi\mapsto\rho}\langle\Psi|\hat T+\hat W|\Psi\rangle,\qquad
+E_{xc}=F-T_s-E_\mathrm{H}.
+$$
+
+Here $T_s$ is the noninteracting kinetic-energy functional and $E_\mathrm{H}$ is the classical Coulomb energy. Adding the external potential integral and the nuclear repulsion gives the total energy. The definition of $E_{xc}$ includes a kinetic difference. See [P05](chapters/P05-foundations-of-dft.md) for the constraints, examples and limits.
+
+## 5 · From energy per electron to a matrix
+
+For an unpolarized GGA in a real AO basis, let $\sigma=\nabla\rho\cdot\nabla\rho$ and $f=\rho\epsilon_{xc}$. A density perturbation changes both arguments.
+
+$$
+\delta E_{xc}=\int\left[f_\rho\,\delta\rho+
+2 f_\sigma\nabla\rho\cdot\nabla\delta\rho\right]d^3r.
+$$
+
+Insert the variation of the real AO density and collect the coefficients of the density matrix variation. This weak form only needs first spatial derivatives on a fixed grid.
+
+$$
+(V_{xc})_{\mu\nu}=\sum_g w_g\left[
+f_\rho\,\chi_\mu\chi_\nu+
+2 f_\sigma\,\nabla\rho\cdot
+(\chi_\mu\nabla\chi_\nu+\chi_\nu\nabla\chi_\mu)\right]_g .
+$$
+
+Libxc's `vrho` and `vsigma` differentiate the volume energy $f$. Integrate its `exc` with density as well as quadrature weights. A directional finite difference of $E_{xc}$ should match $\mathrm{Tr}(V_{xc}\,\delta D)$.
+
+[PBE](chapters/01-density-to-pbe.md) · [Two spin channels](chapters/03-spin-pbe.md) · [Kinetic energy density](chapters/04-r2scan.md) · [Kernel](chapters/07-xc-response.md)
+
+## 6 · Energy versus orbital matrix
+
+For nonhybrid restricted PBE, $h$ contains kinetic and nuclear attraction integrals, and $J$ is the Coulomb matrix of the total density. The pair energy carries one half to count each pair once. Differentiation produces the full Coulomb potential.
+
+$$
+\begin{aligned}
+F_\mathrm{KS}&=h+J+V_{xc},\\
+E_\mathrm{tot}&=\mathrm{Tr}(Dh)+\frac{1}{2}\mathrm{Tr}(DJ)+E_{xc}
++\sum_{A\lt B}\frac{Z_A Z_B}{R_{AB}}.
+\end{aligned}
+$$
+
+In general the exchange-correlation energy differs from the trace of its potential against the density. A hybrid also needs the appropriate nonlocal exchange term. Follow [B3LYP](chapters/02-b3lyp-and-libxc.md), [range separation](chapters/05-cam-b3lyp.md) and [nonlocal correlation](chapters/06-vv10.md) for three different extensions. Continue to [response](chapters/06-response-and-functional-design/README.md) and [spin-flip methods](chapters/07-spin-flip-and-excited-states/README.md) for excitations.

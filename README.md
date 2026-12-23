@@ -1,14 +1,49 @@
 # Inside DFT
 
-**Electronic structure from equations to working code with PySCF and Libxc**
+**From vectors and quantum mechanics to density functional theory and scientific implementation**
 
-Why can a calculation converge to an unstable state? Can a functional give a good hydrogen atom energy and still describe a stretched bond poorly? Explore five foundations and nineteen advanced chapters. Build PBE and B3LYP, derive spin and orbital-dependent potentials, predict excited states and test a functional of your own. Then follow a spin flip from determinant algebra to the OpenQP response solver, gradients and spectra. Every chapter pairs a derivation with executable code, numerical checks and a worked investigation.
+Measure the angle of water, build its density from molecular orbitals and turn a functional derivative into a matrix. Follow the equations into NumPy, PySCF and Libxc. The later chapters explore excited states and spin-flip methods with OpenQP.
 
-[Start with molecular linear algebra](chapters/P01-molecular-linear-algebra.md) · [Learning path](#learning-path) · [Run locally](#run-locally) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib)
+[Start with vectors](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) · [Topic index](#learning-path) · [Choose a learning path](LEARNING.md) · [All notebooks](notebooks/README.md) · [Run locally](#run-locally)
+
+[Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Worked problems](STUDY.md) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib)
+
+![Benzene orbital energies, one orbital and six bond orders](chapters/01-mathematical-foundations/figures/M05-eigenvalues-and-eigenvectors-1.png)
+
+**Try a prediction.** What happens to the two equal-energy pairs if you weaken one link in the benzene ring? [Change the coupling in M05](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) or [read the derivation](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md).
 
 ## Learning path
 
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
+
+<!-- learning:start -->
+**29 chapters available · 68 in the full learning plan**
+
+| Part | Topic | Available |
+|---|---|---|
+| 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 5 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 0 of 10 |
+| 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
+| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
+| 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
+| 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
+| 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
+| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 0 of 7 |
+| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
+| 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
+
+### Mathematical foundations
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [M01 · Vectors, lengths and inner products](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Begin here | Reconstruct water's angle and differentiate its nuclear repulsion. | [View](notebooks/01-mathematical-foundations/M01-vectors-and-inner-products.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M01-vectors-and-inner-products.ipynb) |
+| [M02 · Complex numbers and phase](chapters/01-mathematical-foundations/M02-complex-numbers.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Separate a global phase from interference in H₂⁺. | [View](notebooks/01-mathematical-foundations/M02-complex-numbers.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M02-complex-numbers.ipynb) |
+| [M03 · Vector spaces, bases and projection](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) | Quantify the lost norm of an H₂ orbital in a smaller basis. | [View](notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) |
+| [M04 · Matrices and operators](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Rotate water and its occupied orbitals independently. | [View](notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) |
+| [M05 · Eigenvalues and eigenvectors](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Derive benzene's π spectrum and compare with PySCF. | [View](notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) |
+<!-- learning:end -->
+
+[Reusable Python](src/insidedft/README.md) · [Geometries](molecules/README.md) · [Benchmarks](benchmarks/README.md) · [Examples](examples/README.md) · [Research questions](research/README.md)
 
 ### Foundational learning
 
@@ -134,7 +169,7 @@ The plotted spectra are calculated vertical transitions. The fitted functional i
 
 ## Run locally
 
-A working knowledge of matrix multiplication, partial derivatives and molecular orbitals is helpful. Use a Python environment with PySCF wheels available. The commands below use a Unix shell.
+M01 starts with arithmetic, angles and elementary Python. The later chapters use matrix multiplication, partial derivatives and molecular orbitals. Use a Python environment with PySCF wheels available. The commands below use a Unix shell.
 
 ```bash
 git clone https://github.com/Dilawars9/inside-dft.git
@@ -145,11 +180,15 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-For all 24 chapters use `python -m pip install -r requirements-spin.txt` instead of the base requirements command above. A fresh Python 3.12 environment is recommended. The new notebooks install their chemistry dependencies in Colab. Chapter 13 also reads the checksum-verified PySCF-Forge 1.1.1 source archive from PyPI. See its first section for offline setup. OpenQP creates temporary job files in isolated directories. Chapter 18 runs multiple gradient and displaced-geometry jobs and takes longer than a single energy calculation.
+For the full collection including spin-flip chapters use `python -m pip install -r requirements-spin.txt` instead of the base requirements command above. A fresh Python 3.12 environment is recommended. The notebooks install their chemistry dependencies in Colab. Chapter 13 also reads the checksum-verified PySCF-Forge 1.1.1 source archive from PyPI. See its first section for offline setup. OpenQP creates temporary job files in isolated directories. Chapter 18 runs multiple gradient and displaced-geometry jobs and takes longer than a single energy calculation.
 
-Open `notebooks/P01-molecular-linear-algebra.ipynb` and run the cells in order. For just the PBE calculation, run `python examples/pbe.py`. The optional C exercise in lesson 2 looks for a C compiler and Libxc headers and libraries inside the PySCF installation. The Python exercises work independently of that build.
+Start with `notebooks/01-mathematical-foundations/M01-vectors-and-inner-products.ipynb` or open `notebooks/P01-molecular-linear-algebra.ipynb` and run the cells in order. For just the PBE calculation, run `python examples/pbe.py`. The optional C exercise in lesson 2 looks for a C compiler and Libxc headers and libraries inside the PySCF installation. The Python exercises work independently of that build.
+
+For the reusable functions run `python -m pip install -e .`. The notebooks include their own function definitions so you can also run them without installing the project.
 
 ## Reference calculations
+
+[Mathematical foundations checks](benchmarks/README.md) collect five numerical predictions and explain how to reproduce them.
 
 These are implementation checks at fixed geometries. Small basis sets and teaching grids make the examples practical on a CPU. Test basis convergence, the electronic state and the physical model before using them for a scientific prediction.
 
@@ -198,10 +237,15 @@ Each value below is specific to the geometry, basis and numerical settings in it
 Edit the notebooks first. The [chapter builder](tools/chapters.py) extracts the text, Python cells, output streams and PNG figures. Run commands from the repository root.
 
 ```bash
+python tools/build_navigation.py --check  # subject pages and roadmap
+python tools/validate_links.py
+python -m unittest discover -s tests
 python tools/chapters.py --check  # verify that saved notebooks and chapters agree
 python tools/chapters.py          # render the existing saved outputs
 python tools/chapters.py --run --only P03  # run one chapter and regenerate its Markdown
-python tools/chapters.py --run    # execute all 24 notebooks and regenerate all chapters
+python tools/chapters.py --run    # execute all notebooks and regenerate all chapters
 ```
 
-The `--run` option executes notebook code. Running all 24 includes the optional C example and the spin-flip dependencies. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.
+The `--run` option executes notebook code. Running the entire collection includes the optional C example and the spin-flip dependencies. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.
+
+See [Contributing](CONTRIBUTING.md) for the publication checks and chapter naming conventions.
