@@ -63,6 +63,8 @@ NODE_PATH="$work/node_modules" node tools/mathjax.cjs < "$work/math.json"
 
 Keep ordinary TeX in notebook Markdown cells. For standalone Markdown guides, use fenced math blocks and GitHub’s protected inline math syntax for expressions with backslashes, subscripts or inequalities. Include units and exponents inside the same expression. The [chapter renderer](tools/chapters.py) provides the conversion in `github_math`.
 
+After pushing a revision, compare GitHub’s public HTML with the source using `python tools/check_published_math.py THEORY.md NOTATION.md STUDY.md chapters/08-tddft.md`. The command requires internet access and compares the current commit with the local files. If GitHub changes its page format or returns a rate limit, inspect the page directly. This optional check is separate from offline validation.
+
 ## Continuous validation
 
 The [workflow](.github/workflows/validation.yml) checks every push and pull request. It runs the static checks, unit tests, MathJax and Chapters 01, 02, 08 and 30–33. A second job repeats 08 with the original numerical pair. Monday’s scheduled job and manual runs additionally replay the entire collection and exercise the interactive plots. Download the JSON records from the [Actions runs](https://github.com/Dilawars9/inside-dft/actions/workflows/validation.yml). Hosted Colab execution and visual inspection of the live controls remain separate checks.
