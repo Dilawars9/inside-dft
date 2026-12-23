@@ -59,7 +59,7 @@ For an electron reservoir, define an ensemble of adjacent ground states with mea
 ```math
 E(N+\delta)-E_N=
 \begin{cases}
--I\delta,&-1\le\delta\le0,\\
+-I\delta,&-1\le\delta\le0,\\[0pt]
 -A\delta,&0\le\delta\le1 .
 \end{cases}
 ```

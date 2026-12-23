@@ -90,6 +90,7 @@ def documents():
         ("Read two-electron code", "M04 M05 M10 P02 P03 P04", "Identify the exchange permutation and reconstruct the energy."),
         ("Build a functional", "P03 P04 P05 01 02 03 04", "Compare your potential with Libxc."),
         ("Read functional source code", "T02 T05 01 20 21 22 23 24", "Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback."),
+        ("Build a hybrid meta-GGA", "04 25 26 27 28 29", "Derive the kinetic and Fock terms separately, distinguish global and screened exchange, then combine both derivatives for ammonia."),
         ("Compare gradient approximations", "T08 01 22 23 24 06", "Separate changes of the formula from changes of the density. Check whether a small energy contribution affects the potential."),
         ("Study exchange and dispersion", "01 02 05 06 09", "Separate local and nonlocal terms."),
         ("Follow a spin flip", "Q05 P02 03 07 08 10 11 12 13 14 15 16", "Track the reference and spin blocks."),
@@ -144,6 +145,15 @@ def documents():
                   ("22","Select C–O distances on either side of 1.24 Å.","The B88 and LYP contributions can have nonzero slopes near a minimum of the sum of all terms."),
                   ("23","Move the gradient marker through 0.1 at fixed density.","The small correction peaks in magnitude. Remove it and check the orbital derivative."),
                   ("24","Switch between revPBE and RPBE near 2.91 Å.","The exchange curves cross. The molecular ordering also depends on which gradients the dimer and fragments sample.")]),
+              "## Meta-GGA and hybrid experiments",
+              "Read 25 and 26 after 04. For a direct route to 29, combine the kinetic matrix of 25 with the restricted Fock contraction of 27. The [reusable formulas](src/insidedft/metahybrid/__init__.py) also appear inside the notebooks. Every slider uses cached data or a small local calculation.",
+              "| Chapter | Experiment | How to interpret it |\n|---|---|---|\n"
+              + "\n".join(f"| {link(k,ROOT)} | {action} | {result} |" for k,action,result in [
+                  ("25","Vary α at fixed s. Compare the orbital derivative with and without the kinetic matrix.","Matching the energy alone leaves the kinetic derivative untested."),
+                  ("26","Compare 35 and 65 radial shells at 302 directions. Toggle the correlation switch.","Read both the spread with rotation and the shift in the angular mean."),
+                  ("27","Move from 25% to either endpoint of the exchange scan.","A fixed determinant gives the tangent. The relaxed energy drops below it."),
+                  ("28","Compare zero screening, HSE06 and 0.6 inverse bohr.","The kernel weakens monotonically. The difference between two exchange energies can change sign."),
+                  ("29","Compare opposite heights and add the five contributions at the planar geometry.","Reflection tests symmetry. A second grid tests integration. The path keeps N–H distances fixed.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
@@ -184,6 +194,9 @@ def documents():
                 page += ["[NumPy recipes](../../src/insidedft/semilocal/__init__.py) · "
                          "[Numerical checkpoints](../../benchmarks/README.md) · "
                          "[Interactive experiments](../../LEARNING.md#local-and-semilocal-experiments)"]
+            if folder.startswith(("08-", "09-")):
+                page += ["[Meta-GGA and hybrid experiments](../../LEARNING.md#meta-gga-and-hybrid-experiments) · "
+                         "[Reusable formulas](../../src/insidedft/metahybrid/__init__.py)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -216,6 +229,11 @@ def documents():
                  "[Chapter index](chapters/08-local-and-semilocal-functionals/README.md) · "
                  "[NumPy recipes](src/insidedft/semilocal/__init__.py)\n\n" +
                  table([r for r in groups[7][3] if r[0] in books], ROOT))
+    semilocal += ("\n\n### Hybrid and double-hybrid functionals\n\n"
+                  "[Meta-GGA and hybrid experiments](LEARNING.md#meta-gga-and-hybrid-experiments) · "
+                  "[Chapter index](chapters/09-hybrid-and-double-hybrid-functionals/README.md) · "
+                  "[Reusable formulas](src/insidedft/metahybrid/__init__.py)\n\n" +
+                  table([r for r in groups[8][3] if r[0] in books], ROOT))
     after = pre+s_start+"\n"+semilocal+"\n"+s_end+post
     yield readme, before+start+"\n"+summary+"\n"+end+after
 

@@ -164,9 +164,9 @@ For real basis functions and a symmetric $D$, let $f$ be the column of AO values
 
 ```math
 \begin{aligned}
-\rho&=f^T D f,\\
-\partial_k\rho &= f_k^T D f+f^T D f_k=2 f_k^T D f,\\
-\partial_{kk}\rho &=2 f_{kk}^T D f + 2 f_k^T D f_k,\\
+\rho&=f^T D f,\\[0pt]
+\partial_k\rho &= f_k^T D f+f^T D f_k=2 f_k^T D f,\\[0pt]
+\partial_{kk}\rho &=2 f_{kk}^T D f + 2 f_k^T D f_k,\\[0pt]
 \nabla^2\rho&=2(\nabla^2 f)^T D f+2\sum_k f_k^T D f_k.
 \end{aligned}
 ```

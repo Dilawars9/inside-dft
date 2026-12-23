@@ -62,8 +62,8 @@ Suppose $v,w$ have ground states $`\Psi_v,\Psi_w`$ with densities $`n_v,n_w`$. E
 
 ```math
 \begin{aligned}
-g_v&=E[w]+\int(v-w)n_w-E[v]\ge 0,\\
-g_w&=E[v]+\int(w-v)n_v-E[w]\ge 0,\\
+g_v&=E[w]+\int(v-w)n_w-E[v]\ge 0,\\[0pt]
+g_w&=E[v]+\int(w-v)n_v-E[w]\ge 0,\\[0pt]
 g_v+g_w&=\int(v-w)(n_w-n_v).
 \end{aligned}
 ```

@@ -148,8 +148,8 @@ Write $`a=\bar\alpha`$. The interpolation switches between an iso-orbital enhanc
 
 ```math
 f(a)=\begin{cases}
-\exp[-0.667a/(1-a)] & a\le0,\\
-\sum_{j=0}^7 c_j a^j & 0\lt a\le 2.5,\\
+\exp[-0.667a/(1-a)] & a\le0,\\[0pt]
+\sum_{j=0}^7 c_j a^j & 0\lt a\le 2.5,\\[0pt]
 -1.24\exp[0.8/(1-a)] & a\gt 2.5 .
 \end{cases}
 ```

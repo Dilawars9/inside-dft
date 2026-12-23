@@ -142,7 +142,7 @@ For $`f_c=n\epsilon_c`$, the two partial derivatives with respect to the origina
 
 ```math
 \begin{aligned}
-v_\alpha&=\epsilon_c-\frac{r_s}{3}\epsilon_{c,r_s}+(1-\zeta)\epsilon_{c,\zeta},\\
+v_\alpha&=\epsilon_c-\frac{r_s}{3}\epsilon_{c,r_s}+(1-\zeta)\epsilon_{c,\zeta},\\[0pt]
 v_\beta&=\epsilon_c-\frac{r_s}{3}\epsilon_{c,r_s}-(1+\zeta)\epsilon_{c,\zeta}.
 \end{aligned}
 ```

@@ -132,9 +132,9 @@ How much of the second bond points along the first? Approximate $`\mathbf b`$ by
 
 ```math
 \begin{aligned}
-L(t)&=\|\mathbf b\|^2-2t(\mathbf a\cdot\mathbf b)+t^2\|\mathbf a\|^2\\
+L(t)&=\|\mathbf b\|^2-2t(\mathbf a\cdot\mathbf b)+t^2\|\mathbf a\|^2\\[0pt]
 &=\|\mathbf a\|^2(t-t_*)^2+\|\mathbf b\|^2-
-\frac{(\mathbf a\cdot\mathbf b)^2}{\|\mathbf a\|^2},\\
+\frac{(\mathbf a\cdot\mathbf b)^2}{\|\mathbf a\|^2},\\[0pt]
 t_*&=\frac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a}.
 \end{aligned}
 ```

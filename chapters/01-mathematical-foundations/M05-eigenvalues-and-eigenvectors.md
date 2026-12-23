@@ -105,8 +105,8 @@ Number the carbon sites $`j=0,\ldots,5`$ cyclically. The Hamiltonian at one site
 
 ```math
 \begin{aligned}
-(Hv)_j&=\alpha v_j+\beta(v_{j-1}+v_{j+1})\\
-&=[\alpha+\beta(e^{-ik}+e^{ik})]v_j,\\
+(Hv)_j&=\alpha v_j+\beta(v_{j-1}+v_{j+1})\\[0pt]
+&=[\alpha+\beta(e^{-ik}+e^{ik})]v_j,\\[0pt]
 E(k)&=\alpha+2\beta\cos k.
 \end{aligned}
 ```

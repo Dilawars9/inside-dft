@@ -19,6 +19,12 @@ All XYZ coordinates use ångström. Pass charge and spin explicitly to PySCF. Th
 | [Formaldehyde](formaldehyde.xyz) | 0 | 0 | Chapter 22 at 1.20 Å. Only the O coordinate changes in the scan. |
 | [Carbon monoxide](co.xyz) | 0 | 0 | Chapter 23 at 1.13 Å |
 | [Water dimer](water-dimer.xyz) | 0 | 0 | Chapters 06 and 24 at 2.91 Å. The donor occupies the first three rows. |
+| [Acetylene](acetylene.xyz) | 0 | 0 | 26 at zero rotation |
+| [Lithium fluoride](lif.xyz) | 0 | 0 | 27 at 1.564 Å |
+| [Ethylene](ethylene.xyz) | 0 | 0 | 28 in the xy plane |
+| [Ammonia](ammonia-inversion.xyz) | 0 | 0 | 29 at N height 0.38 Å |
+
+25 uses [the distorted water geometry](water-distorted.xyz) from M09.
 
 Q04 constructs an H₂ curve at 81 evenly spaced separations from 0.5 to 3.7 bohr. Its D₂ calculation uses the same electronic curve with the deuteron reduced mass.
 

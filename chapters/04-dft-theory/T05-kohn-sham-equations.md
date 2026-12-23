@@ -49,8 +49,8 @@ For the densities under consideration assume a noninteracting description by dou
 
 ```math
 \begin{aligned}
-E_H[n]&=\frac12\iint\frac{n(\mathbf r)n(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3r\,d^3r',\\
-E_{xc}[n]&=F[n]-T_s[n]-E_H[n],\\
+E_H[n]&=\frac12\iint\frac{n(\mathbf r)n(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3r\,d^3r',\\[0pt]
+E_{xc}[n]&=F[n]-T_s[n]-E_H[n],\\[0pt]
 E&=T_s+\int v_{\rm ext}n+E_H+E_{xc}+E_{NN}.
 \end{aligned}
 ```
@@ -178,8 +178,8 @@ Use chemists' integrals. For a real symmetric $P$, differentiation of $`E_H=\fra
 
 ```math
 \begin{aligned}
-J_{\mu\nu}&=\sum_{\lambda\sigma}(\mu\nu|\lambda\sigma)P_{\lambda\sigma},\\
-n_g&=\sum_{\mu\nu}X_{g\mu}^{\rm AO} P_{\mu\nu}X_{g\nu}^{\rm AO},\\
+J_{\mu\nu}&=\sum_{\lambda\sigma}(\mu\nu|\lambda\sigma)P_{\lambda\sigma},\\[0pt]
+n_g&=\sum_{\mu\nu}X_{g\mu}^{\rm AO} P_{\mu\nu}X_{g\nu}^{\rm AO},\\[0pt]
 V_{\mu\nu}^{xc}&=\sum_g w_g X_{g\mu}^{\rm AO}v_{xc}(n_g)X_{g\nu}^{\rm AO}.
 \end{aligned}
 ```

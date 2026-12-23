@@ -257,3 +257,23 @@ $$
 This expression sums over all ordered AO pairs. In a check perturbing a symmetric pair of off-diagonal matrix elements together, both entries contribute. At fixed grid and orbitals, compare the numerical directional derivative with $\mathrm{Tr}(V^{xc}\delta D)$. A recipe can agree in total energy while failing that test.
 
 [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) drops the gradient term for local exchange. [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) changes variables to total density and spin polarization. [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) hands the partials to PySCF. [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) assembles the matrix explicitly. [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) holds each system's orbitals fixed to isolate changes in the energy expression.
+
+## 25–29 · Which terms require orbitals?
+
+Use real restricted orbitals, the spin-summed density matrix and the positive kinetic density. Let $G_k$ be the row of AO derivatives along axis $k$. Each grid point adds $\tau=\sum_k G_k D G_k^T/2$. Its variation at fixed basis gives
+
+$$
+V^\tau=\frac12\sum_{g,k}w_g f_{\tau,g} G_{kg}^T G_{kg}.
+$$
+
+This term depends on occupied orbitals through $D$. Fock exchange also depends on $D$, through the two-point density matrix. For a kernel $w$ the exchange contribution to the energy is $-a\,\mathrm{Tr}(D K_w[D])/4$. Interchanging the two AO pairs shows that varying either copy of $D$ contributes equally. The matrix is therefore $-a K_w[D]/2$.
+
+| Chapter | Semilocal integrand divided by density | Additional matrix beyond the density and gradient terms |
+|---|---|---|
+| [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) | TPSS exchange and correlation | Kinetic |
+| [26](chapters/08-local-and-semilocal-functionals/26-scan-and-rscan.md) | SCAN or rSCAN exchange and correlation | Kinetic |
+| [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | 75% PBE exchange and all PBE correlation | −0.125 times full exchange matrix |
+| [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | Full model exchange minus 25% short-range model exchange and all PBE correlation | −0.125 times short-range exchange matrix |
+| [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | Fitted exchange and both correlation channels | Kinetic and −0.27 times full exchange matrix |
+
+For an independent derivative check rotate an occupied column $c_i$ towards an empty column $c_a$. Differentiating the projector gives $D'=2(c_i c_a^T+c_a c_i^T)$. A single energy term can have a nonzero derivative $4c_i^TVc_a$ at a stationary solution. The derivative of the **sum** must vanish for every occupied–virtual rotation of a converged unconstrained determinant.

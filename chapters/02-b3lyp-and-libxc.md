@@ -79,7 +79,7 @@ Reference for 402 P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Fri
 ```math
 \begin{aligned}
 E_{xc}={}&E_x^{\rm LDA}+a_0(E_x^{\rm HF}-E_x^{\rm LDA})
-+a_x(E_x^{\rm B88}-E_x^{\rm LDA})\\
++a_x(E_x^{\rm B88}-E_x^{\rm LDA})\\[0pt]
 &+E_c^{\rm VWN}+a_c(E_c^{\rm LYP}-E_c^{\rm VWN}) .
 \end{aligned}
 ```
@@ -222,7 +222,7 @@ PySCF     [-0.33180433 -0.40048107 -0.04399258  0.2       ]
 
 ## 4 · Rebuild the four semilocal formulas in NumPy
 
-The expressions below are for **unpolarized** density $`n>0`$. They return energy per electron. For the general spin expressions see the [functional equations](https://www.molpro.com/manual/doku.php?id=density_functional_descriptions) and references returned by `xc.xc_reference`.
+The expressions below are for **unpolarized** density $`n\gt 0`$. They return energy per electron. For the general spin expressions see the [functional equations](https://www.molpro.com/manual/doku.php?id=density_functional_descriptions) and references returned by `xc.xc_reference`.
 
 ### Slater exchange and Becke 1988 exchange
 

@@ -68,8 +68,8 @@ Subtract the classical Hartree energy $`E_H[n]`$, constant along the path. Integ
 
 ```math
 \begin{aligned}
-W_\lambda[n]&=\langle W\rangle_\lambda-E_H[n],\\
-E_{xc}[n]&=\int_0^1 W_\lambda[n]\,d\lambda,\\
+W_\lambda[n]&=\langle W\rangle_\lambda-E_H[n],\\[0pt]
+E_{xc}[n]&=\int_0^1 W_\lambda[n]\,d\lambda,\\[0pt]
 W_\lambda[n]&=\frac12\iint
 \frac{n(\mathbf r)h_{xc}^\lambda(\mathbf r,\mathbf r')}{|\mathbf r-\mathbf r'|}
 \,d^3r\,d^3r'.

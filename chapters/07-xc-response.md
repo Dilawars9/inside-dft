@@ -119,7 +119,7 @@ The last term survives even at $`\mathbf q=0`$. In block form the point Hessian 
 
 ```math
 H=\begin{pmatrix}
-e_{nn} & 2e_{n\sigma}\mathbf q^T\\
+e_{nn} & 2e_{n\sigma}\mathbf q^T\\[0pt]
 2e_{n\sigma}\mathbf q & 4e_{\sigma\sigma}\mathbf q\mathbf q^T+2e_\sigma I_3
 \end{pmatrix}.
 ```

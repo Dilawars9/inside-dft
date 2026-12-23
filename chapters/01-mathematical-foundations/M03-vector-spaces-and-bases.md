@@ -169,7 +169,7 @@ The full squared error contains a cross term. At the optimum substitute $Sa=Bc$ 
 
 ```math
 \begin{aligned}
-L(a)&=c^\dagger T c-2\mathrm{Re}(a^\dagger Bc)+a^\dagger Sa,\\
+L(a)&=c^\dagger T c-2\mathrm{Re}(a^\dagger Bc)+a^\dagger Sa,\\[0pt]
 q&=a_*^\dagger Sa_*,\qquad L(a_*)=1-q.
 \end{aligned}
 ```

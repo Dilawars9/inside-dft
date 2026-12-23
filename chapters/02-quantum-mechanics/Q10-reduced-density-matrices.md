@@ -49,7 +49,7 @@ Let $`x=(\mathbf r,\sigma)`$ and $`\Psi`$ be a normalized antisymmetric $N$-elec
 
 ```math
 \begin{aligned}
-\gamma(x;x')&=N\int\Psi(x,X)\Psi^*(x',X)\,dX,\\
+\gamma(x;x')&=N\int\Psi(x,X)\Psi^*(x',X)\,dX,\\[0pt]
 \Gamma(x,y;x',y')&=N(N-1)\int\Psi(x,y,Y)\Psi^*(x',y',Y)\,dY .
 \end{aligned}
 ```

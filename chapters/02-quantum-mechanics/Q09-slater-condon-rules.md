@@ -81,8 +81,8 @@ A spin orbital is a product of a spatial orbital and a normalized alpha or beta 
 
 ```math
 \begin{aligned}
-h_{pq}&=h^{\rm spatial}_{pq}\delta_{\sigma_p\sigma_q},\\
-\langle pq|rs\rangle&=(pr|qs)\delta_{\sigma_p\sigma_r}\delta_{\sigma_q\sigma_s},\\
+h_{pq}&=h^{\rm spatial}_{pq}\delta_{\sigma_p\sigma_q},\\[0pt]
+\langle pq|rs\rangle&=(pr|qs)\delta_{\sigma_p\sigma_r}\delta_{\sigma_q\sigma_s},\\[0pt]
 g_{pqrs}=\langle pq\Vert rs\rangle&=\langle pq|rs\rangle-\langle pq|sr\rangle.
 \end{aligned}
 ```
@@ -119,8 +119,8 @@ On a diagonal each one-electron integral occurs once after normalization. For ea
 
 ```math
 \begin{aligned}
-H_{II} &= \sum_{i\in I}h_{ii}+\frac12\sum_{i,j\in I}g_{ijij},\\
-H_{aC,iC} &= \eta\left(h_{ai}+\sum_{j\in C}g_{ajij}\right),\\
+H_{II} &= \sum_{i\in I}h_{ii}+\frac12\sum_{i,j\in I}g_{ijij},\\[0pt]
+H_{aC,iC} &= \eta\left(h_{ai}+\sum_{j\in C}g_{ajij}\right),\\[0pt]
 H_{abC,ijC} &= \eta\,g_{abij}.
 \end{aligned}
 ```
@@ -131,7 +131,7 @@ For a single substitution the changed electron can interact with any common spec
 
 Compare bra $(0,2,6)$ with ket $(1,2,6)$. Both differing orbitals are already first and the phase is positive. Instead compare bra $(0,1,6)$ with ket $(1,2,6)$. Now 0 is first in the bra, while 2 must move past 1 in the ket. The common tail is $(1,6)$ and the sign is negative.
 
-For several differing labels, if their zero-based original positions are $`p_k`$ in ascending order, the $k$th label has to move past $`p_k-k`$ common entries. Count those moves on both sides. The order of the unique labels inside each group must match the corresponding integral indices.
+For several differing labels, if their zero-based original positions are $`p_k`$ in ascending order, the label at index $k$ has to move past $`p_k-k`$ common entries. Count those moves on both sides. The order of the unique labels inside each group must match the corresponding integral indices.
 
 ```python
 def slater_condon(bra, ket, h, g):

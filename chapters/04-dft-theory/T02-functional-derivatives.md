@@ -81,9 +81,9 @@ Define $u=s^2$ in terms of the local Fermi wave vector $`k_F=(3\pi^2 n)^{1/3}`$.
 ```math
 \begin{aligned}
 u&=\frac{\sigma}{4k_F^2n^2}=b\sigma n^{-8/3},\quad
-b=\frac{1}{4(3\pi^2)^{2/3}},\\
+b=\frac{1}{4(3\pi^2)^{2/3}},\\[0pt]
 F(u)&=1+\kappa-\frac{\kappa}{1+\mu u/\kappa},
-\qquad F'(u)=\frac{\mu}{(1+\mu u/\kappa)^2},\\
+\qquad F'(u)=\frac{\mu}{(1+\mu u/\kappa)^2},\\[0pt]
 f&=-C_x n^{4/3}F(u),\qquad C_x=\tfrac34(3/\pi)^{1/3}.
 \end{aligned}
 ```

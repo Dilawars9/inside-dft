@@ -562,11 +562,11 @@ antisymmetric combination, S=0/1/2 weights: [0. 1. 0.]
 k_{pq,rs}\,\hat{\mathbf S}_{pq}\cdot\hat{\mathbf S}_{rs}
 +\mathbf 1_{\mathrm{CV}}\otimes
 \left(\Delta K_{OO}^{\mathrm{nc}}-\Delta K_{g,g}^{T}\right)
-\right]\Pi_Q,\\
+\right]\Pi_Q,\\[0pt]
 \hat{\mathbf S}_{pq}
 &=\frac12\sum_{\sigma,\tau}
 a^\dagger_{p\sigma}\boldsymbol{\sigma}_{\sigma\tau}a_{q\tau},
-\qquad \hat{\mathbf s}_{p}=\hat{\mathbf S}_{pp},\\
+\qquad \hat{\mathbf s}_{p}=\hat{\mathbf S}_{pp},\\[0pt]
 \Delta K_{g,g}^{T}
 &=\tfrac12\left(k_{11,11}+2k_{11,22}+k_{22,22}\right).
 \end{aligned}
@@ -827,10 +827,10 @@ H2 Triplet: pair formula 0.6491268183 Eh | PySCF TDA 0.6491268183 Eh
 k_{ia,pq}\,\mathcal N\left(
 \hat{\mathbf S}_{ai}\cdot\hat{\mathbf S}_{pq}
 +\hat{\mathbf S}_{pq}\cdot\hat{\mathbf S}_{ai}
-\right)\right|\nu\right\rangle,\\
-\mathcal F&=(C\times O)\cup(O\times O)\cup(O\times V),\\
+\right)\right|\nu\right\rangle,\\[0pt]
+\mathcal F&=(C\times O)\cup(O\times O)\cup(O\times V),\\[0pt]
 w_{\mu\nu}&=\begin{cases}
-1/\sqrt{2}&\nu\in OO,\\
+1/\sqrt{2}&\nu\in OO,\\[0pt]
 1&\text{otherwise},
 \end{cases}
 \qquad \mu\in Q,\quad \nu\in P.
@@ -918,9 +918,9 @@ C_{\mathrm{mix}}[\mu,\nu]
 &=w_{\mu\nu}\left\langle\mu\left|
 \tfrac12\sum_{i\in C,\,a\in V}\Sigma_{ia}
 (\hat E_{ai}+\hat E_{ia})\right|\nu\right\rangle,\qquad
-\mu\in Q,\ \nu\in OO,\\
-\hat E_{pq}&=\sum_{\sigma} a^\dagger_{p\sigma}a_{q\sigma},\\
-\Sigma_{ia}&=k_{ia,11}+k_{ia,22}=\langle i|v_{\mathrm{xc}}^\alpha-v_{\mathrm{xc}}^\beta|a\rangle,\\
+\mu\in Q,\ \nu\in OO,\\[0pt]
+\hat E_{pq}&=\sum_{\sigma} a^\dagger_{p\sigma}a_{q\sigma},\\[0pt]
+\Sigma_{ia}&=k_{ia,11}+k_{ia,22}=\langle i|v_{\mathrm{xc}}^\alpha-v_{\mathrm{xc}}^\beta|a\rangle,\\[0pt]
 F^{\mathrm{nc-CV}}_{\mathrm{mix}}&=F_{ia}^\beta+\tfrac12\Sigma_{ia}.
 \end{aligned}
 \tag{8}
@@ -963,7 +963,7 @@ Using the LDA kernel in Eq. (2),
 \begin{aligned}
 \sum_{n=1}^2 k_{ia,O_nO_n}
 &=\int\eta_{ia}(\mathbf r)W(\mathbf r)
-\left[\phi_{O_1}^2(\mathbf r)+\phi_{O_2}^2(\mathbf r)\right]d\mathbf r\\
+\left[\phi_{O_1}^2(\mathbf r)+\phi_{O_2}^2(\mathbf r)\right]d\mathbf r\\[0pt]
 &=\int\eta_{ia}(\mathbf r)(v^\alpha_{\rm xc}-v^\beta_{\rm xc})(\mathbf r)\,d\mathbf r.
 \end{aligned}
 ```
@@ -991,9 +991,9 @@ Corrected mixed element: 8.292290465611654e-09
 ```math
 \begin{aligned}
 \Delta C^{\mathrm{pair}}_{\mathrm{CO}(j,O_r),\,\mathrm{CO}(i,O_c)}
-&=\varepsilon_{rc}\,k_{ji,O_{\bar c}O_{\bar r}},\\
+&=\varepsilon_{rc}\,k_{ji,O_{\bar c}O_{\bar r}},\\[0pt]
 \Delta C^{\mathrm{pair}}_{\mathrm{OV}(O_r,b),\,\mathrm{OV}(O_c,a)}
-&=\varepsilon_{rc}\,k_{ab,O_{\bar r}O_{\bar c}},\\
+&=\varepsilon_{rc}\,k_{ab,O_{\bar r}O_{\bar c}},\\[0pt]
 \varepsilon_{rc}&=\begin{cases}+1&r=c,\\-1&r\ne c.\end{cases}
 \end{aligned}
 \tag{9}
@@ -1063,12 +1063,12 @@ Local reference rotation: triplet shift -0.01151871, singlet shift +0.01151871 E
 ```math
 \begin{aligned}
 A^\Gamma_{PP}
-&=\Pi_P\left[A^\Gamma_{\mathrm{col}}+\Delta K^\Gamma\right]\Pi_P+\Delta C_{\mathrm{pair}}^\Gamma,\\
+&=\Pi_P\left[A^\Gamma_{\mathrm{col}}+\Delta K^\Gamma\right]\Pi_P+\Delta C_{\mathrm{pair}}^\Gamma,\\[0pt]
 A^\Gamma_{QQ}
-&=A_{QQ}^{\Gamma,\mathrm{CV}}+\Delta K_Q^\Gamma+\Delta J_Q^\Gamma,\\
+&=A_{QQ}^{\Gamma,\mathrm{CV}}+\Delta K_Q^\Gamma+\Delta J_Q^\Gamma,\\[0pt]
 A^\Gamma_{PQ}
 &=A_{PQ}^{\Gamma,\mathrm{CV}}+\Delta K_{PQ}^\Gamma+C_{\mathrm{mix}}^\Gamma,\qquad
-A^\Gamma_{QP}=(A^\Gamma_{PQ})^\mathsf{T},\\
+A^\Gamma_{QP}=(A^\Gamma_{PQ})^\mathsf{T},\\[0pt]
 \Delta C_{\mathrm{pair}}^T&=+\Delta C_{\mathrm{pair}},\qquad
 \Delta C_{\mathrm{pair}}^S=-\Delta C_{\mathrm{pair}}.
 \end{aligned}
@@ -1079,7 +1079,7 @@ A^\Gamma_{QP}=(A^\Gamma_{PQ})^\mathsf{T},\\
 +k_{ia,jb}\mathbf 1_\Gamma,\qquad
 A^\Gamma=
 \begin{pmatrix}
-A^\Gamma_{PP} & A^\Gamma_{PQ}\\
+A^\Gamma_{PP} & A^\Gamma_{PQ}\\[0pt]
 A^\Gamma_{QP} & A^\Gamma_{QQ}
 \end{pmatrix},\qquad
 A^\Gamma X_n^\Gamma=\omega_n^\Gamma X_n^\Gamma.

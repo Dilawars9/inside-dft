@@ -58,7 +58,7 @@ Begin with three orthonormal spin orbitals $a,b,c$. Antisymmetrize their product
 ```math
 \begin{aligned}
 \sqrt{6}\,\Psi(x_1,x_2,x_3)={}&
-a_1 b_2 c_3+b_1 c_2 a_3+c_1 a_2 b_3\\
+a_1 b_2 c_3+b_1 c_2 a_3+c_1 a_2 b_3\\[0pt]
 &-c_1 b_2 a_3-b_1 a_2 c_3-a_1 c_2 b_3 .
 \end{aligned}
 ```
@@ -110,7 +110,7 @@ The zeros come from $`\langle\alpha|\beta\rangle=0`$. For this particular spin a
 
 ## 3 · Implement the sign from inversions
 
-Count the pairs $`i<j`$ with $`\pi(i)>\pi(j)`$. Each adjacent swap changes the parity of that count. The permutation (2, 0, 1) has two inversions and enters with a plus sign. The following implementation is factorial in electron count. Use it to see the algebra and compare against a factorization-based determinant before scaling up.
+Count the pairs $`i\lt j`$ with $`\pi(i)\gt \pi(j)`$. Each adjacent swap changes the parity of that count. The permutation (2, 0, 1) has two inversions and enters with a plus sign. The following implementation is factorial in electron count. Use it to see the algebra and compare against a factorization-based determinant before scaling up.
 
 ```python
 def slater_amplitude(values):

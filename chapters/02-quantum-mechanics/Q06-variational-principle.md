@@ -78,15 +78,15 @@ angle 0.025   excited amplitude 0.024997   ΔE 0.00023433
 
 ## 2 · A single Gaussian, all integrals by hand
 
-Choose $`\phi_a=N_a e^{-ar^2}`$ with $`a>0`$. The one-dimensional Gaussian integral is $`\sqrt{\pi/p}`$, so the three-dimensional integral is $`(\pi/p)^{3/2}`$. Set $p=2a$ to get $`N_a=(2a/\pi)^{3/4}`$. Differentiating the integral with respect to $p$ supplies the second moment $`\langle r^2\rangle=3/(4a)`$.
+Choose $`\phi_a=N_a e^{-ar^2}`$ with $`a\gt 0`$. The one-dimensional Gaussian integral is $`\sqrt{\pi/p}`$, so the three-dimensional integral is $`(\pi/p)^{3/2}`$. Set $p=2a$ to get $`N_a=(2a/\pi)^{3/4}`$. Differentiating the integral with respect to $p$ supplies the second moment $`\langle r^2\rangle=3/(4a)`$.
 
 For kinetic energy use $`\nabla\phi_a=-2a\mathbf r\phi_a`$ and integration by parts. For attraction to a nucleus of charge $Z$, integrate the angular directions first.
 
 ```math
 \begin{aligned}
-T &=\tfrac12\int|\nabla\phi_a|^2d^3r=2a^2\langle r^2\rangle=\tfrac32 a,\\
+T &=\tfrac12\int|\nabla\phi_a|^2d^3r=2a^2\langle r^2\rangle=\tfrac32 a,\\[0pt]
 V &=-4\pi Z N_a^2\int_0^\infty r e^{-2ar^2}dr
-=-2Z\sqrt{2a/\pi},\\
+=-2Z\sqrt{2a/\pi},\\[0pt]
 E'(a)&=\tfrac32-Z\sqrt{2/\pi}\,a^{-1/2}.
 \end{aligned}
 ```
@@ -205,8 +205,8 @@ For the radial distribution $`p(r)=4\zeta^3r^2 e^{-2\zeta r}`$, split the square
 
 ```math
 \begin{aligned}
-J&=2\int_0^\infty\frac{p(r)}r\int_0^r p(s)\,ds\,dr\\
-&=2\zeta\int_0^\infty x e^{-x}[1-e^{-x}(1+x+x^2/2)]\,dx\\
+J&=2\int_0^\infty\frac{p(r)}r\int_0^r p(s)\,ds\,dr\\[0pt]
+&=2\zeta\int_0^\infty x e^{-x}[1-e^{-x}(1+x+x^2/2)]\,dx\\[0pt]
 &=2\zeta(1-1/4-1/4-3/16)=5\zeta/8.
 \end{aligned}
 ```

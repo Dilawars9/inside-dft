@@ -2,7 +2,7 @@
 
 [Chapters](../chapters/01-mathematical-foundations/README.md) · [Geometries](../molecules/README.md) · [Run locally](../README.md#run-locally)
 
-Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
+Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24 25 26 27 28 29` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
 
 | Calculation | Quantity | Reference | Suggested absolute tolerance |
 |---|---|---:|---:|
@@ -49,5 +49,10 @@ Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24` in a clean chec
 | 22 · Formaldehyde at 1.20 Å, BLYP/6-31G, level 1 | Total from Python callback in Eh | −114.43429270 | 2e-7 |
 | 23 · CO at 1.13 Å, RHF/cc-pVDZ, level 2 | PW91 XC energy and contribution from H₁ in Eh | −13.84555215 and 0.000004771 | 2e-7 |
 | 24 · Water dimer at 2.91 Å, RHF/6-31G*, level 2 | Counterpoise interaction on fixed orbitals in kcal/mol for PBE, revPBE, RPBE and PBEsol | −4.82854, −3.52175, −3.71989 and −5.53172 | 2e-4 |
+| 25 · Distorted water, RHF/cc-pVDZ, level 2 | TPSS XC energy in Eh | −9.24714317 | 2e-7 |
+| 26 · Acetylene, RHF/6-31G*, 65 shells and 590 directions | SCAN and rSCAN angular ranges in microhartree | 13.220 and 1.618 | 0.03 |
+| 27 · LiF at 1.564 Å, PBE0/6-31G, level 1 | Relaxed total in Eh | −107.27993714 | 2e-7 |
+| 28 · Ethylene, RHF/6-31G, level 1 | HSE06 total on RHF orbitals in Eh | −78.46705408 | 2e-6 |
+| 29 · Ammonia, M06-2X/6-31G*, level 2 | Planar minus 0.38 Å height at fixed N–H in kcal/mol | 6.528316 | 2e-4 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

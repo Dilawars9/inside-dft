@@ -49,9 +49,9 @@ Let $i,j$ denote electrons, $A,B$ nuclei, and $`M_A`$ a nuclear mass in electron
 
 ```math
 \begin{aligned}
-\hat H&=\hat T_N+\hat H_e(\mathbf R)+V_{NN}(\mathbf R),\\
+\hat H&=\hat T_N+\hat H_e(\mathbf R)+V_{NN}(\mathbf R),\\[0pt]
 \hat T_N&=-\sum_A \frac{1}{2M_A}\nabla_A^2,\qquad
-V_{NN}=\sum_{A\lt B}\frac{Z_AZ_B}{R_{AB}},\\
+V_{NN}=\sum_{A\lt B}\frac{Z_AZ_B}{R_{AB}},\\[0pt]
 \hat H_e&=-\frac12\sum_i\nabla_i^2
 -\sum_{iA}\frac{Z_A}{r_{iA}}+\sum_{i\lt j}\frac1{r_{ij}}.
 \end{aligned}
@@ -110,7 +110,7 @@ The product $`AB=e^{-R\xi}/\pi`$ depends on only one coordinate. Integrating azi
 ```math
 \begin{aligned}
 S&=\frac{R^3}{2}\int_1^\infty e^{-R\xi}(\xi^2-1/3)d\xi
-=e^{-R}(1+R+R^2/3),\\
+=e^{-R}(1+R+R^2/3),\\[0pt]
 K&=R^2\int_1^\infty \xi e^{-R\xi}d\xi=e^{-R}(1+R).
 \end{aligned}
 ```

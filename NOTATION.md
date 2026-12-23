@@ -78,3 +78,10 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - For closed shells, $\sigma=|\nabla n|^2$, $k_F=(3\pi^2 n)^{1/3}$, $k_s=\sqrt{4k_F/\pi}$ in atomic units, $s=\sqrt{\sigma}/(2k_F n)$ and $t=\sqrt{\sigma}/(2k_s n)$. B88 uses a spin-density gradient variable, so its argument requires the conversion in 22.
 - A grid weight multiplies $f=n\epsilon_{xc}$. The potential uses partial derivatives of $f$. See [the matrix derivation](THEORY.md).
 - In 24, $\Delta E=E_{AB}^{AB}-E_A^{AB}-E_B^{AB}$ uses the dimer basis in every term. Negative values mean attraction for the specified frozen fragment geometries.
+
+## 25–29 · Orbital dependence
+
+- $G_k$ contains AO derivatives. With spin-summed $D$, the positive kinetic energy density is $\tau=\frac12\sum_kG_kDG_k^T$. $\tau_W=\sigma/(8n)$ and $\tau_U=3k_F^2n/10$ are the one-orbital and uniform reference values.
+- TPSS uses $z=\tau_W/\tau$. SCAN uses $\alpha=(\tau-\tau_W)/\tau_U$. The regularized argument in 26 changes both numerator behavior and denominator.
+- In 27–29, $a$ denotes a fraction of exact exchange. In 28, $\omega$ has units of inverse bohr, $y=k_F r$ measures a scaled pair separation and $\nu=\omega/k_F$. The scalar hole shape $J(s,y)$ and the AO Hartree matrix $J$ have different roles.
+- In 29 the dimensionless spin kinetic variable $T$ is distinct from the total kinetic energy. $K_{\rm AO}$ distinguishes the exchange matrix from the uniform spin coefficient $K$. Heights use ångström and energy differences use kcal/mol.

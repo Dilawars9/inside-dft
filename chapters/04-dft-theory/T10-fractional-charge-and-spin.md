@@ -241,7 +241,7 @@ At finite $R$ even nonoverlapping fragments interact. For two well-separated nor
 
 ```math
 \begin{aligned}
-E_M({\rm H}_2^+)-E_M({\rm H})&\simeq 2d_q(1/2)+\frac{1-a_x}{4R},\\
+E_M({\rm H}_2^+)-E_M({\rm H})&\simeq 2d_q(1/2)+\frac{1-a_x}{4R},\\[0pt]
 E_M({\rm H}_2)-2E_M({\rm H})&\simeq 2d_s(1/2)-\frac{a_x}{2R}.
 \end{aligned}
 ```

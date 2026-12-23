@@ -16,8 +16,8 @@
 
 - [07 · Spin-flip and excited states](07-spin-flip-and-excited-states/README.md) · 10 of 10 available
 
-- [08 · Local and semilocal functionals](08-local-and-semilocal-functionals/README.md) · 5 of 7 available
+- [08 · Local and semilocal functionals](08-local-and-semilocal-functionals/README.md) · 7 of 7 available
 
-- [09 · Hybrid and double-hybrid functionals](09-hybrid-and-double-hybrid-functionals/README.md) · 0 of 6 available
+- [09 · Hybrid and double-hybrid functionals](09-hybrid-and-double-hybrid-functionals/README.md) · 3 of 6 available
 
 - [10 · Benchmarking](10-benchmarking/README.md) · 0 of 1 available

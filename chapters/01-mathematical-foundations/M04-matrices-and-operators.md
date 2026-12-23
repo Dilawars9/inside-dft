@@ -56,8 +56,8 @@ For a counterclockwise active rotation about z, the unit x vector moves to $`(\c
 
 ```math
 R_z(t)=\begin{pmatrix}
-\cos t&-\sin t&0\\
-\sin t&\cos t&0\\
+\cos t&-\sin t&0\\[0pt]
+\sin t&\cos t&0\\[0pt]
 0&0&1
 \end{pmatrix}.
 ```

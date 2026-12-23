@@ -62,7 +62,7 @@ Take $f=e^{-r}$ and integrate angles first. Two integrations by parts give the n
 
 ```math
 \begin{aligned}
-1&=4\pi |A|^2\int_0^\infty r^2e^{-2r}\,dr=\pi|A|^2,\\
+1&=4\pi |A|^2\int_0^\infty r^2e^{-2r}\,dr=\pi|A|^2,\\[0pt]
 P(r\le b)&=4\int_0^b r^2e^{-2r}\,dr
 =1-e^{-2b}(1+2b+2b^2).
 \end{aligned}

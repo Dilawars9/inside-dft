@@ -236,9 +236,9 @@ Thus, before multiplying by $`\eta c_x`$,
 
 ```math
 \begin{aligned}
-W_{ip,jq}&=s_p s_q(i\bar q|\bar p j),\\
-W_{pa,qb}&=s_p s_q(\bar p b|a\bar q),\\
-W_{ip,qb}&=\delta_{q,\bar p}\big[(ip|qb)-(iq|pb)\big],\\
+W_{ip,jq}&=s_p s_q(i\bar q|\bar p j),\\[0pt]
+W_{pa,qb}&=s_p s_q(\bar p b|a\bar q),\\[0pt]
+W_{ip,qb}&=\delta_{q,\bar p}\big[(ip|qb)-(iq|pb)\big],\\[0pt]
 A_\eta&=A_{\rm base}+\eta c_x W .
 \end{aligned}
 ```

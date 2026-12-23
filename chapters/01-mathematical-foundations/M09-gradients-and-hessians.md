@@ -184,7 +184,7 @@ For each hydrogen write $`u_\pm=(c,\pm s,0)`$ and $`v_\pm=(-s,\pm c,0)`$. The fa
 ```math
 \begin{aligned}
 \partial_r R_\pm &=u_\pm,&
-\partial_\theta R_\pm &= r v_\pm/2,\\
+\partial_\theta R_\pm &= r v_\pm/2,\\[0pt]
 \partial_{rr}R_\pm &=0,&
 \partial_{r\theta}R_\pm &=v_\pm/2,&
 \partial_{\theta\theta}R_\pm &=-r u_\pm/4.

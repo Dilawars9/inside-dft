@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "25": "TPSS exchange versus iso-orbital indicator and the distribution of electrons in bent water",
+    "26": "SCAN and rSCAN interpolation weights and acetylene orientation errors on a fixed grid",
+    "27": "Orbital relaxation energy and LiF orbital gap versus global exact exchange fraction",
+    "28": "Screened fraction of the Coulomb operator and the hybrid correction in ethylene",
+    "29": "Constrained ammonia inversion energy and its decomposition into five contributions",
     "20": "Overlap of Fermi spheres and local versus orbital exchange along the H₂ bond",
     "21": "Correlation per electron and spin potentials of VWN and PW92 at fixed density",
     "22": "B88 and LYP contributions to a formaldehyde carbonyl stretch and the BLYP energy curve",
@@ -72,6 +77,22 @@ alt = {
 }
 
 
+def github_math(text):
+    """Keep GitHub's Markdown layer from rewriting TeX before MathJax sees it."""
+    def display(m):
+        # A terminal double backslash otherwise gains a third slash in the HTML.
+        tex = m[1].strip().replace("\\\\\n", "\\\\[0pt]\n")
+        return "```math\n" + tex + "\n```"
+
+    def inline_tex(expr):
+        # Literal inequalities can become double-escaped HTML entities.
+        tex = expr.replace("<", r"\lt ").replace(">", r"\gt ")
+        return "$`" + tex + "`$" if re.search(r"[\\_*]", tex) else "$" + expr + "$"
+
+    return re.sub(r"\$\$(.*?)\$\$|\$([^$\n`]+)\$",
+                  lambda m: display(m) if m[1] is not None else inline_tex(m[2]), text, flags=re.S)
+
+
 def render(path):
     book = nbformat.read(path, as_version=4)
     nbformat.validate(book)
@@ -83,14 +104,7 @@ def render(path):
             for formula in re.findall(r"\$\$(.*?)\$\$", cell.source, flags=re.S):
                 if re.search(r"<[a-zA-Z]", formula):
                     raise ValueError(f"Use a LaTeX less-than command in {path.name}, cell {cell.id}")
-            # GitHub math fences keep TeX alignment and subscripts intact.
-            text = re.sub(r"\$\$(.*?)\$\$", lambda m: "```math\n" + m[1].strip() + "\n```",
-                          cell.source, flags=re.S)
-            # GitHub unescapes punctuation such as \, and \{ before MathJax.
-            # Protect inline TeX with GitHub's dollar + code-span syntax.
-            text = re.sub(r"\$([^$\n`]+)\$", lambda m: "$`" + m[1] + "`$"
-                          if re.search(r"[\\_*<>]", m[1]) else m[0], text)
-            blocks.append(text.strip())
+            blocks.append(github_math(cell.source).strip())
         elif cell.cell_type == "code":
             if cell.execution_count is None:
                 raise ValueError(f"Run all cells in {path} first")

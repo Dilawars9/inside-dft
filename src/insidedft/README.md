@@ -139,3 +139,22 @@ for recipe in (blyp_parts, pw91_parts, lambda n, s: pbe_family(n, s, "RPBE")):
 ```
 
 `dirac_exchange` returns energy per volume and both spin potentials. `local_correlation` returns energy per electron given total density, spin polarization and one of `VWN`, `PW92` or `PW_MOD`. The GGA recipes take a positive closed-shell density and its squared gradient. They return components per electron. `gga_partials` sums these components and differentiates their product with the density by complex steps. Preserve imaginary perturbations in any recipe you supply. Handle vacuum points before calling the recipes. See [the BLYP callback](../../chapters/08-local-and-semilocal-functionals/22-blyp.md) for a molecular example.
+
+## 25–29 · Kinetic density and orbital exchange
+
+Use the [meta-GGA and hybrid functions](metahybrid/__init__.py) with real restricted densities in atomic units. `fields` expects AO values and three derivative arrays in the PySCF order, plus a symmetric spin-summed matrix. `matrix` returns separate contributions for density, squared gradient and kinetic density. `jk` takes full four-index integrals in chemists' order. The notebooks provide the quadrature, screening contexts and SCF steps.
+
+```python
+import numpy as np
+from insidedft.metahybrid import tpss, scan, m06_2x, partials, hole_factor
+
+n = np.array([.01, .1, 1.])
+sigma = .6*n**(8/3)
+tau = sigma/(8*n) + .3*(3*np.pi**2)**(2/3)*n**(5/3)
+for recipe in (tpss, scan, lambda n,s,t: scan(n,s,t,True), m06_2x):
+    exc, vrho, vsigma, vtau = partials(recipe, n, sigma, tau)
+    print(exc, vtau)
+print(hole_factor(np.array([.1, .5, 2.]), .11/(3*np.pi**2*n)**(1/3)))
+```
+
+Use positive densities and kinetic energies with physical gradients. Mask near-vacuum points as in the notebooks. `partials` uses complex steps on smooth branches. At a tie or a boundary check one-sided limits separately. `m06_2x` includes the fitted exchange weight and returns semilocal terms only. Add 54% Fock exchange once. `hole_factor` uses SciPy from the notebook requirements and returns a dimensionless enhancement. Its second input is the screening parameter divided by the local Fermi wave vector.

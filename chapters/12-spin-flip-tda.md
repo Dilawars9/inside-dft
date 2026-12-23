@@ -388,8 +388,8 @@ The matrix-free MO expression still retains a four-index tensor. Use PySCF's dir
 
 ```math
 \begin{aligned}
-T_{\lambda\kappa}&=\sum_{jb}C_{\lambda j}X_{jb}C_{\kappa b},\\
-K_{\mu\nu}[T]&=\sum_{\lambda\kappa}(\mu\lambda|\nu\kappa)T_{\lambda\kappa},\\
+T_{\lambda\kappa}&=\sum_{jb}C_{\lambda j}X_{jb}C_{\kappa b},\\[0pt]
+K_{\mu\nu}[T]&=\sum_{\lambda\kappa}(\mu\lambda|\nu\kappa)T_{\lambda\kappa},\\[0pt]
 (C_o^TK[T]C_p)_{ia}&=\sum_{jb}(ij|ab)X_{jb}.
 \end{aligned}
 ```

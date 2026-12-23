@@ -149,7 +149,7 @@ physical residual 0.7481929207964136
 
 ## 3 · Construct coordinates where an ordinary solver works
 
-Diagonalize $`S=U\,\mathrm{diag}(s_i)U^\dagger`$. Keep the columns for which $`s_i>\tau s_{\max}`$. Divide **each retained column** by its own square root to obtain $`X=U_r\,\mathrm{diag}(s_r^{-1/2})`$. Multiplication shows $`X^\dagger S X=I_r`$. Write $c=Xy$ and multiply the orbital equation on the left by $`X^\dagger`$.
+Diagonalize $`S=U\,\mathrm{diag}(s_i)U^\dagger`$. Keep the columns for which $`s_i\gt \tau s_{\max}`$. Divide **each retained column** by its own square root to obtain $`X=U_r\,\mathrm{diag}(s_r^{-1/2})`$. Multiplication shows $`X^\dagger S X=I_r`$. Write $c=Xy$ and multiply the orbital equation on the left by $`X^\dagger`$.
 
 ```math
 (X^\dagger hX)y=y\epsilon,\qquad C=XY,\qquad C^\dagger S C=I_r.

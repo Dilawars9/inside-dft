@@ -74,20 +74,20 @@ Use the spin environment in requirements-spin.txt. Follow the determinant labels
 19 | Spin–orbit coupling and XAS | 15 | Compare valence and core spectroscopy.
 
 # 08-local-and-semilocal-functionals | Local and semilocal functionals
-Derive local exchange and spin correlation, implement BLYP inside PySCF and reconstruct the PW91 matrix. Compare four PBE variants on a common set of water dimer orbitals. Chapters 20–24 use the base environment and can be read independently of the spin-flip series.
+Derive local exchange and spin correlation, implement BLYP inside PySCF and reconstruct the PW91 matrix. Compare four PBE variants on a common set of water dimer orbitals. Use kinetic density in water and test rotational invariance in acetylene. Chapters 20–26 use the base environment and can be read independently of the spin-flip series.
 20 | LDA exchange | 01 | Intersect two Fermi spheres, build the H₂ matrix and test one-electron self-interaction.
 21 | VWN and PW92 | 20 | Recover both spin potentials for triplet O₂ with VWN, PW92 and modified PW92.
 22 | BLYP | 02 21 | Install B88 and LYP as a Python callback and stretch the C–O bond in formaldehyde.
 23 | PW91 | 21 | Build the PW91 matrix in CO and identify the contribution of the smaller correlation correction.
 24 | revPBE, RPBE and PBEsol | 01 23 | Compare enhancement curves and counterpoise-corrected water dimer energies.
-25 | TPSS | 04 | Resolve kinetic-energy dependence.
-26 | SCAN and rSCAN | 04 25 | Compare interpolation and grid sensitivity.
+25 | TPSS | 04 | Build the kinetic contribution to the water XC matrix and test it by orbital rotation.
+26 | SCAN and rSCAN | 04 25 | Rotate acetylene to separate angular scatter, radial bias and functional changes.
 
 # 09-hybrid-and-double-hybrid-functionals | Hybrid and double-hybrid functionals
-Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Chapters 02, 05 and 06 provide working examples.
-27 | PBE0 | 01 T07 | Vary exact exchange.
-28 | HSE06 | 05 27 | Screen the exchange interaction.
-29 | M06-2X | 25 27 | Examine a parameterized hybrid meta-GGA.
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia.
+27 | PBE0 | 01 T07 | Solve the LiF hybrid equations and compare the relaxed energy with its tangent.
+28 | HSE06 | 05 27 | Integrate a screened exchange hole and contract short-range exchange for ethylene.
+29 | M06-2X | 25 27 | Reconstruct both spin channels and the fitted exchange along ammonia inversion.
 30 | ωB97X and ωB97X-V | 05 06 | Combine range separation with nonlocal correlation.
 31 | B2PLYP | 22 27 | Add perturbative correlation.
 32 | DSD double hybrids | 31 | Scale like- and unlike-spin contributions.

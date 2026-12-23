@@ -157,7 +157,7 @@ In an orthonormal complete basis, inserting the identity between two operators g
 ```math
 \begin{aligned}
 c^\dagger(Z^{(2)}-ZS^{-1}Z)c
-&=\langle\psi|\hat z(1-P)\hat z|\psi\rangle\\
+&=\langle\psi|\hat z(1-P)\hat z|\psi\rangle\\[0pt]
 &=\|(1-P)\hat z|\psi\rangle\|^2\ge0.
 \end{aligned}
 ```

@@ -49,7 +49,7 @@ Group all normalized antisymmetric finite-kinetic-energy states by their densiti
 
 ```math
 \begin{aligned}
-F_{\rm LL}[n]&=\inf_{\Psi\mapsto n}\langle\Psi|\hat T+\hat W|\Psi\rangle,\\
+F_{\rm LL}[n]&=\inf_{\Psi\mapsto n}\langle\Psi|\hat T+\hat W|\Psi\rangle,\\[0pt]
 E[v]&=\inf_n\left\{F_{\rm LL}[n]+\int vn\right\}.
 \end{aligned}
 ```
@@ -78,7 +78,7 @@ The first two are even under simultaneous inversion and the last is odd. Split o
 
 ```math
 \begin{aligned}
-A &=2t_{gg}+(gg|gg), & B &=2t_{uu}+(uu|uu),\\
+A &=2t_{gg}+(gg|gg), & B &=2t_{uu}+(uu|uu),\\[0pt]
 K &=(gu|gu), & C_o&=t_{gg}+t_{uu}+(gg|uu)+K.
 \end{aligned}
 ```
@@ -168,7 +168,7 @@ A phase scan alone gives only an upper bound. Take **any** singlet density opera
 ```math
 \begin{aligned}
 \mathrm{Tr}(\Gamma M)
-&=aA+bB+wC_o+2K\mathrm{Re}\,\Gamma_{GU}\\
+&=aA+bB+wC_o+2K\mathrm{Re}\,\Gamma_{GU}\\[0pt]
 &\ge(1-p)A+pB+w[C_o-(A+B)/2]-2K\sqrt{ab}.
 \end{aligned}
 ```

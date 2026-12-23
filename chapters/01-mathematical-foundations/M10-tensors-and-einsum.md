@@ -155,7 +155,7 @@ T_{p\nu\lambda\eta}=\sum_\mu C_{\mu p}^*(\mu\nu|\lambda\eta),
 \qquad U_{pq\lambda\eta}=\sum_\nu T_{p\nu\lambda\eta} C_{\nu q}.
 ```
 
-Two further contractions complete the transformation. Each step computes order $n^4$ elements with one length-$n$ sum. The leading cost is order $n^5$ for four full index ranges. Restricting the ranges early often saves considerable work. The first array below has shape $(o,n,n,n)$ when the first matrix is $O$.
+Two further contractions complete the transformation. Each step computes order $n^4$ elements with one sum of length $n$. The leading cost is order $n^5$ for four full index ranges. Restricting the ranges early often saves considerable work. The first array below has shape $(o,n,n,n)$ when the first matrix is $O$.
 
 ```python
 def transform_eri(eri, C1, C2, C3, C4):

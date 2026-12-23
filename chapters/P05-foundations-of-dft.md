@@ -97,7 +97,7 @@ Correlation includes a **kinetic** contribution because the interacting and refe
 
 ### Where the exchange–correlation hole enters
 
-For a state with a fixed number of electrons $N$, let $`P(\mathbf r,\mathbf r')`$ count ordered electron pairs. Fix one electron at a point where $`n(\mathbf r)>0`$. Divide the pair density by $`n(\mathbf r)`$ to obtain the conditional density of the remaining electrons. Subtracting the full density gives the exchange–correlation hole,
+For a state with a fixed number of electrons $N$, let $`P(\mathbf r,\mathbf r')`$ count ordered electron pairs. Fix one electron at a point where $`n(\mathbf r)\gt 0`$. Divide the pair density by $`n(\mathbf r)`$ to obtain the conditional density of the remaining electrons. Subtracting the full density gives the exchange–correlation hole,
 
 ```math
 h_{xc}(\mathbf r,\mathbf r')=P(\mathbf r,\mathbf r')/n(\mathbf r)-n(\mathbf r'),
@@ -384,7 +384,7 @@ The next chapter opens the pointwise PBE evaluator and builds the actual AO pote
 
 ## 9 · Worked investigation — derive a scaling constraint
 
-For $`\gamma>0`$ define $`n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)`$. Compressing all coordinates by the same factor preserves particle number. Substitute $`\mathbf u=\gamma\mathbf r`$ in the integrals. The volume element contributes $`\gamma^{-3}`$ and the density gradient contributes $`\gamma^4`$. Thus $`T_{\rm TF}`$ and $`T_W`$ scale as $`\gamma^2`$, while Dirac exchange scales as $`\gamma`$. The reduced gradient $`s=|\nabla n|/(2k_F n)`$ is invariant at corresponding points because $`k_F`$ scales linearly.
+For $`\gamma\gt 0`$ define $`n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)`$. Compressing all coordinates by the same factor preserves particle number. Substitute $`\mathbf u=\gamma\mathbf r`$ in the integrals. The volume element contributes $`\gamma^{-3}`$ and the density gradient contributes $`\gamma^4`$. Thus $`T_{\rm TF}`$ and $`T_W`$ scale as $`\gamma^2`$, while Dirac exchange scales as $`\gamma`$. The reduced gradient $`s=|\nabla n|/(2k_F n)`$ is invariant at corresponding points because $`k_F`$ scales linearly.
 
 Use the **original** grid points as the transformed coordinates and divide the volume weights by $`\gamma^3`$. This tests the change of variables algebraically at the same quadrature accuracy. Keep the original tail mask so the retained domain also scales.
 

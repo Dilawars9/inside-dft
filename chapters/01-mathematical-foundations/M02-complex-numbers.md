@@ -113,9 +113,9 @@ Multiply by its conjugate. The mixed products contain opposite phases, whose ima
 ```math
 \begin{aligned}
 f_\phi^* f_\phi
-&=\chi_A^2+\chi_B^2+(e^{i\phi}+e^{-i\phi})\chi_A\chi_B\\
-&=\chi_A^2+\chi_B^2+2\cos\phi\,\chi_A\chi_B,\\
-N_\phi&=\int f_\phi^* f_\phi\,d^3r=2+2s\cos\phi,\\
+&=\chi_A^2+\chi_B^2+(e^{i\phi}+e^{-i\phi})\chi_A\chi_B\\[0pt]
+&=\chi_A^2+\chi_B^2+2\cos\phi\,\chi_A\chi_B,\\[0pt]
+N_\phi&=\int f_\phi^* f_\phi\,d^3r=2+2s\cos\phi,\\[0pt]
 \psi_\phi&=f_\phi/\sqrt{N_\phi}.
 \end{aligned}
 ```

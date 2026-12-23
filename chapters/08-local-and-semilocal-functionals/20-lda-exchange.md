@@ -114,8 +114,8 @@ Substitute $`K_\sigma=(6\pi^2n_\sigma)^{1/3}`$. The fourth power produces an ene
 
 ```math
 \begin{aligned}
-f_x&=-\frac34(6/\pi)^{1/3}(n_\alpha^{4/3}+n_\beta^{4/3}),\\
-v_{x\sigma}&=\partial f_x/\partial n_\sigma=-(6n_\sigma/\pi)^{1/3},\\
+f_x&=-\frac34(6/\pi)^{1/3}(n_\alpha^{4/3}+n_\beta^{4/3}),\\[0pt]
+v_{x\sigma}&=\partial f_x/\partial n_\sigma=-(6n_\sigma/\pi)^{1/3},\\[0pt]
 \epsilon_x(n,0)&=-\frac34(3n/\pi)^{1/3}.
 \end{aligned}
 ```

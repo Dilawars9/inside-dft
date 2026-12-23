@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**59 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**64 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
@@ -73,6 +73,10 @@ Compare your potential with Libxc.
 **Read functional source code**<br>
 [T02](chapters/04-dft-theory/T02-functional-derivatives.md) → [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) → [01](chapters/01-density-to-pbe.md) → [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) → [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md)<br>
 Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback.
+
+**Build a hybrid meta-GGA**<br>
+[04](chapters/04-r2scan.md) → [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) → [26](chapters/08-local-and-semilocal-functionals/26-scan-and-rscan.md) → [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) → [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) → [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md)<br>
+Derive the kinetic and Fock terms separately, distinguish global and screened exchange, then combine both derivatives for ammonia.
 
 **Compare gradient approximations**<br>
 [T08](chapters/04-dft-theory/T08-density-scaling.md) → [01](chapters/01-density-to-pbe.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) → [06](chapters/06-vv10.md)<br>
@@ -148,6 +152,18 @@ Start with one density and its derivatives, then test the full molecular calcula
 | [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) | Move the gradient marker through 0.1 at fixed density. | The small correction peaks in magnitude. Remove it and check the orbital derivative. |
 | [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) | Switch between revPBE and RPBE near 2.91 Å. | The exchange curves cross. The molecular ordering also depends on which gradients the dimer and fragments sample. |
 
+## Meta-GGA and hybrid experiments
+
+Read 25 and 26 after 04. For a direct route to 29, combine the kinetic matrix of 25 with the restricted Fock contraction of 27. The [reusable formulas](src/insidedft/metahybrid/__init__.py) also appear inside the notebooks. Every slider uses cached data or a small local calculation.
+
+| Chapter | Experiment | How to interpret it |
+|---|---|---|
+| [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) | Vary α at fixed s. Compare the orbital derivative with and without the kinetic matrix. | Matching the energy alone leaves the kinetic derivative untested. |
+| [26](chapters/08-local-and-semilocal-functionals/26-scan-and-rscan.md) | Compare 35 and 65 radial shells at 302 directions. Toggle the correlation switch. | Read both the spread with rotation and the shift in the angular mean. |
+| [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Move from 25% to either endpoint of the exchange scan. | A fixed determinant gives the tangent. The relaxed energy drops below it. |
+| [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | Compare zero screening, HSE06 and 0.6 inverse bohr. | The kernel weakens monotonically. The difference between two exchange energies can change sign. |
+| [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | Compare opposite heights and add the five contributions at the planar geometry. | Reflection tests symmetry. A second grid tests integration. The path keeps N–H distances fixed. |
+
 ## Find a subject
 
 | Part | Topic | Available |
@@ -159,8 +175,8 @@ Start with one density and its derivatives, then test the full molecular calcula
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
-| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 5 of 7 |
-| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
+| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 7 of 7 |
+| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 3 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
 Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves. T09 computes three fluorine charge states on two grids. T10 builds six H₂ geometries before activating its controls.
@@ -270,7 +286,7 @@ Use the spin environment in requirements-spin.txt. Follow the determinant labels
 
 ## 08 · Local and semilocal functionals
 
-Derive local exchange and spin correlation, implement BLYP inside PySCF and reconstruct the PW91 matrix. Compare four PBE variants on a common set of water dimer orbitals. Chapters 20–24 use the base environment and can be read independently of the spin-flip series.
+Derive local exchange and spin correlation, implement BLYP inside PySCF and reconstruct the PW91 matrix. Compare four PBE variants on a common set of water dimer orbitals. Use kinetic density in water and test rotational invariance in acetylene. Chapters 20–26 use the base environment and can be read independently of the spin-flip series.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
@@ -279,20 +295,20 @@ Derive local exchange and spin correlation, implement BLYP inside PySCF and reco
 | [22 · BLYP](chapters/08-local-and-semilocal-functionals/22-blyp.md) | [02](chapters/02-b3lyp-and-libxc.md) [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Install B88 and LYP as a Python callback and stretch the C–O bond in formaldehyde. | [View](notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) |
 | [23 · PW91](chapters/08-local-and-semilocal-functionals/23-pw91.md) | [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Build the PW91 matrix in CO and identify the contribution of the smaller correlation correction. | [View](notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) |
 | [24 · revPBE, RPBE and PBEsol](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) | [01](chapters/01-density-to-pbe.md) [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) | Compare enhancement curves and counterpoise-corrected water dimer energies. | [View](notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) |
-| 25 · TPSS | [04](chapters/04-r2scan.md) | Resolve kinetic-energy dependence. | Planned |
-| 26 · SCAN and rSCAN | [04](chapters/04-r2scan.md) 25 | Compare interpolation and grid sensitivity. | Planned |
+| [25 · TPSS](chapters/08-local-and-semilocal-functionals/25-tpss.md) | [04](chapters/04-r2scan.md) | Build the kinetic contribution to the water XC matrix and test it by orbital rotation. | [View](notebooks/08-local-and-semilocal-functionals/25-tpss.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/25-tpss.ipynb) |
+| [26 · SCAN and rSCAN](chapters/08-local-and-semilocal-functionals/26-scan-and-rscan.md) | [04](chapters/04-r2scan.md) [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) | Rotate acetylene to separate angular scatter, radial bias and functional changes. | [View](notebooks/08-local-and-semilocal-functionals/26-scan-and-rscan.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/26-scan-and-rscan.ipynb) |
 
 ## 09 · Hybrid and double-hybrid functionals
 
-Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Chapters 02, 05 and 06 provide working examples.
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| 27 · PBE0 | [01](chapters/01-density-to-pbe.md) [T07](chapters/04-dft-theory/T07-adiabatic-connection.md) | Vary exact exchange. | Planned |
-| 28 · HSE06 | [05](chapters/05-cam-b3lyp.md) 27 | Screen the exchange interaction. | Planned |
-| 29 · M06-2X | 25 27 | Examine a parameterized hybrid meta-GGA. | Planned |
+| [27 · PBE0](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | [01](chapters/01-density-to-pbe.md) [T07](chapters/04-dft-theory/T07-adiabatic-connection.md) | Solve the LiF hybrid equations and compare the relaxed energy with its tangent. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/27-pbe0.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/27-pbe0.ipynb) |
+| [28 · HSE06](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | [05](chapters/05-cam-b3lyp.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Integrate a screened exchange hole and contract short-range exchange for ethylene. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/28-hse06.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/28-hse06.ipynb) |
+| [29 · M06-2X](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Reconstruct both spin channels and the fitted exchange along ammonia inversion. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/29-m06-2x.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/29-m06-2x.ipynb) |
 | 30 · ωB97X and ωB97X-V | [05](chapters/05-cam-b3lyp.md) [06](chapters/06-vv10.md) | Combine range separation with nonlocal correlation. | Planned |
-| 31 · B2PLYP | [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) 27 | Add perturbative correlation. | Planned |
+| 31 · B2PLYP | [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Add perturbative correlation. | Planned |
 | 32 · DSD double hybrids | 31 | Scale like- and unlike-spin contributions. | Planned |
 
 ## 10 · Benchmarking
