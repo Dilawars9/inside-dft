@@ -117,3 +117,26 @@ H_q=J^T H_x J+\sum_a(\partial_{x_a}E)\,\nabla_q^2 x_a.
 $$
 
 **Which axes are paired?** In [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md), exchange changes $(ia|jb)$ to $(ib|ja)$ for real spatial orbitals. Interchanging the two electron pairs gives $(jb|ia)$ and leaves the original value unchanged. Compare mixed occupied pairs to test the difference.
+
+## 8 · What is measured in a finite orbital space?
+
+[Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) computes the probability of a spatial region by integrating the squared amplitude over that region. [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) projects onto an orbital subspace. A spatial partition and an orbital expansion answer different questions. Two overlapping atomic orbitals define two separate projection tests.
+
+For AO functions $X$, metric $S=X^\dagger X$ and independent coefficient columns $B$, the coefficient projector onto their span and its AO integral matrix are related by
+
+$$
+P=B(B^\dagger S B)^{-1} B^\dagger S,\qquad
+P^2=P,\quad P^\dagger S=SP,\quad
+\Pr(\mathrm{yes})=c^\dagger S P c.
+$$
+
+[Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) puts this distinction to work. For $Z=X^\dagger \hat z X$, the missing part of the second moment is the squared norm outside the finite span. The full-space projector onto the AO span is $\Pi=X S^{-1}X^\dagger$.
+
+$$
+\langle\psi|\hat z^2|\psi\rangle-c^\dagger Z S^{-1} Z c
+=\|(1-\Pi)\hat z|\psi\rangle\|^2.
+$$
+
+[Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) changes to a sampled radial representation. For grid spacing $h$, the metric for reduced radial function samples is $hI$. A Euclidean-normalized eigenvector must be divided by $\sqrt h$. Vary the spacing and the outer wall separately.
+
+[Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) changes to a spin product basis. In the two-spin-½ space, the only eigenvalues of total spin squared are 0 and 2 in atomic units. The corresponding triplet and singlet projectors are $S^2/2$ and $I-S^2/2$. Additional spin sectors require a new spectral decomposition.

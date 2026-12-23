@@ -2,13 +2,25 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**34 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**39 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
 **Start with vectors**<br>
 [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) → [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) → [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) → [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
 Recover the electron count of water.
+
+**Learn quantum mechanics**<br>
+[Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) → [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [P02](chapters/P02-electrons-and-correlation.md)<br>
+Follow probability, measurement, confinement and spin into many-electron states.
+
+**Connect a state to a property**<br>
+[M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [07](chapters/07-xc-response.md)<br>
+Use energy differences and transition integrals to calculate a response.
+
+**Compare isotopes**<br>
+[M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) → [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) → [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) → [P04](chapters/P04-hartree-fock-scf.md)<br>
+Separate boundary errors, potential errors and nuclear mass effects.
 
 **Understand the basis**<br>
 [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
@@ -35,7 +47,7 @@ Compare your potential with Libxc.
 Separate local and nonlocal terms.
 
 **Follow a spin flip**<br>
-[P02](chapters/P02-electrons-and-correlation.md) → [03](chapters/03-spin-pbe.md) → [07](chapters/07-xc-response.md) → [08](chapters/08-tddft.md) → [10](chapters/10-spin-algebra.md) → [11](chapters/11-triplet-reference.md) → [12](chapters/12-spin-flip-tda.md) → [13](chapters/13-transverse-kernel.md) → [14](chapters/14-mixed-reference.md) → [15](chapters/15-openqp-mrsf.md) → [16](chapters/16-nc-cv-mrsf.md)<br>
+[Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [P02](chapters/P02-electrons-and-correlation.md) → [03](chapters/03-spin-pbe.md) → [07](chapters/07-xc-response.md) → [08](chapters/08-tddft.md) → [10](chapters/10-spin-algebra.md) → [11](chapters/11-triplet-reference.md) → [12](chapters/12-spin-flip-tda.md) → [13](chapters/13-transverse-kernel.md) → [14](chapters/14-mixed-reference.md) → [15](chapters/15-openqp-mrsf.md) → [16](chapters/16-nc-cv-mrsf.md)<br>
 Track the reference and spin blocks.
 
 **Read a gradient or spectrum**<br>
@@ -54,12 +66,24 @@ Follow M06–M10 in order or choose a question below. Each notebook creates its 
 | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) · When is the projected Hessian incomplete? | Hold the O–H lengths fixed and compare two predictions at a 14° displacement. |
 | [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) · Can symmetry hide an exchange error? | Compare blocks (0,0) and (0,1), then repeat the energy sum with the core frozen. |
 
+## Quantum mechanics experiments
+
+Use the controls after running each notebook. Write down a prediction before moving the slider.
+
+| Chapter | Change one quantity | What should survive? |
+|---|---|---|
+| [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) | Advance an equal-weight superposition by half a period. | The two energy populations stay equal while the right-side probability changes. |
+| [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) | Switch from overlapping orbital tests to perpendicular alternatives. | The state is fixed. Only the exclusive alternatives must sum to one. |
+| [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | Vary relative phase at fixed energy populations. | The position distribution changes while the energy spread is fixed. |
+| [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | Switch H₂ to D₂ at the same vibrational index. | The electronic potential and node count are unchanged. The level spacing changes. |
+| [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | Take the coupled-spin phase from 0° to 180°. | Total z projection remains zero while triplet becomes singlet. |
+
 ## Find a subject
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
-| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 0 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 5 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
 | 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
@@ -69,7 +93,7 @@ Follow M06–M10 in order or choose a question below. Each notebook creates its 
 | 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
-Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries.
+Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes.
 
 ## 01 · Mathematical foundations
 
@@ -90,18 +114,18 @@ Build the algebra behind a molecular calculation. Start with arithmetic, angles 
 
 ## 02 · Quantum mechanics
 
-Connect amplitudes and operators with measurements and fermionic states. M02 and M05 provide working examples while these chapters are in development.
+Follow one electron from position probabilities to energy measurements. Build a radial solver, compare H₂ with D₂ and connect angular momentum to the two open shells of O₂. Start with Q01 or follow the background links for a mathematics refresher.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| Q01 · Wavefunctions and probability | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Normalize a hydrogen wavefunction. | Planned |
-| Q02 · Hilbert spaces and bra–ket notation | Q01 [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Compare orbital overlaps. | Planned |
-| Q03 · Operators and observables | Q02 [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Evaluate kinetic and potential energies. | Planned |
-| Q04 · Schrödinger equation | Q03 [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Solve a radial equation. | Planned |
-| Q05 · Angular momentum and spin | Q03 | Resolve the hydrogen 2p manifold. | Planned |
-| Q06 · Variational principle | Q04 [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize atomic trial functions. | Planned |
+| [Q01 · Wavefunctions and probability](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Derive hydrogen probabilities and follow a wave packet across H₂⁺. | [View](notebooks/02-quantum-mechanics/Q01-wavefunctions-and-probability.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q01-wavefunctions-and-probability.ipynb) |
+| [Q02 · Hilbert spaces and bra–ket notation](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) | [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Build a dual basis and compare orbital projections in HeH⁺. | [View](notebooks/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.ipynb) |
+| [Q03 · Operators and observables](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Measure energy, position uncertainty and axial response in H₂⁺. | [View](notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) |
+| [Q04 · Schrödinger equation](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings. | [View](notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) |
+| [Q05 · Angular momentum and spin](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | Resolve the p manifold, couple two spins and test triplet oxygen. | [View](notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) |
+| Q06 · Variational principle | [Q04](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize atomic trial functions. | Planned |
 | Q07 · Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve. | Planned |
-| Q08 · Antisymmetry and determinants | Q05 Q07 | Antisymmetrize three electrons. | Planned |
+| Q08 · Antisymmetry and determinants | [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) Q07 | Antisymmetrize three electrons. | Planned |
 | Q09 · Slater–Condon rules | Q08 | Explain exchange splitting. | Planned |
 | Q10 · Reduced density matrices | Q09 | Read natural occupations during dissociation. | Planned |
 

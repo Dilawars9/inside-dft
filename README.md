@@ -17,12 +17,12 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
 
 <!-- learning:start -->
-**34 chapters available · 68 in the full learning plan**
+**39 chapters available · 68 in the full learning plan**
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
-| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 0 of 10 |
+| 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 5 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
 | 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
@@ -46,6 +46,18 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | [M08 · Differential and integral calculus](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) | Normalize H 1s and verify the gradient and Laplacian of H₂. | [View](notebooks/01-mathematical-foundations/M08-multivariable-calculus.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M08-multivariable-calculus.ipynb) |
 | [M09 · Gradients, Hessians and chain rules](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Transform the Hessian of water and test the missing curvature term. | [View](notebooks/01-mathematical-foundations/M09-gradients-and-hessians.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M09-gradients-and-hessians.ipynb) |
 | [M10 · Tensor notation and contractions](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Transform LiH integrals and verify a spin-summed MP2 energy. | [View](notebooks/01-mathematical-foundations/M10-tensors-and-einsum.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M10-tensors-and-einsum.ipynb) |
+
+### Quantum mechanics
+
+[Five interactive experiments](LEARNING.md#quantum-mechanics-experiments) · [Quantum mechanics index](chapters/02-quantum-mechanics/README.md)
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [Q01 · Wavefunctions and probability](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Derive hydrogen probabilities and follow a wave packet across H₂⁺. | [View](notebooks/02-quantum-mechanics/Q01-wavefunctions-and-probability.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q01-wavefunctions-and-probability.ipynb) |
+| [Q02 · Hilbert spaces and bra–ket notation](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) | [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Build a dual basis and compare orbital projections in HeH⁺. | [View](notebooks/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.ipynb) |
+| [Q03 · Operators and observables](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) | [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Measure energy, position uncertainty and axial response in H₂⁺. | [View](notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q03-operators-and-observables.ipynb) |
+| [Q04 · Schrödinger equation](chapters/02-quantum-mechanics/Q04-schrodinger-equation.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Recover hydrogen levels and predict the H₂ and D₂ vibrational spacings. | [View](notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q04-schrodinger-equation.ipynb) |
+| [Q05 · Angular momentum and spin](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) | [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | Resolve the p manifold, couple two spins and test triplet oxygen. | [View](notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/02-quantum-mechanics/Q05-angular-momentum-and-spin.ipynb) |
 <!-- learning:end -->
 
 [Reusable Python](src/insidedft/README.md) · [Geometries](molecules/README.md) · [Benchmarks](benchmarks/README.md) · [Examples](examples/README.md) · [Research questions](research/README.md)

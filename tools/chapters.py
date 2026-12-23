@@ -8,6 +8,12 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "Q01": "H₂⁺ wavefunction density along the bond and probability of finding the electron on the right",
+    "Q02": "Nonorthogonal measurement directions and projection probabilities for HeH⁺",
+    "Q03": "Energy outcomes and the spread of the H₂⁺ position distribution",
+    "Q04-1": "Hydrogen radial functions and their probability densities for the first three s states",
+    "Q04-2": "A vibrational state and its probability density on the shared H₂ and D₂ potential",
+    "Q05": "Angular momentum probabilities, rotating spin and the singlet and triplet sectors",
     "M06": "Water basis singular values and orthogonality errors as two columns coincide",
     "M07": "H₂⁺ potential curves and axial probability density at the selected separation",
     "M08": "Hydrogen radial distribution and bond-axis density derivatives for H₂",
@@ -71,7 +77,9 @@ def render(path):
                     if "image/png" in out.data:
                         name = f"figures/{path.stem}-{len(figures)+1}.png"
                         figures[name] = base64.b64decode(out.data["image/png"])
-                        blocks.append(f"![{alt.get(path.stem.split('-')[0], 'Notebook figure')}]({name})")
+                        key = path.stem.split("-")[0]
+                        caption = alt.get(f"{key}-{len(figures)}",alt.get(key,"Notebook figure"))
+                        blocks.append(f"![{caption}]({name})")
                         continue
                     text = out.data["text/plain"]
                 else:
@@ -105,7 +113,7 @@ def main():
             NotebookClient(book, kernel_name="python3", timeout=180, record_timing=False).execute()
             book.metadata.pop("language_info", None)
             # Keep static plots portable. Recreate live controls only on Run all.
-            if path.stem.startswith("M"):
+            if path.stem.startswith(("M","Q")):
                 book.metadata.pop("widgets", None)
                 for cell in book.cells:
                     if "interactive" in cell.metadata.get("tags", []):

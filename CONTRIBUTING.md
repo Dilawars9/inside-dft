@@ -16,4 +16,6 @@ python tools/test_controls.py
 
 To run the second half of the mathematics series together, use `python tools/chapters.py --run --only M06 M07 M08 M09 M10`.
 
+For Q01–Q05 together use `python tools/chapters.py --run --only Q01 Q02 Q03 Q04 Q05`.
+
 The first command executes the notebook and rewrites its paired Markdown and figures. The navigation builder derives availability from file pairs. Edit the catalog for topic titles, prerequisites and investigations. Edit the README outside the generated learning markers. Review rendered math, saved outputs, figures and the staged diff before publishing.

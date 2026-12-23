@@ -45,3 +45,11 @@ Use atomic units for integrals. `pyscf.lib.param.BOHR` gives ångström per bohr
 | M10 | `G[i,a,j,b]` | Occupied, virtual, occupied, virtual. Local virtual index 0 maps to the first unoccupied MO. |
 
 A derivative with respect to a radian angle becomes a derivative with respect to degrees by multiplication by $\pi/180$. Apply that factor once for each angular differentiation. In M08 position derivatives instead add one inverse bohr per derivative.
+
+## Quantum mechanics conventions
+
+- Q01 uses $g,u$ for the even and odd one-electron states of H₂⁺. The atomic time unit is $\hbar/E_h$. A relative phase changes by $2\pi$ over one period.
+- Q02 uses $S$ for overlap. If $X$ lists the AO kets and $c$ is a coefficient column, the bra acting on other coefficient columns is $c^\dagger S$.
+- Q03 uses $\Delta A$ for a standard deviation and $[A,B]=AB-BA$ for a commutator. Position squared is component zz of `int1e_rr`.
+- Q04 uses $u(r)=rR_\ell(r)$ for the reduced radial wavefunction. Here $R$ can also denote the internuclear distance when the independent variable describes nuclear motion.
+- Q05 uses $S$ for spin and $G$ for the oxygen AO overlap. Matrices use descending magnetic quantum number. The two-spin product order is $\alpha\alpha,\alpha\beta,\beta\alpha,\beta\beta$. The PySCF input `spin` is the alpha electron count minus the beta count.

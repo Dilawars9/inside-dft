@@ -22,6 +22,18 @@ Choose a section by the question you are working on. The references include book
 - **M09** uses the central differences generalized in [Fornberg's paper on finite-difference weights](https://doi.org/10.1090/S0025-5718-1988-0935077-0) (`Fornberg_1988`). Follow the analytic side in [PySCF's RHF Hessian](https://pyscf.org/_modules/pyscf/hessian/rhf.html).
 - **M10** applies [Møller and Plesset's perturbation theory](https://doi.org/10.1103/PhysRev.46.618) (`Moller_1934`). Trace a block from [AO-to-MO transformation](https://pyscf.org/_modules/pyscf/ao2mo/incore.html) into the [MP2 kernel](https://pyscf.org/_modules/pyscf/mp/mp2.html).
 
+## Q01–Q05 · Quantum mechanics
+
+[Read the series](chapters/02-quantum-mechanics/README.md) · [Try the controls](LEARNING.md#quantum-mechanics-experiments) · [Check numerical results](benchmarks/README.md)
+
+For a first reading use Griffiths and Schroeter, [Introduction to Quantum Mechanics](https://doi.org/10.1017/9781316995433) (`Griffiths_2018`). For an operator-based treatment use Sakurai and Napolitano, [Modern Quantum Mechanics](https://doi.org/10.1017/9781108587280) (`Sakurai_2020`).
+
+- **Q01** connects [MIT 8.04's wavefunction discussion](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/a512b3a45fd80afefa7640c366839191_MIT8_04S16_LecNotes5.pdf) to the half-space integral of a prepared H₂⁺ wave packet. Compare the moving density with fixed energy probabilities.
+- **Q02** combines [Dirac notation](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/resources/lecture-9-diracs-bra-and-ket-notation/) with [PySCF's orbital projection](https://pyscf.org/_modules/pyscf/scf/addons.html#project_mo_nr2nr). Use `Lowdin_1950` to relate the orthogonalized directions to the original AOs.
+- **Q03** uses [MIT's notes on projection operators](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/4de6d044fa9d7e5b8998c5f8ca984a42_MIT8_05F13_Chap_04.pdf) and the [PySCF integral interface](https://pyscf.org/_modules/pyscf/gto/moleintor.html). Compare a direct second moment with an inserted finite resolution of the identity.
+- **Q04** derives the [radial equation](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/d1dbe77bd49b6a2eab52401dba351f64_MIT8_04S16_LecNotes20_21.pdf) and uses mass ratios and unit conversions from SciPy. See [CODATA 2022](https://doi.org/10.1063/5.0279860) (`Mohr_2025`) and compare the harmonic prediction with the ground-state row of [NIST hydrogen](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000) (`NIST_H2`).
+- **Q05** uses the ground-state term and 1.20752 Å equilibrium distance in [NIST oxygen](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000) (`NIST_O2`). Read the [MIT angular momentum notes](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/e765f050b2fd50a9d87d2ae801e9c52f_MIT8_05F13_Chap_09.pdf) and inspect the [ROHF source](https://pyscf.org/_modules/pyscf/scf/rohf.html) before interpreting orbital projections and total spin.
+
 ## P01 and P02 · Orbitals and many-electron states
 
 Use the first paper for the metric transformation and the book for determinant algebra, basis transformations and density matrices.

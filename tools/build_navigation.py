@@ -74,13 +74,16 @@ def documents():
              "## Choose a starting point"]
     routes = [
         ("Start with vectors", "M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 P01", "Recover the electron count of water."),
+        ("Learn quantum mechanics", "Q01 Q02 Q03 Q04 Q05 P02", "Follow probability, measurement, confinement and spin into many-electron states."),
+        ("Connect a state to a property", "M02 M07 Q01 Q02 Q03 07", "Use energy differences and transition integrals to calculate a response."),
+        ("Compare isotopes", "M08 M09 Q04 P04", "Separate boundary errors, potential errors and nuclear mass effects."),
         ("Understand the basis", "M03 M05 M06 M07 P01", "Decide whether a small residual implies an accurate orbital."),
         ("Build density derivatives", "M02 M04 M08 01 04", "Check a density gradient before entering the GGA and meta-GGA formulas."),
         ("Distinguish two derivatives", "M08 M09 P04 15 17", "Separate spatial density derivatives from nuclear energy gradients."),
         ("Read two-electron code", "M04 M05 M10 P02 P03 P04", "Identify the exchange permutation and reconstruct the energy."),
         ("Build a functional", "P03 P04 P05 01 02 03 04", "Compare your potential with Libxc."),
         ("Study exchange and dispersion", "01 02 05 06 09", "Separate local and nonlocal terms."),
-        ("Follow a spin flip", "P02 03 07 08 10 11 12 13 14 15 16", "Track the reference and spin blocks."),
+        ("Follow a spin flip", "Q05 P02 03 07 08 10 11 12 13 14 15 16", "Track the reference and spin blocks."),
         ("Read a gradient or spectrum", "15 17 18 19", "Check state identity before interpreting energies.")]
     for title, keys, goal in routes:
         guide.append(f"**{title}**<br>\n" + " → ".join(link(k, ROOT) for k in keys.split()) + f"<br>\n{goal}")
@@ -93,10 +96,19 @@ def documents():
                   ("M08","What is missing from a bond-axis plot?","At the midpoint compare the axial second derivative with the full Laplacian."),
                   ("M09","When is the projected Hessian incomplete?","Hold the O–H lengths fixed and compare two predictions at a 14° displacement."),
                   ("M10","Can symmetry hide an exchange error?","Compare blocks (0,0) and (0,1), then repeat the energy sum with the core frozen.")]),
+              "## Quantum mechanics experiments",
+              "Use the controls after running each notebook. Write down a prediction before moving the slider.",
+              "| Chapter | Change one quantity | What should survive? |\n|---|---|---|\n"
+              + "\n".join(f"| {link(k,ROOT)} | {action} | {result} |" for k,action,result in [
+                  ("Q01","Advance an equal-weight superposition by half a period.","The two energy populations stay equal while the right-side probability changes."),
+                  ("Q02","Switch from overlapping orbital tests to perpendicular alternatives.","The state is fixed. Only the exclusive alternatives must sum to one."),
+                  ("Q03","Vary relative phase at fixed energy populations.","The position distribution changes while the energy spread is fixed."),
+                  ("Q04","Switch H₂ to D₂ at the same vibrational index.","The electronic potential and node count are unchanged. The level spacing changes."),
+                  ("Q05","Take the coupled-spin phase from 0° to 180°.","Total z projection remains zero while triplet becomes singlet.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
-              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries."]
+              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes."]
     for section in ["chapters", "notebooks"]:
         d = ROOT/section
         landing = [f"# {section.capitalize()}", "[Learning guide](../LEARNING.md) · [Home](../README.md)"]
@@ -121,6 +133,10 @@ def documents():
                 page += ["[Reusable NumPy functions](../../src/insidedft/linalg/__init__.py) · "
                          "[Reference checks](../../benchmarks/README.md) · "
                          "[Molecular geometries](../../molecules/README.md)"]
+            if folder == "02-quantum-mechanics":
+                page += ["[Reusable quantum functions](../../src/insidedft/quantum/__init__.py) · "
+                         "[Reference values](../../benchmarks/README.md) · "
+                         "[Run the five experiments](../../LEARNING.md#quantum-mechanics-experiments)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -132,7 +148,11 @@ def documents():
     _, after = tail.split(end)
     summary = (f"**{len(books)} chapters available · {len(titles)} in the full learning plan**\n\n"
                + overview(ROOT) + "\n\n### Mathematical foundations\n\n" +
-               table([r for r in groups[0][3] if r[0] in books], ROOT))
+               table([r for r in groups[0][3] if r[0] in books], ROOT) +
+               "\n\n### Quantum mechanics\n\n"
+               "[Five interactive experiments](LEARNING.md#quantum-mechanics-experiments) · "
+               "[Quantum mechanics index](chapters/02-quantum-mechanics/README.md)\n\n" +
+               table([r for r in groups[1][3] if r[0] in books], ROOT))
     yield readme, before+start+"\n"+summary+"\n"+end+after
 
 

@@ -41,3 +41,25 @@ eps,C,X = canonical_eigh(H,S)
 np.testing.assert_allclose(C.T@S@C,np.eye(2),atol=1e-12)
 np.testing.assert_allclose(H@C,(S@C)*eps,atol=1e-12)
 ```
+
+## Q01–Q05 · Quantum mechanics
+
+The [quantum module](quantum/__init__.py) contains the same five functions as the [standalone notebooks](../../notebooks/02-quantum-mechanics/README.md). They require NumPy. The molecular examples also use PySCF and SciPy.
+
+```python
+import numpy as np
+from insidedft.quantum import two_state, spectral_moments, angular_momentum
+
+a = two_state(np.pi/2, np.pi/3)
+print(spectral_moments([-1., 1.], a))  # mean zero, standard deviation one
+x,y,z = angular_momentum(.5)
+np.testing.assert_allclose(x@y-y@x, 1j*z)
+```
+
+| Function | Input convention | Result |
+|---|---|---|
+| `two_state(theta, phase)` | Radian angles in an orthonormal pair | Last axis stores two complex amplitudes |
+| `metric_projector(B, S)` | Independent columns of B and positive AO overlap S | Coefficient map, self-adjoint in the S metric |
+| `spectral_moments(values, amplitudes)` | Discrete values and one normalized vector of amplitudes | Mean and standard deviation |
+| `radial_diagonals(r, potential, mass, ell)` | Equally spaced interior radii in bohr, energy in hartree, mass in electron masses | Main and adjacent diagonals with zero Dirichlet endpoints |
+| `angular_momentum(j)` | Nonnegative integer or half-integer | Three generators in descending m order with ℏ = 1 |
