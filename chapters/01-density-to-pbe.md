@@ -523,7 +523,7 @@ For PBE, $F=h+J+V^{xc}$. The energy is
 
 ```math
 E_{\rm tot}=\mathrm{Tr}(Dh)+\tfrac12\mathrm{Tr}(DJ)+E_{xc}+
-\sum_{A<B}\frac{Z_AZ_B}{R_{AB}}.
+\sum_{A \lt B}\frac{Z_A Z_B}{R_{AB}}.
 ```
 
 The half prevents counting each Coulomb pair twice. $E_{xc}$ comes from the energy integral. For example, $\mathrm{Tr}(D V_x^{\rm LDA})=4 E_x^{\rm LDA}/3$, so a trace with the potential would give the wrong exchange energy. We can afford all four-index integrals here because there are only four AOs.
