@@ -210,6 +210,9 @@ Here $b=6$ and $C=0.01$. The kernel is symmetric even though $`g_{ij}`$ generall
 def vv10_energy(coords, weights, n, sigma, b=6., C=.01, block=96):
     """VV10 in bohr, including the counterterm. Use the PySCF density mask."""
     from scipy.spatial.distance import cdist
+    if isinstance(block, (bool, np.bool_)) or not isinstance(block, (int, np.integer)) or block <= 0:
+        raise ValueError("Use a positive integer block size")
+    block = int(block)
     keep = n >= 1e-8
     r,d,s = coords[keep],n[keep],sigma[keep]
     mass = weights[keep]*d

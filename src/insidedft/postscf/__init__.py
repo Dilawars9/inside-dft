@@ -67,6 +67,9 @@ def wb97(n, sigma, variant):
 def vv10_energy(coords, weights, n, sigma, b=6., C=.01, block=96):
     """VV10 in bohr, including the counterterm. Use the PySCF density mask."""
     from scipy.spatial.distance import cdist
+    if isinstance(block, (bool, np.bool_)) or not isinstance(block, (int, np.integer)) or block <= 0:
+        raise ValueError("Use a positive integer block size")
+    block = int(block)
     keep = n >= 1e-8
     r,d,s = coords[keep],n[keep],sigma[keep]
     mass = weights[keep]*d
@@ -95,6 +98,11 @@ def pair_energies(g, eo, ev):
     """Ordered occupied-pair energies from real canonical restricted orbitals."""
     g = np.asarray(g)
     eo,ev = np.asarray(eo),np.asarray(ev)
+    for energy in (eo, ev):
+        if (energy.ndim != 1 or energy.dtype.kind not in "iuf"
+                or not np.isfinite(energy).all()):
+            raise ValueError("Orbital energies must be real finite vectors")
+    eo, ev = eo.astype(float, copy=False), ev.astype(float, copy=False)
     if g.shape != (eo.size,ev.size,eo.size,ev.size) or not eo.size or not ev.size:
         raise ValueError("Use nonempty occupied and virtual spaces with iajb integrals")
     if np.iscomplexobj(g) or not np.all(np.isfinite(g)):

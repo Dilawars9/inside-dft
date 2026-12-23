@@ -60,11 +60,31 @@ class TestPostSCF(unittest.TestCase):
         rng = np.random.default_rng(444)
         r,w,n,s = rng.normal(size=(11,3)),rng.random(11),rng.random(11),rng.random(11)
         energy = p.vv10_energy(r,w,n,s,block=1)
-        self.assertAlmostEqual(energy,p.vv10_energy(r,w,n,s,block=12))
+        for block in (2, np.int64(4), 12):
+            self.assertAlmostEqual(energy,p.vv10_energy(r,w,n,s,block=block))
         kappa = 9*np.pi*(n[0]/(9*np.pi))**(1/6)
         mass = w[0]*n[0]
         expected = (3/36)**.75/32*mass-.375*mass**2/kappa**3
         self.assertAlmostEqual(p.vv10_energy(r[:1],w[:1],n[:1],s[:1]),expected)
+
+    @unittest.skipUnless(dft,"Install the notebook requirements for SciPy")
+    def test_invalid_blocks(self):
+        for block in (-1, 0, 1.5, True, np.bool_(True)):
+            with self.subTest(block=block), self.assertRaisesRegex(ValueError, "block size"):
+                p.vv10_energy(np.zeros((2,3)),np.ones(2),np.full(2,.1),np.zeros(2),block=block)
+
+    def test_energy_vectors(self):
+        g = np.ones((2,2,2,2))
+        o, v = np.array([-.5,-.2]), np.array([.1,.3])
+        opposite,same,t = p.pair_energies(g,o,v)
+        self.assertEqual(t.shape,g.shape)
+        self.assertEqual(opposite.shape,same.shape)
+        self.assertEqual(opposite.shape,(2,2))
+        self.assertAlmostEqual(opposite.sum(),-15.450618825618825)
+        for eo,ev in [(o[:,None],v), (o,v[:,None]), (o[:,None],v[:,None]),
+                      (o.astype(complex),v), (o,[.1,np.inf]), ([-np.inf,-.2],v)]:
+            with self.subTest(eo=eo,ev=ev), self.assertRaisesRegex(ValueError,"finite vectors"):
+                p.pair_energies(g,eo,ev)
 
     def test_tensor_layout_and_spin(self):
         rng = np.random.default_rng(31)

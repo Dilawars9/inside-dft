@@ -283,30 +283,69 @@ root    TDA/eV    full/eV   f(TDA)     f(full)     strongest axis
 
 PySCF's restricted spatial amplitudes carry half the spin-adapted squared norm. Its dipole contraction therefore uses a factor of two. Compare sign-independent quantities. For degenerate roots one should compare summed oscillator strengths over a subspace. The selected low roots in this geometry are resolved. Start with 16 trial vectors for six requested roots. Section 13 explains this choice.
 
+**When the iterative solver stalls.** Some numerical environments return six unconverged full-response roots for this example. Discard those vectors. For this small molecule we can afford a second iterative route using the PySCF blocks from section 5. With $`M=\left(\begin{smallmatrix}A&B\\-B&-A\end{smallmatrix}\right)`$, shift-invert at zero turns $`Mv=\omega v`$ into $`M^{-1}v=\omega^{-1}v`$. A linear solve applies the inverse. The largest magnitudes select low-energy pairs of opposite sign. We request one extra pair, select the six smallest positive real roots and normalize each to $X^TX-Y^TY=1/2$.
+
+This retry requires a stable reference and explicit matrices. It is expensive for large molecules. For either route, apply PySCF's independent matrix-free operator to every returned vector and require a residual below $10^{-7}$ hartree. Also compare the energies and oscillator strengths to the dense solution in sections 7–8. A missing root, a failed retry or a failed residual check stops the calculation.
+
 ```python
-for td,energies,strengths in [(mf.TDA(),et,ft),(mf.TDDFT(),omega,osc)]:
+from scipy.sparse.linalg import eigs
+
+def shift_invert_roots(ar,br,count):
+    # Use PySCF's own AO-to-MO response blocks, independently of our A and B.
+    ar,br=ar.reshape(size,size),br.reshape(size,size)
+    matrix=np.block([[ar,br],[-br,-ar]])
+    seed=np.random.default_rng(8).normal(size=2*size)
+    w,v=eigs(matrix,k=2*count+2,sigma=0.,which='LM',v0=seed,tol=1e-11)
+    assert np.max(abs(w.imag))<1e-8
+    idx=np.flatnonzero(w.real>1e-8)
+    idx=idx[np.argsort(w.real[idx])][:count]
+    assert len(idx)==count
+    x,y=v[:,idx].T.real.reshape(count,2,size).transpose(1,0,2)
+    metric=(x*x-y*y).sum(axis=1)
+    assert np.all(metric>0)
+    scale=np.sqrt(.5/metric)[:,None]
+    return w.real[idx],list(zip((scale*x).reshape(count,no,nv),
+                                (scale*y).reshape(count,no,nv)))
+
+for full,td,energies,strengths in [(False,mf.TDA(),et,ft),(True,mf.TDDFT(),omega,osc)]:
     td.nstates=6
     td.conv_tol=1e-7
     td.max_cycle=120
     td.kernel(x0=td.get_init_guess(mf,nstates=16))
-    print('converged',td.converged)
-    assert np.all(td.converged)
-    libf=td.oscillator_strength(gauge='length')
+    print('PySCF convergence',td.converged)
+    if full and not np.all(td.converged):
+        print('Discarding unconverged roots. Retrying with shift-invert.')
+        roots,pairs=shift_invert_roots(Ar,Br,td.nstates)
+    else:
+        assert np.all(td.converged)
+        roots,pairs=td.e,td.xy
+    assert len(pairs)==len(roots)==6
+    # Validate every root with PySCF's matrix-free operation, including retries.
+    vectors=[]
+    for x,y in pairs:
+        check((x*x).sum()-np.sum(np.asarray(y)**2),.5,atol=1e-7)
+        vectors.append(np.r_[x.ravel(),y.ravel()] if full else x.ravel())
+    vectors=np.asarray(vectors)
+    action,_=td.gen_vind(mf)
+    residual=np.linalg.norm(action(vectors)-roots[:,None]*vectors,axis=1)
+    print('maximum residual (Eh)',residual.max())
+    assert np.all(residual<td.conv_tol)
+    libf=td.oscillator_strength(e=roots,xy=pairs,gauge='length')
     print(type(td).__name__,'max errors in Eh and f',
-          abs(td.e-energies[:6]).max(),abs(libf-strengths[:6]).max())
-    check(td.e,energies[:6],atol=2e-6)
+          abs(roots-energies[:6]).max(),abs(libf-strengths[:6]).max())
+    check(roots,energies[:6],atol=2e-6)
     check(libf,strengths[:6],atol=2e-5)
-    x,y=td.xy[0]
-    check((x*x).sum()-np.sum(np.asarray(y)**2),.5,atol=1e-7)
 ```
 
 ```text
-converged [ True  True  True  True  True  True]
+PySCF convergence [ True  True  True  True  True  True]
+maximum residual (Eh) 4.124841540892788e-08
 TDA max errors in Eh and f 3.6637359812630166e-15 9.41393282771763e-11
 ```
 
 ```text
-converged [ True  True  True  True  True  True]
+PySCF convergence [ True  True  True  True  True  True]
+maximum residual (Eh) 5.98817833744045e-08
 TDDFT max errors in Eh and f 1.228739332503892e-13 9.812289869515212e-14
 ```
 

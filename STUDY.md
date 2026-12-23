@@ -8,16 +8,16 @@ For each exercise, write down a prediction before evaluating the cell. Use the s
 
 | Symbol | Meaning | Array in lesson 1 | Shape |
 |---|---|---|---|
-| $A_{g\mu}$ | Atomic orbital μ sampled at grid point g | `A` | points × AOs |
-| $C_{\mu i}$ | Coefficient of AO μ in orbital i | `C` | AOs × MOs |
-| $f_i$ | Occupation of orbital i | `occ` | MOs |
-| $D_{\mu\nu}$ | Spin-summed AO density matrix | `D` | AOs × AOs |
-| $n_g$ | Number density | `n` | points |
-| $\nabla n_g$ | Spatial derivatives of the density | `grad` | 3 × points |
-| $\sigma_g$ | Squared density gradient | `sigma` | points |
-| $w_g$ | Volume weight of one quadrature point | `w` | points |
-| $\epsilon_g$ | Semilocal energy per electron | `eps` | points |
-| $e_n,e_\sigma$ | Partials of the energy per volume | `vn, vs` | points each |
+| $`A_{g\mu}`$ | Atomic orbital μ sampled at grid point g | `A` | points × AOs |
+| $`C_{\mu i}`$ | Coefficient of AO μ in orbital i | `C` | AOs × MOs |
+| $`f_i`$ | Occupation of orbital i | `occ` | MOs |
+| $`D_{\mu\nu}`$ | Spin-summed AO density matrix | `D` | AOs × AOs |
+| $`n_g`$ | Number density | `n` | points |
+| $`\nabla n_g`$ | Spatial derivatives of the density | `grad` | 3 × points |
+| $`\sigma_g`$ | Squared density gradient | `sigma` | points |
+| $`w_g`$ | Volume weight of one quadrature point | `w` | points |
+| $`\epsilon_g`$ | Semilocal energy per electron | `eps` | points |
+| $`e_n,e_\sigma`$ | Partials of the energy per volume | `vn, vs` | points each |
 | $V^{xc}$ | Matrix obtained by varying the integrated XC energy | `Vxc` | AOs × AOs |
 
 Read `np.einsum('gm,mn,gn->g', A, D, A)` as a recipe for one number at each point. The grid index `g` remains. Both AO indices disappear because the contraction sums over them.
@@ -35,7 +35,7 @@ print(coherent, diagonal_only, coherent - diagonal_only)
 <details>
 <summary>Worked explanation</summary>
 
-The correct density is about 0.248376 electrons per bohr³. For real contributions $t_\mu$, expanding the occupied MO square gives
+The correct density is about 0.248376 electrons per bohr³. For real contributions $`t_\mu`$, expanding the occupied MO square gives
 
 ```math
 2\left(\sum_\mu t_\mu\right)^2
@@ -80,7 +80,7 @@ print(wrong[0,0] / Vx_lda[0,0])
 <details>
 <summary>Worked explanation</summary>
 
-The ratio is 0.75. For Dirac exchange, $e_x=-C_x n^{4/3}$ and $v_x=(4/3)\epsilon_x$. The energy integral could pass while the SCF potential fails. Section 15 extends this idea to a GGA matrix element, including its gradient contribution.
+The ratio is 0.75. For Dirac exchange, $`e_x=-C_x n^{4/3}`$ and $`v_x=(4/3)\epsilon_x`$. The energy integral could pass while the SCF potential fails. Section 15 extends this idea to a GGA matrix element, including its gradient contribution.
 
 </details>
 
@@ -123,7 +123,7 @@ The fraction remains 0.20. At the fixed water density the energy changes by abou
 
 ## 6 · Differentiate a hybrid without double-counting exchange
 
-**Lesson 2, sections 8–10.** The weighted HF energy is $-0.05\,\mathrm{Tr}(DK)$ for B3LYP. Why does the matrix contain $-0.10K$?
+**Lesson 2, sections 8–10.** The weighted HF energy is $`-0.05\,\mathrm{Tr}(DK)`$ for B3LYP. Why does the matrix contain $-0.10K$?
 
 <details>
 <summary>Worked explanation</summary>
@@ -189,7 +189,7 @@ print(np.max(abs(via_sr-via_lr)))
 <details>
 <summary>Worked explanation</summary>
 
-The full integral is the sum of the two screened integrals. Substitute this identity and use $a_S=a_L+\beta$. The negative coefficient on the short-range correction and the positive coefficient on the long-range correction are equivalent. This test isolates the operator from changes in orbital relaxation.
+The full integral is the sum of the two screened integrals. Substitute this identity and use $`a_S=a_L+\beta`$. The negative coefficient on the short-range correction and the positive coefficient on the long-range correction are equivalent. This test isolates the operator from changes in orbital relaxation.
 
 </details>
 

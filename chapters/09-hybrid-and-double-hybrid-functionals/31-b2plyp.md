@@ -197,6 +197,11 @@ def pair_energies(g, eo, ev):
     """Ordered occupied-pair energies from real canonical restricted orbitals."""
     g = np.asarray(g)
     eo,ev = np.asarray(eo),np.asarray(ev)
+    for energy in (eo, ev):
+        if (energy.ndim != 1 or energy.dtype.kind not in "iuf"
+                or not np.isfinite(energy).all()):
+            raise ValueError("Orbital energies must be real finite vectors")
+    eo, ev = eo.astype(float, copy=False), ev.astype(float, copy=False)
     if g.shape != (eo.size,ev.size,eo.size,ev.size) or not eo.size or not ev.size:
         raise ValueError("Use nonempty occupied and virtual spaces with iajb integrals")
     if np.iscomplexobj(g) or not np.all(np.isfinite(g)):
