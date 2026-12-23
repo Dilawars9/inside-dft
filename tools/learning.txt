@@ -33,12 +33,12 @@ P04 | Hartree–Fock and SCF | P02 P03 | Diagnose an unstable solution.
 P05 | Foundations of DFT | P04 | Test self-interaction and fractional charge.
 
 # 04-dft-theory | DFT theory
-Understand what an exact density functional would have to reproduce. Read P05 and the theory guide first for a worked introduction.
-T01 | From wavefunction to density | P02 Q10 | Contract an FCI density matrix.
-T02 | Functional derivatives | M09 P05 | Verify a potential with a density perturbation.
-T03 | Hohenberg–Kohn theorems | T01 | Compare external potentials.
-T04 | Levy–Lieb formulation | T03 | Set up a finite constrained search.
-T05 | Kohn–Sham theory | T02 T04 | Derive and solve the orbital equations.
+Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water.
+T01 | From wavefunction to density | P02 Q10 | Remove electrons from the LiH CI state and recover its density and dipole.
+T02 | Functional derivatives | M09 P05 | Rotate water orbitals to check PBE exchange against Libxc and finite differences.
+T03 | Hohenberg–Kohn theorems | T01 | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis.
+T04 | Levy–Lieb formulation | T03 | Solve the singlet search for H₂ and recover a supporting potential.
+T05 | Kohn–Sham theory | T02 T04 | Build an LDA solver for water and diagnose unstable density mixing.
 T06 | Exchange-correlation hole | T05 | Test sum rules in atoms.
 T07 | Adiabatic connection | T06 | Follow the coupling strength.
 T08 | Constraints and scaling | T05 | Scale a density without changing charge.

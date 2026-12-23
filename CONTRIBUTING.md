@@ -18,4 +18,6 @@ To run the second half of the mathematics series together, use `python tools/cha
 
 For Q01–Q10 together use `python tools/chapters.py --run --only Q`.
 
+For the DFT theory series use `python tools/chapters.py --run --only T`. Check the fixed-density comparisons separately from the converged calculation in T05.
+
 The first command executes the notebook and rewrites its paired Markdown and figures. The navigation builder derives availability from file pairs. Edit the catalog for topic titles, prerequisites and investigations. Edit the README outside the generated learning markers. Review rendered math, saved outputs, figures and the staged diff before publishing.

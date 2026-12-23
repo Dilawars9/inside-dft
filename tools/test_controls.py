@@ -1,4 +1,4 @@
-"""Execute the mathematics and quantum notebooks headlessly and call the plot callbacks."""
+"""Execute the mathematics, quantum and DFT theory notebooks headlessly and call the plot callbacks."""
 import os
 os.environ["MPLBACKEND"] = "Agg"
 from contextlib import redirect_stdout
@@ -10,6 +10,11 @@ plt.show = lambda: None  # Render explicitly on the headless canvas below.
 
 root = Path(__file__).resolve().parents[1]
 cases = {
+    "T01": ("density_view", [(1.6,), (3.2,), (5.2,)]),
+    "T02": ("derivative_view", [(1,True), (5,False), (10,True)]),
+    "T03": ("hk_view", [(-.5,), (0.,), (.5,)]),
+    "T04": ("search_view", [(1.4,.01), (2.6,.5), (6.,.99)]),
+    "T05": ("scf_view", [(.2,), (.4,), (1.,)]),
     "Q01": ("wave_view", [(0,0), (90,.5), (180,1)]),
     "Q02": ("projection_view", [(-90,False), (0,True), (90,False)]),
     "Q03": ("observable_view", [(0.,0), (.5,90), (1.,360)]),

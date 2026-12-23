@@ -77,6 +77,9 @@ def documents():
         ("Learn quantum mechanics", "Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 P01 P02", "Follow a wavefunction from probability and spin to a correlated molecular density."),
         ("Calculate a bond force", "M05 Q06 Q07 Q04", "Vary the trial space at fixed geometry, then vary the geometry and keep the overlap derivative."),
         ("Connect determinants to DFT", "Q05 Q08 Q09 Q10 P02 P05 01", "Build an antisymmetric state, recover the pair density and identify the information lost in the electron density."),
+        ("Learn DFT theory", "Q10 P05 T01 T02 T03 T04 T05 01", "Go from a correlated density to an independently tested Kohn–Sham calculation."),
+        ("Recover a potential", "T01 T03 T04", "Compare a potential that a basis cannot detect with one that selects a target density."),
+        ("Implement the orbital equations", "M07 P04 T02 T05 01 02", "Build an LDA matrix, extend the derivative to a GGA and inspect the hybrid operator."),
         ("Connect a state to a property", "M02 M07 Q01 Q02 Q03 07", "Use energy differences and transition integrals to calculate a response."),
         ("Compare isotopes", "M08 M09 Q04 P04", "Separate boundary errors, potential errors and nuclear mass effects."),
         ("Understand the basis", "M03 M05 M06 M07 P01", "Decide whether a small residual implies an accurate orbital."),
@@ -112,6 +115,15 @@ def documents():
                   ("Q08","Move the fixed alpha electron from Li towards H.","The same-spin conditional density vanishes at the moving anchor. The integrated exchange hole stays at −1."),
                   ("Q09","Choose a new ket, then lower the magnitude cutoff by raising p.","More weak couplings can appear. Triple substitutions remain zero at every threshold."),
                   ("Q10","Compare LiH at 1.6 and 5.2 Å.","Two natural occupations approach one each. The trace stays at four.")]),
+              "## DFT theory experiments",
+              "Run the notebook in Colab, predict the result of one control change, then compare with the saved output.",
+              "| Chapter | Change one quantity | What to check |\n|---|---|---|\n"
+              + "\n".join(f"| {link(k,ROOT)} | {action} | {result} |" for k,action,result in [
+                  ("T01","Stretch LiH from 1.6 to 5.2 Å.","Compare the correlated and restricted dipoles. Check the integrated charge before interpreting the bond line."),
+                  ("T02","Turn off the gradient term and shrink the rotation step.","A persistent error reveals the missing part of the exchange derivative."),
+                  ("T03","Reverse the sign of the bias on H₂.","The density reflects, the slope changes sign and the energy stays fixed."),
+                  ("T04","Change the half-occupation and read the phase curve.","For one density the phase changes the repulsion. The lower envelope gives the constrained minimum."),
+                  ("T05","Raise the water mixing fraction from 0.4 to 1.","Compare the energy with both residuals and check whether the run actually converged.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
@@ -144,6 +156,10 @@ def documents():
                 page += ["[Reusable quantum functions](../../src/insidedft/quantum/__init__.py) · "
                          "[Reference values](../../benchmarks/README.md) · "
                          "[Run the ten experiments](../../LEARNING.md#quantum-mechanics-experiments)"]
+            if folder == "04-dft-theory":
+                page += ["[DFT implementations](../../src/insidedft/theory/__init__.py) · "
+                         "[Numerical checkpoints](../../benchmarks/README.md) · "
+                         "[Five experiments](../../LEARNING.md#dft-theory-experiments)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -160,6 +176,14 @@ def documents():
                "[Ten interactive experiments](LEARNING.md#quantum-mechanics-experiments) · "
                "[Quantum mechanics index](chapters/02-quantum-mechanics/README.md)\n\n" +
                table([r for r in groups[1][3] if r[0] in books], ROOT))
+    t_start, t_end = "<!-- theory:start -->", "<!-- theory:end -->"
+    pre, rest = after.split(t_start)
+    _, post = rest.split(t_end)
+    theory = ("### DFT theory\n\n[Five interactive experiments](LEARNING.md#dft-theory-experiments) · "
+              "[Theory index](chapters/04-dft-theory/README.md) · "
+              "[Reusable code](src/insidedft/theory/__init__.py)\n\n" +
+              table([r for r in groups[3][3] if r[0] in books], ROOT))
+    after = pre+t_start+"\n"+theory+"\n"+t_end+post
     yield readme, before+start+"\n"+summary+"\n"+end+after
 
 

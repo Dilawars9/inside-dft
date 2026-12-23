@@ -2,7 +2,7 @@
 
 [Chapters](../chapters/01-mathematical-foundations/README.md) · [Geometries](../molecules/README.md) · [Run locally](../README.md#run-locally)
 
-Run `python tools/chapters.py --run --only M Q` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
+Run `python tools/chapters.py --run --only M Q T` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
 
 | Calculation | Quantity | Reference | Suggested absolute tolerance |
 |---|---|---:|---:|
@@ -31,5 +31,11 @@ Run `python tools/chapters.py --run --only M Q` in a clean checkout to reproduce
 | Q09 · LiH⁺, full CI/STO-3G at 1.60 Å | Total energy in Eh | −7.61415650 | 1e-7 |
 | Q10 · LiH, full CI/STO-3G at 1.60 Å | Total energy in Eh | −7.88232438 | 1e-7 |
 | Q10 · LiH, full CI/STO-3G at 5.20 Å | Second and third natural occupations in descending order | 1.036196 and 0.963689 | 1e-5 |
+| T01 · LiH at 1.60 Å, FCI/STO-3G | Signed dipole along Li to H in e bohr | −1.81741795 | 1e-6 |
+| T02 · Water, RHF/6-31G orbitals, level 2 | PBE exchange slope in Eh per radian with positive x transition integral | −0.21994061 | 2e-6 |
+| T03 · H₂, 1.4 bohr, cc-pVDZ, bias 0.3 | Electronic energy excluding nuclear repulsion in Eh | −1.96213436 | 1e-7 |
+| T04 · H₂, 1.4 bohr, STO-3G, p = 0.2 | Minimum internal singlet energy in Eh | 2.10977209 | 1e-7 |
+| T04 · Same H₂ after releasing p | Total molecular energy in Eh | −1.13727594 | 1e-7 |
+| T05 · Water, 6-31G, LDA_X + LDA_C_PW_MOD, level 1 | Converged total energy in Eh at mixing fraction 0.4 | −75.81509748 | 1e-7 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

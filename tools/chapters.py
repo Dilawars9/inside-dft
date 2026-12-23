@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "T01": "LiH density, its change from RHF and accumulated electron transfer at a selected bond length",
+    "T02": "Water exchange energy along an orbital rotation and finite difference errors with both terms or just the local term",
+    "T03": "Electronic energy and variational upper bounds for H₂ under a charge bias, with the bond density",
+    "T04": "Constrained singlet energy, supporting potential and a fixed-density pair-amplitude phase scan in H₂",
+    "T05": "Energy and orbital residual histories for different mixing fractions in the water Kohn–Sham solver",
     "Q06": "Variational hydrogen and helium energies as the trial orbitals change size",
     "Q07": "H₂⁺ energy curves and nuclear and electronic contributions to the bond force",
     "Q08": "Conditional densities around a fixed alpha electron and the same-spin exchange hole in LiH⁺",
@@ -118,7 +123,7 @@ def main():
             NotebookClient(book, kernel_name="python3", timeout=180, record_timing=False).execute()
             book.metadata.pop("language_info", None)
             # Keep static plots portable. Recreate live controls only on Run all.
-            if path.stem.startswith(("M","Q")):
+            if path.stem.startswith(("M","Q","T")):
                 book.metadata.pop("widgets", None)
                 for cell in book.cells:
                     if "interactive" in cell.metadata.get("tags", []):

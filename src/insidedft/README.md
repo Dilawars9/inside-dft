@@ -83,3 +83,30 @@ for sign in (1, -1):
 ```
 
 Use these functions for small systems. The explicit permutation sum takes factorial time. The CI calculation stores one vector per ordered spatial orbital pair.
+
+## T01–T05 · DFT theory
+
+The [theory module](theory/__init__.py) uses NumPy. Each [notebook](../../notebooks/04-dft-theory/README.md) includes its corresponding function and the molecular calculation that tests it.
+
+| Function | Input convention | Result |
+|---|---|---|
+| `ci_one_body(ci, n, electrons)` | Normalized alpha-by-beta CI matrix, spatial orbital count and spin populations | Spin-summed first-order density via electron removal |
+| `pbe_x_partials(rho, sigma)` | Positive total density and squared density gradient | PBE exchange per volume and its two partial derivatives |
+| `two_electron_matrix(h, eri)` | Real orthonormal orbitals with chemists’ integrals | Hamiltonian in the one-alpha, one-beta basis, beta index fastest |
+| `singlet_search(p, A, B, K, odd)` | Half the u occupation and T04 internal matrix entries | Singlet constrained minimum for the specified inversion-even family |
+| `lda_pw92(rho)` | Positive unpolarized density in atomic units | Local exchange plus modified PW92 correlation per electron and the derivative of the volume energy |
+
+Compare the energy conventions in the last two functional routines. A local functional returns energy per electron here. Multiply by the density before comparing with a derivative of the volume energy.
+
+```python
+import numpy as np
+from insidedft.theory import lda_pw92, pbe_x_partials
+
+n = np.array([.001, .2, 2.])
+fx, fn, fs = pbe_x_partials(n, 0.)
+eps, v = lda_pw92(n)
+print("PW92 correlation per electron", eps - fx/n)
+print("PW92 correlation potential", v - fn)
+```
+
+This subtraction works because the PBE exchange enhancement is one at zero gradient. The functions assume densities in the physical range. The molecular notebooks control contributions in the far tail explicitly.

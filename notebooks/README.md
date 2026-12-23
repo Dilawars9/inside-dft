@@ -8,7 +8,7 @@
 
 - [03 · Electronic structure](03-electronic-structure/README.md) · 5 of 5 available
 
-- [04 · DFT theory](04-dft-theory/README.md) · 0 of 10 available
+- [04 · DFT theory](04-dft-theory/README.md) · 5 of 10 available
 
 - [05 · Functional implementations](05-functional-implementations/README.md) · 6 of 6 available
 

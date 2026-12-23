@@ -58,3 +58,11 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - Q08 uses $x=(\mathbf r,\sigma)$ for a combined electron coordinate. Rows of the Slater matrix label electrons. Columns label occupied spin orbitals.
 - Q09 orders spin orbitals with all alpha indices before beta indices. The tensor $g_{pqrs}=\langle pq\Vert rs\rangle$ uses antisymmetrized spin-orbital integrals. CI array rows label alpha strings and columns label beta strings.
 - Q10 uses orthonormal spatial orbitals. With $E_{pq}=\sum_\sigma a^\dagger_{p\sigma}a_{q\sigma}$, the first array is $D_{pq}=\langle E_{qp}\rangle$. The second is $G_{pqrs}=\langle E_{pq}E_{rs}\rangle-\delta_{qr}D_{sp}$ and contracts with unmodified chemists’ integrals $(pq|rs)$. Its trace counts ordered pairs.
+
+## DFT theory conventions
+
+- T01 writes $D$ for the spin-summed MO density and $P=CDC^\dagger$ in the AO basis. The local electron number density $n$ is positive and integrates to $N$. Electrons enter the electric dipole with negative charge.
+- T02 uses $f=n\epsilon$ for energy per volume and $\sigma=|\nabla n|^2$. The independent partials $f_n,f_\sigma$ become a potential through a first variation. The rotation parameter is in radians.
+- T03 writes $E[v]$ for electronic energy. A change $v\mapsto v+c$ shifts $E[v]$ by $Nc$. The bias parameter changes the attractions at two fixed centres.
+- T04 uses $F[n]$ for the internal constrained energy. In the two-orbital singlet example $p$ is half the antibonding occupation. The supporting coefficient is $c=-F'(p)$ with the density parameter as independent variable.
+- T05 uses $F$ for the Kohn–Sham matrix. The AO overlap is $S$ and the orthogonalizer is $X=S^{-1/2}$. Local exchange and correlation are given per electron. Only the quadrature energy includes a factor of density in addition to the weights.

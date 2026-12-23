@@ -79,6 +79,16 @@ The first three papers give the variational constructions. The final two connect
 - **Perdew et al. (1982)** · [Density-Functional Theory for Fractional Particle Number: Derivative Discontinuities of the Energy](https://doi.org/10.1103/physrevlett.49.1691) · `Perdew_1982`
 - **Cohen, Mori-Sánchez and Yang (2008)** · [Insights into Current Limitations of Density Functional Theory](https://doi.org/10.1126/science.1158722) · `Cohen_2008`
 
+## T01–T05 · DFT theory
+
+[Read the chapters](chapters/04-dft-theory/README.md) · [Try the controls](LEARNING.md#dft-theory-experiments) · [Download citation data](REFERENCES.bib)
+
+- **T01** pairs [Löwdin on density matrices](https://doi.org/10.1103/PhysRev.97.1474) with [Becke on grid integration](https://doi.org/10.1063/1.454033). Follow a first-order density through [PySCF's CI code](https://pyscf.org/_modules/pyscf/fci/direct_spin1.html#make_rdm1) and compare a molecular dipole with the grid moment.
+- **T02** differentiates the exchange enhancement in [Perdew, Burke and Ernzerhof](https://doi.org/10.1103/PhysRevLett.77.3865) (`Perdew_1996`). Track the density and gradient partials from [Libxc](https://pyscf.org/_modules/pyscf/dft/libxc.html#eval_xc) to [PySCF's matrix assembly](https://pyscf.org/_modules/pyscf/dft/numint.html).
+- **T03** starts with [Hohenberg and Kohn](https://doi.org/10.1103/PhysRev.136.B864) and uses [Penz et al.](https://doi.org/10.1021/acsphyschemau.2c00069) (`Penz_2023`) to separate the variational argument from assumptions about the continuum eigenfunction.
+- **T04** compares [Levy's constrained search](https://doi.org/10.1073/pnas.76.12.6062) (`Levy_1979`) with [Lieb's convex formulation](https://doi.org/10.1002/qua.560240302) (`Lieb_1983`). Use the H₂ singlet example to identify which steps depend on inversion symmetry and the two-orbital space.
+- **T05** combines [Kohn and Sham](https://doi.org/10.1103/PhysRev.140.A1133) with the [Perdew–Wang uniform-gas parameterization](https://doi.org/10.1103/PhysRevB.45.13244). The numerical checks explicitly select the modified constants through `LDA_C_PW_MOD`. Compare [RKS energy assembly](https://pyscf.org/_modules/pyscf/dft/rks.html) and [SCF iteration](https://pyscf.org/_modules/pyscf/scf/hf.html#kernel).
+
 ## 01 · Semilocal functionals and integration
 
 Separate the numerical integration scheme from the uniform gas, gradient approximation and hybrid construction.

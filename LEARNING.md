@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**44 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**49 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
@@ -21,6 +21,18 @@ Vary the trial space at fixed geometry, then vary the geometry and keep the over
 **Connect determinants to DFT**<br>
 [Q05](chapters/02-quantum-mechanics/Q05-angular-momentum-and-spin.md) → [Q08](chapters/02-quantum-mechanics/Q08-antisymmetry-and-determinants.md) → [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) → [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) → [P02](chapters/P02-electrons-and-correlation.md) → [P05](chapters/P05-foundations-of-dft.md) → [01](chapters/01-density-to-pbe.md)<br>
 Build an antisymmetric state, recover the pair density and identify the information lost in the electron density.
+
+**Learn DFT theory**<br>
+[Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) → [P05](chapters/P05-foundations-of-dft.md) → [T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) → [T02](chapters/04-dft-theory/T02-functional-derivatives.md) → [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) → [T04](chapters/04-dft-theory/T04-levy-lieb-search.md) → [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) → [01](chapters/01-density-to-pbe.md)<br>
+Go from a correlated density to an independently tested Kohn–Sham calculation.
+
+**Recover a potential**<br>
+[T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) → [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) → [T04](chapters/04-dft-theory/T04-levy-lieb-search.md)<br>
+Compare a potential that a basis cannot detect with one that selects a target density.
+
+**Implement the orbital equations**<br>
+[M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [P04](chapters/P04-hartree-fock-scf.md) → [T02](chapters/04-dft-theory/T02-functional-derivatives.md) → [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) → [01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md)<br>
+Build an LDA matrix, extend the derivative to a GGA and inspect the hybrid operator.
 
 **Connect a state to a property**<br>
 [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [Q01](chapters/02-quantum-mechanics/Q01-wavefunctions-and-probability.md) → [Q02](chapters/02-quantum-mechanics/Q02-hilbert-spaces-and-brakets.md) → [Q03](chapters/02-quantum-mechanics/Q03-operators-and-observables.md) → [07](chapters/07-xc-response.md)<br>
@@ -91,6 +103,18 @@ Use the controls after running each notebook. Write down a prediction before mov
 | [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) | Choose a new ket, then lower the magnitude cutoff by raising p. | More weak couplings can appear. Triple substitutions remain zero at every threshold. |
 | [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Compare LiH at 1.6 and 5.2 Å. | Two natural occupations approach one each. The trace stays at four. |
 
+## DFT theory experiments
+
+Run the notebook in Colab, predict the result of one control change, then compare with the saved output.
+
+| Chapter | Change one quantity | What to check |
+|---|---|---|
+| [T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) | Stretch LiH from 1.6 to 5.2 Å. | Compare the correlated and restricted dipoles. Check the integrated charge before interpreting the bond line. |
+| [T02](chapters/04-dft-theory/T02-functional-derivatives.md) | Turn off the gradient term and shrink the rotation step. | A persistent error reveals the missing part of the exchange derivative. |
+| [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | Reverse the sign of the bias on H₂. | The density reflects, the slope changes sign and the energy stays fixed. |
+| [T04](chapters/04-dft-theory/T04-levy-lieb-search.md) | Change the half-occupation and read the phase curve. | For one density the phase changes the repulsion. The lower envelope gives the constrained minimum. |
+| [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Raise the water mixing fraction from 0.4 to 1. | Compare the energy with both residuals and check whether the run actually converged. |
+
 ## Find a subject
 
 | Part | Topic | Available |
@@ -98,7 +122,7 @@ Use the controls after running each notebook. Write down a prediction before mov
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
 | 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 10 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
-| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
+| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 5 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
@@ -156,19 +180,19 @@ Move from a finite orbital expansion to an electronic structure solver. If you c
 
 ## 04 · DFT theory
 
-Understand what an exact density functional would have to reproduce. Read P05 and the theory guide first for a worked introduction.
+Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| T01 · From wavefunction to density | [P02](chapters/P02-electrons-and-correlation.md) [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Contract an FCI density matrix. | Planned |
-| T02 · Functional derivatives | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) [P05](chapters/P05-foundations-of-dft.md) | Verify a potential with a density perturbation. | Planned |
-| T03 · Hohenberg–Kohn theorems | T01 | Compare external potentials. | Planned |
-| T04 · Levy–Lieb formulation | T03 | Set up a finite constrained search. | Planned |
-| T05 · Kohn–Sham theory | T02 T04 | Derive and solve the orbital equations. | Planned |
-| T06 · Exchange-correlation hole | T05 | Test sum rules in atoms. | Planned |
+| [T01 · From wavefunction to density](chapters/04-dft-theory/T01-wavefunction-to-density.md) | [P02](chapters/P02-electrons-and-correlation.md) [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Remove electrons from the LiH CI state and recover its density and dipole. | [View](notebooks/04-dft-theory/T01-wavefunction-to-density.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T01-wavefunction-to-density.ipynb) |
+| [T02 · Functional derivatives](chapters/04-dft-theory/T02-functional-derivatives.md) | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) [P05](chapters/P05-foundations-of-dft.md) | Rotate water orbitals to check PBE exchange against Libxc and finite differences. | [View](notebooks/04-dft-theory/T02-functional-derivatives.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T02-functional-derivatives.ipynb) |
+| [T03 · Hohenberg–Kohn theorems](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | [T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis. | [View](notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) |
+| [T04 · Levy–Lieb formulation](chapters/04-dft-theory/T04-levy-lieb-search.md) | [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | Solve the singlet search for H₂ and recover a supporting potential. | [View](notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) |
+| [T05 · Kohn–Sham theory](chapters/04-dft-theory/T05-kohn-sham-equations.md) | [T02](chapters/04-dft-theory/T02-functional-derivatives.md) [T04](chapters/04-dft-theory/T04-levy-lieb-search.md) | Build an LDA solver for water and diagnose unstable density mixing. | [View](notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) |
+| T06 · Exchange-correlation hole | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Test sum rules in atoms. | Planned |
 | T07 · Adiabatic connection | T06 | Follow the coupling strength. | Planned |
-| T08 · Constraints and scaling | T05 | Scale a density without changing charge. | Planned |
-| T09 · Derivative discontinuity | T05 | Separate orbital and fundamental gaps. | Planned |
+| T08 · Constraints and scaling | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Scale a density without changing charge. | Planned |
+| T09 · Derivative discontinuity | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Separate orbital and fundamental gaps. | Planned |
 | T10 · Errors in DFT | T08 T09 | Distinguish charge and spin errors. | Planned |
 
 ## 05 · Functional implementations

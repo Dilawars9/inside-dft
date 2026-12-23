@@ -2,7 +2,7 @@
 
 [Learning guide](LEARNING.md) · [Symbols and shapes](NOTATION.md) · [Glossary](GLOSSARY.md) · [Reading](REFERENCES.md)
 
-Use this page to follow one quantity through several chapters. The full calculations live in the linked lessons. The T01–T10 theory series is on the [roadmap](chapters/04-dft-theory/README.md).
+Use this page to follow one quantity through several chapters. The full calculations live in the linked lessons. [T01–T05](chapters/04-dft-theory/README.md) develop the density, variational principles and molecular Kohn–Sham solver. The same index lists the proposed T06–T10 topics.
 
 ## 1 · Coordinate, function, coefficient
 
@@ -175,3 +175,29 @@ E=\sum_{pq}h_{pq}D_{qp}
 $$
 
 The one-particle density fixes the first sum. Q10 changes a relative sign between double occupations to change the second sum while preserving the first. In [P05](chapters/P05-foundations-of-dft.md), ask how minimizing over states with a prescribed density changes this question.
+
+## Two variational bounds and a self-consistency test
+
+[T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) obtains $n$ by tracing a state. The inverse question in [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) concerns a ground density. Write $\langle v,n\rangle=\int vn$. Keeping the state for $v$ fixed under a change to $w$ gives an upper bound in potential space.
+
+$$
+E[w]\le E[v]+\langle w-v,n_v\rangle.
+$$
+
+In [T04](chapters/04-dft-theory/T04-levy-lieb-search.md), fixing the potential while varying the target density gives a lower bound in density space.
+
+$$
+F[n]\ge E[v]-\langle v,n\rangle
+=F[n_v]-\langle v,n-n_v\rangle.
+$$
+
+These are consequences of the same minimization. Draw the line in each notebook and check which side contains the curve. When the functional is differentiable along particle-conserving variations at the minimum, its derivative equals $-v$ up to a constant. The supporting inequality remains meaningful without differentiability.
+
+[T02](chapters/04-dft-theory/T02-functional-derivatives.md) tests the first variation of one term in an approximate energy. [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) adds the terms and varies the orbitals. At a closed-shell stationary point rotate occupied orbital $i$ towards empty orbital $a$. The derivative of the total energy with respect to the angle must vanish.
+
+$$
+\dot P=2(c_a c_i^\dagger+c_i c_a^\dagger),\qquad
+\dot E=\mathrm{Tr}(F\dot P)=4\,\mathrm{Re}(c_a^\dagger F c_i)=0.
+$$
+
+For real orbitals this condition for every occupied–virtual pair is equivalent to $FPS-SPF=0$ for the occupied projector with spin factor two. Check occupations as well. An excited determinant built from a different subset of eigenvectors can also commute with the matrix.

@@ -17,14 +17,14 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
 
 <!-- learning:start -->
-**44 chapters available · 68 in the full learning plan**
+**49 chapters available · 68 in the full learning plan**
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
 | 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 10 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
-| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
+| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 5 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
@@ -76,6 +76,20 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | **P03** · Gaussian integrals, libcint and density fitting | [Full chapter](chapters/P03-gaussian-integrals.md) | [Notebook](notebooks/P03-gaussian-integrals.ipynb) | [![Open P03 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P03-gaussian-integrals.ipynb) |
 | **P04** · Hartree–Fock, DIIS and orbital stability | [Full chapter](chapters/P04-hartree-fock-scf.md) | [Notebook](notebooks/P04-hartree-fock-scf.ipynb) | [![Open P04 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P04-hartree-fock-scf.ipynb) |
 | **P05** · Density functionals, self-interaction and gaps | [Full chapter](chapters/P05-foundations-of-dft.md) | [Notebook](notebooks/P05-foundations-of-dft.ipynb) | [![Open P05 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/P05-foundations-of-dft.ipynb) |
+
+<!-- theory:start -->
+### DFT theory
+
+[Five interactive experiments](LEARNING.md#dft-theory-experiments) · [Theory index](chapters/04-dft-theory/README.md) · [Reusable code](src/insidedft/theory/__init__.py)
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [T01 · From wavefunction to density](chapters/04-dft-theory/T01-wavefunction-to-density.md) | [P02](chapters/P02-electrons-and-correlation.md) [Q10](chapters/02-quantum-mechanics/Q10-reduced-density-matrices.md) | Remove electrons from the LiH CI state and recover its density and dipole. | [View](notebooks/04-dft-theory/T01-wavefunction-to-density.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T01-wavefunction-to-density.ipynb) |
+| [T02 · Functional derivatives](chapters/04-dft-theory/T02-functional-derivatives.md) | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) [P05](chapters/P05-foundations-of-dft.md) | Rotate water orbitals to check PBE exchange against Libxc and finite differences. | [View](notebooks/04-dft-theory/T02-functional-derivatives.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T02-functional-derivatives.ipynb) |
+| [T03 · Hohenberg–Kohn theorems](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | [T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis. | [View](notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) |
+| [T04 · Levy–Lieb formulation](chapters/04-dft-theory/T04-levy-lieb-search.md) | [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | Solve the singlet search for H₂ and recover a supporting potential. | [View](notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) |
+| [T05 · Kohn–Sham theory](chapters/04-dft-theory/T05-kohn-sham-equations.md) | [T02](chapters/04-dft-theory/T02-functional-derivatives.md) [T04](chapters/04-dft-theory/T04-levy-lieb-search.md) | Build an LDA solver for water and diagnose unstable density mixing. | [View](notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) |
+<!-- theory:end -->
 
 ### Advanced learning
 
@@ -172,7 +186,7 @@ The lowest calculated singlet of formaldehyde is dark. In [chapter 08](chapters/
 
 **Suggested routes**
 
-- **Implement a functional** · Follow 01 → 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
+- **Implement a functional** · Follow T02 → T05 → 01 → 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
 - **Understand nonlocal terms** · Read P03 and 02, then compare the screened two-electron integrals of 05 with the two-grid-point kernels of 06.
 - **Learn response theory** · Start with the density variation in 01, the spin channels in 03 and the hybrid in 02. Continue through 07 and 08.
 
@@ -210,7 +224,7 @@ For the reusable functions run `python -m pip install -e .`. The notebooks inclu
 
 ## Reference calculations
 
-The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10 and Q01–Q10.
+The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10, Q01–Q10 and T01–T05.
 
 These are implementation checks at fixed geometries. Small basis sets and teaching grids make the examples practical on a CPU. Test basis convergence, the electronic state and the physical model before using them for a scientific prediction.
 
