@@ -137,7 +137,7 @@ Define $a=\omega/(2k)$, $b=\exp[-1/(4a^2)]-1$ and $c=2a^2b+1/2$. The spherical e
 \left(\sqrt{\pi}\,\mathrm{erf}(1/(2a))+2a(b-c)\right)\right].
 ```
 
-The small-$a$ limit returns full B88, since the bracketed correction is proportional to $a$. The large-$a$ limit cancels leading terms. Test this direct expression on interior points to avoid loss of precision in the tail. Use Libxc's implementation for the full molecular quadrature.
+As $a$ tends to zero, the correction vanishes linearly and full B88 is recovered. For large $a$, the leading terms cancel. Test this direct expression on interior points to avoid loss of precision in the tail. Use Libxc's implementation for the full molecular quadrature.
 
 ```python
 inside=rho[0]>1e-4
@@ -188,7 +188,15 @@ semilocal energy -8.048079632345832
 
 ## 6 · Replace the electron interaction inside an integral
 
-For a kernel $u$ let $(\mu\lambda|\nu\eta)_u$ denote the integral of $\chi_\mu(1)\chi_\lambda(1)u(r_{12})\chi_\nu(2)\chi_\eta(2)$. Exchange and Hartree contract different pairs of indices.
+For a kernel $u$ define the two-electron integral in chemists' notation.
+
+```math
+(\mu\lambda|\nu\eta)_u=\iint
+\chi_\mu(1)\chi_\lambda(1)u(r_{12})\chi_\nu(2)\chi_\eta(2)
+\,d^3r_1\,d^3r_2 .
+```
+
+Exchange and Hartree contract different pairs of indices.
 
 ```math
 K^u_{\mu\nu}=\sum_{\lambda\eta}D_{\lambda\eta}(\mu\lambda|\nu\eta)_u,\quad

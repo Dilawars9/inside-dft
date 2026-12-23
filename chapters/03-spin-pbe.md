@@ -173,7 +173,14 @@ e_x^{(0)}(n,\sigma)=-C_x n^{4/3}
 \left(1+\kappa-\frac{\kappa}{1+\mu p/\kappa}\right).
 ```
 
-This equation uses energy **per volume**. The chain rule gives $v_{n_s}=e^{(0)}_n$ and $v_{\sigma_{ss}}=2e^{(0)}_\sigma$. There is no exchange cross derivative with respect to $\sigma_{ab}$. In the next test avoid the low-density numerical cutoffs by selecting interior points only.
+This equation uses energy **per volume**. The density input doubles and the squared gradient quadruples. Applying the chain rule at the scaled inputs gives
+
+```math
+v_{n_s}=e^{(0)}_n,\qquad v_{\sigma_{ss}}=2e^{(0)}_\sigma,\qquad
+v_{\sigma_{ab}}=0 .
+```
+
+The last equality expresses the absence of opposite-spin exchange. In the next test avoid the low-density numerical cutoffs by selecting interior points only.
 
 ```python
 core = np.min(rho[:,0], axis=0)>1e-5
