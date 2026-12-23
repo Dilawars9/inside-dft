@@ -283,7 +283,13 @@ root    TDA/eV    full/eV   f(TDA)     f(full)     strongest axis
 
 PySCF's restricted spatial amplitudes carry half the spin-adapted squared norm. Its dipole contraction therefore uses a factor of two. Compare sign-independent quantities. For degenerate roots one should compare summed oscillator strengths over a subspace. The selected low roots in this geometry are resolved. Start with 16 trial vectors for six requested roots. Section 13 explains this choice.
 
-**When the iterative solver stalls.** Some numerical environments return six unconverged full-response roots for this example. Discard those vectors. For this small molecule we can afford a second iterative route using the PySCF blocks from section 5. With $`M=\left(\begin{smallmatrix}A&B\\-B&-A\end{smallmatrix}\right)`$, shift-invert at zero turns $`Mv=\omega v`$ into $`M^{-1}v=\omega^{-1}v`$. A linear solve applies the inverse. The largest magnitudes select low-energy pairs of opposite sign. We request one extra pair, select the six smallest positive real roots and normalize each to $X^TX-Y^TY=1/2$.
+**When the iterative solver stalls.** Some numerical environments return six unconverged full-response roots for this example. Discard those vectors. For this small molecule we can afford a second iterative route using the PySCF blocks from section 5. For the response matrix
+
+```math
+M=\left(\begin{smallmatrix}A&B\\-B&-A\end{smallmatrix}\right),
+```
+
+shift-invert at zero turns $`Mv=\omega v`$ into $`M^{-1}v=\omega^{-1}v`$. A linear solve applies the inverse. The largest magnitudes select low-energy pairs of opposite sign. We request one extra pair, select the six smallest positive real roots and normalize each to $X^TX-Y^TY=1/2$.
 
 This retry requires a stable reference and explicit matrices. It is expensive for large molecules. For either route, apply PySCF's independent matrix-free operator to every returned vector and require a residual below $10^{-7}$ hartree. Also compare the energies and oscillator strengths to the dense solution in sections 7–8. A missing root, a failed retry or a failed residual check stops the calculation.
 

@@ -37,7 +37,8 @@ class Validation(unittest.TestCase):
                 self.assertTrue(any(r"D=C\,\mathrm{diag}(n)C^\dagger" in tex for tex in parsed))
 
     def test_math_failures(self):
-        for expr in [r"bohr$^{-2}$", r"$a\,b$", "$x>y$", "$`n&gt;0`$", "$x", "```math\nx"]:
+        for expr in [r"bohr$^{-2}$", r"$a\,b$", "$x>y$", "$`n&gt;0`$", "$x", "```math\nx",
+                     "$`A&B`$", "```math\n\\mu<\\nu\n```"]:
             with self.subTest(expr=expr), self.assertRaises(ValueError):
                 list(formulas(expr, "test"))
 

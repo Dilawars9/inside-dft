@@ -22,7 +22,7 @@ def formulas(text, name):
                 fence = None
         elif fence is not None:
             if fence == "math":
-                if line.endswith(r"\\") or re.search(r"<[a-zA-Z]", line):
+                if line.endswith(r"\\") or "<" in line:
                     raise ValueError(f"{where} use protected TeX line breaks and inequalities")
                 block.append(line)
         else:
@@ -32,7 +32,9 @@ def formulas(text, name):
                 tex = m[1] or m[2]
                 if m[2] and re.search(r"[\\_*<>]", tex):
                     raise ValueError(f"{where} protect TeX with inline code delimiters")
-                if (m.start() and line[m.start()-1].isalnum()) or re.search(r"&(?:amp;)?[gl]t;", tex):
+                if "&" in tex:
+                    raise ValueError(f"{where} move aligned expressions into a math fence")
+                if m.start() and line[m.start()-1].isalnum():
                     raise ValueError(f"{where} check unit boundaries and HTML entities")
                 yield where, tex, False
     if fence is not None:

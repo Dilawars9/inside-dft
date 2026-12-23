@@ -39,7 +39,7 @@ The correct density is about 0.248376 electrons per bohr³. For real contributio
 
 ```math
 2\left(\sum_\mu t_\mu\right)^2
-=2\sum_\mu t_\mu^2+4\sum_{\mu<\nu}t_\mu t_\nu .
+=2\sum_\mu t_\mu^2+4\sum_{\mu\lt \nu}t_\mu t_\nu .
 ```
 
 The last term is lost in the diagonal-only calculation. At this particular point all four contributions have the same sign, so the missing term is positive. A global sign change of the orbital reverses every amplitude and leaves every product unchanged.
