@@ -18,6 +18,6 @@
 
 - [08 · Local and semilocal functionals](08-local-and-semilocal-functionals/README.md) · 7 of 7 available
 
-- [09 · Hybrid and double-hybrid functionals](09-hybrid-and-double-hybrid-functionals/README.md) · 3 of 6 available
+- [09 · Hybrid and double-hybrid functionals](09-hybrid-and-double-hybrid-functionals/README.md) · 6 of 6 available
 
-- [10 · Benchmarking](10-benchmarking/README.md) · 0 of 1 available
+- [10 · Benchmarking](10-benchmarking/README.md) · 1 of 1 available

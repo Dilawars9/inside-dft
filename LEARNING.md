@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**64 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**68 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. All ten subject indexes are linked below.
 
 ## Choose a starting point
 
@@ -73,6 +73,18 @@ Compare your potential with Libxc.
 **Read functional source code**<br>
 [T02](chapters/04-dft-theory/T02-functional-derivatives.md) → [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) → [01](chapters/01-density-to-pbe.md) → [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) → [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md)<br>
 Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback.
+
+**Reconstruct double hybrids**<br>
+[M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) → [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) → [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) → [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md)<br>
+Transform occupied–virtual integrals, sum opposite and same spins and keep dispersion separate.
+
+**Study a hydrogen bond**<br>
+[05](chapters/05-cam-b3lyp.md) → [06](chapters/06-vv10.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) → [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) → [30](chapters/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.md) → [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md)<br>
+Compare a density-pair kernel with atom-pair dispersion. Track the orbital and basis conventions.
+
+**Compare five functionals**<br>
+[09](chapters/09-functional-design.md) → [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) → [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md) → [33](chapters/10-benchmarking/33-functional-benchmarking.md)<br>
+Build balanced reaction energies, inspect paired errors and measure the cost of a complete calculation.
 
 **Build a hybrid meta-GGA**<br>
 [04](chapters/04-r2scan.md) → [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) → [26](chapters/08-local-and-semilocal-functionals/26-scan-and-rscan.md) → [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) → [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) → [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md)<br>
@@ -164,6 +176,19 @@ Read 25 and 26 after 04. For a direct route to 29, combine the kinetic matrix of
 | [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | Compare zero screening, HSE06 and 0.6 inverse bohr. | The kernel weakens monotonically. The difference between two exchange energies can change sign. |
 | [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | Compare opposite heights and add the five contributions at the planar geometry. | Reflection tests symmetry. A second grid tests integration. The path keeps N–H distances fixed. |
 
+## Final four experiments
+
+Run 30 and 32 at 2.72 Å to compare the same nuclear geometry. Chapter 30 uses fixed RHF states. Chapter 32 optimizes a double-hybrid reference and tests ghost centers. For a like-for-like basis convention, select own fragment bases in 32. For the perturbation derivation, work through 31 first.
+
+| Chapter | Change one thing | Check your reasoning |
+|---|---|---|
+| [30](chapters/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.md) | Move from 2.72 to 3.2 Å. | Compare the refit residual with the VV10 contribution. Why does a shortcut work only at some distances? |
+| [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) | Stretch N₂ from 1.098 to 2 Å. | Track excitation costs and the size of the doubles correction before interpreting the flatter curve. |
+| [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md) | Switch counterpoise on, then set the same-spin weight to zero. | Identify the term that changes sign and the term independent of the ghost basis. |
+| [33](chapters/10-benchmarking/33-functional-benchmarking.md) | Change MAE to RMS and CCSD(T) to CCSD. | Separate the sensitivity of the runner-up from the stability of the lowest MAE. Inspect the worst reaction. |
+
+**Finish with an independent report.** Use the [reaction inputs](benchmarks/panel-33.json) and [saved energies](benchmarks/reactions-33.csv) to reconstruct the errors. State the basis, reference, grid, metric and cost budget. Predict the effect of dropping one reaction before calculating it. See [reusable code](src/insidedft/postscf/__init__.py) and [numerical checkpoints](benchmarks/README.md).
+
 ## Find a subject
 
 | Part | Topic | Available |
@@ -176,8 +201,8 @@ Read 25 and 26 after 04. For a direct route to 29, combine the kinetic matrix of
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
 | 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 7 of 7 |
-| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 3 of 6 |
-| 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
+| 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 6 of 6 |
+| 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 1 of 1 |
 
 Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves. T09 computes three fluorine charge states on two grids. T10 builds six H₂ geometries before activating its controls.
 
@@ -300,21 +325,21 @@ Derive local exchange and spin correlation, implement BLYP inside PySCF and reco
 
 ## 09 · Hybrid and double-hybrid functionals
 
-Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia.
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia. Compare two long-range hybrids, derive the doubles correction and isolate spin and dispersion terms in a hydrogen bond.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
 | [27 · PBE0](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | [01](chapters/01-density-to-pbe.md) [T07](chapters/04-dft-theory/T07-adiabatic-connection.md) | Solve the LiF hybrid equations and compare the relaxed energy with its tangent. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/27-pbe0.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/27-pbe0.ipynb) |
 | [28 · HSE06](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | [05](chapters/05-cam-b3lyp.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Integrate a screened exchange hole and contract short-range exchange for ethylene. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/28-hse06.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/28-hse06.ipynb) |
 | [29 · M06-2X](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | [25](chapters/08-local-and-semilocal-functionals/25-tpss.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Reconstruct both spin channels and the fitted exchange along ammonia inversion. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/29-m06-2x.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/29-m06-2x.ipynb) |
-| 30 · ωB97X and ωB97X-V | [05](chapters/05-cam-b3lyp.md) [06](chapters/06-vv10.md) | Combine range separation with nonlocal correlation. | Planned |
-| 31 · B2PLYP | [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Add perturbative correlation. | Planned |
-| 32 · DSD double hybrids | 31 | Scale like- and unlike-spin contributions. | Planned |
+| [30 · ωB97X and ωB97X-V](chapters/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.md) | [05](chapters/05-cam-b3lyp.md) [06](chapters/06-vv10.md) [28](chapters/09-hybrid-and-double-hybrid-functionals/28-hse06.md) | Separate the B97 refit from the VV10 interaction in the hydrogen fluoride dimer. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.ipynb) |
+| [31 · B2PLYP](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) | [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) [Q09](chapters/02-quantum-mechanics/Q09-slater-condon-rules.md) [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) [27](chapters/09-hybrid-and-double-hybrid-functionals/27-pbe0.md) | Transform AO integrals, trace over spin and test doubles amplitudes along the N₂ stretch. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/31-b2plyp.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/31-b2plyp.ipynb) |
+| [32 · DSD double hybrids](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md) | [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) [30](chapters/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.md) [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) | Reconstruct DSD-BLYP/2013 with D3(BJ) and diagnose basis sharing and spin scaling. | [View](notebooks/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.ipynb) |
 
 ## 10 · Benchmarking
 
-Design comparisons with explicit observables, fixed geometries and separate numerical convergence tests. Start with the held-out examples in 09.
+Compare five functionals with fresh frozen-core CCSD(T) references. Measure cost, examine shared species and test how the ranking changes with the metric or reference.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| 33 · Functional benchmarking | [09](chapters/09-functional-design.md) 32 | Compare error distributions and computational cost. | Planned |
+| [33 · Functional benchmarking](chapters/10-benchmarking/33-functional-benchmarking.md) | [09](chapters/09-functional-design.md) [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md) | Build eight balanced reaction energies from 14 molecules, resample paired errors and inspect timing. | [View](notebooks/10-benchmarking/33-functional-benchmarking.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/10-benchmarking/33-functional-benchmarking.ipynb) |

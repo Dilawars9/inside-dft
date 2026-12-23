@@ -2,7 +2,7 @@
 
 [Chapters](../chapters/01-mathematical-foundations/README.md) · [Geometries](../molecules/README.md) · [Run locally](../README.md#run-locally)
 
-Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24 25 26 27 28 29` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
+Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24 25 26 27 28 29 30 31 32 33` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
 
 | Calculation | Quantity | Reference | Suggested absolute tolerance |
 |---|---|---:|---:|
@@ -54,5 +54,31 @@ Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24 25 26 27 28 29` 
 | 27 · LiF at 1.564 Å, PBE0/6-31G, level 1 | Relaxed total in Eh | −107.27993714 | 2e-7 |
 | 28 · Ethylene, RHF/6-31G, level 1 | HSE06 total on RHF orbitals in Eh | −78.46705408 | 2e-6 |
 | 29 · Ammonia, M06-2X/6-31G*, level 2 | Planar minus 0.38 Å height at fixed N–H in kcal/mol | 6.528316 | 2e-4 |
+| 30 · (HF)₂ at 2.72 Å, fixed RHF/cc-pVDZ, own bases | ωB97X and ωB97X-V interactions in kcal/mol | −7.40935 and −7.35373 | 2e-4 |
+| 31 · N₂ at 1.098 Å, B2PLYP/cc-pVDZ, two frozen cores | Reference and final total in Eh | −109.34162091 and −109.44566457 | 2e-7 |
+| 32 · (HF)₂ at 2.72 Å, DSD-BLYP/2013 D3(BJ), cc-pVDZ | Own basis and counterpoise interactions in kcal/mol | −7.62448 and −4.68189 | 3e-4 |
+| 33 · Eight reactions, 6-31G, level 2 | MAE in kcal/mol vs frozen-core CCSD(T), B2PLYP and SCAN | 5.3882 and 11.7608 | 5e-4 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.
+
+## Reanalyze chapter 33
+
+The [inputs](panel-33.json) contain 14 geometries, units, basis, charge, spin and eight products-minus-reactants vectors. The [CSV](reactions-33.csv) contains electronic reaction energies in kcal/mol including nuclear repulsion. Its first two numerical columns are CCSD and CCSD(T). All subsequent columns are predictions. Rounding to six decimal places can change the last digit of a recomputed score.
+
+Run from the repository root after installing the project with `python -m pip install -e .`.
+
+```python
+import csv
+import numpy as np
+from insidedft.postscf import error_summary, paired_mae
+
+with open("benchmarks/reactions-33.csv", encoding="utf-8") as f:
+    header, *rows = csv.reader(f)
+values = np.array([row[1:] for row in rows], dtype=float)
+errors = values[:,2:] - values[:,1:2]
+print(header[3:])
+print(error_summary(errors))
+print(np.percentile(paired_mae(errors,4,3),[2.5,50,97.5]))
+```
+
+The last line estimates the sensitivity of the B2PLYP minus SCAN MAE difference to resampling whole reaction rows. The shared species and the small 6-31G basis limit interpretation. The [full calculation](../chapters/10-benchmarking/33-functional-benchmarking.md) includes numerical controls and measures elapsed times again each run.

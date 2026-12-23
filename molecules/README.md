@@ -23,6 +23,10 @@ All XYZ coordinates use ångström. Pass charge and spin explicitly to PySCF. Th
 | [Lithium fluoride](lif.xyz) | 0 | 0 | 27 at 1.564 Å |
 | [Ethylene](ethylene.xyz) | 0 | 0 | 28 in the xy plane |
 | [Ammonia](ammonia-inversion.xyz) | 0 | 0 | 29 at N height 0.38 Å |
+| [Hydrogen fluoride dimer](hf-dimer.xyz) | 0 | 0 | 30 and 32 at F–F 2.72 Å with two rigid monomers |
+| [Nitrogen](n2.xyz) | 0 | 0 | 31 and 33 at 1.098 Å |
+
+The [benchmark input file](../benchmarks/panel-33.json) records all 14 geometries and eight balanced reaction vectors for 33. Follow its rounded coordinates to reproduce the saved panel.
 
 25 uses [the distorted water geometry](water-distorted.xyz) from M09.
 

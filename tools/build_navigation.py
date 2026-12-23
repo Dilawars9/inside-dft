@@ -70,7 +70,7 @@ def documents():
              "[Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)",
              f"**{len(books)} of {len(titles)} chapters available.** Each linked title opens the full lesson. "
              "View shows saved results. Colab starts an independent notebook. Select Runtime → Run all "
-             "to activate the controls. Unlinked chapters are planned.",
+             "to activate the controls. All ten subject indexes are linked below.",
              "## Choose a starting point"]
     routes = [
         ("Start with vectors", "M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 P01", "Recover the electron count of water."),
@@ -90,6 +90,9 @@ def documents():
         ("Read two-electron code", "M04 M05 M10 P02 P03 P04", "Identify the exchange permutation and reconstruct the energy."),
         ("Build a functional", "P03 P04 P05 01 02 03 04", "Compare your potential with Libxc."),
         ("Read functional source code", "T02 T05 01 20 21 22 23 24", "Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback."),
+        ("Reconstruct double hybrids", "M10 Q09 22 27 31 32", "Transform occupied–virtual integrals, sum opposite and same spins and keep dispersion separate."),
+        ("Study a hydrogen bond", "05 06 24 28 30 32", "Compare a density-pair kernel with atom-pair dispersion. Track the orbital and basis conventions."),
+        ("Compare five functionals", "09 31 32 33", "Build balanced reaction energies, inspect paired errors and measure the cost of a complete calculation."),
         ("Build a hybrid meta-GGA", "04 25 26 27 28 29", "Derive the kinetic and Fock terms separately, distinguish global and screened exchange, then combine both derivatives for ammonia."),
         ("Compare gradient approximations", "T08 01 22 23 24 06", "Separate changes of the formula from changes of the density. Check whether a small energy contribution affects the potential."),
         ("Study exchange and dispersion", "01 02 05 06 09", "Separate local and nonlocal terms."),
@@ -154,6 +157,15 @@ def documents():
                   ("27","Move from 25% to either endpoint of the exchange scan.","A fixed determinant gives the tangent. The relaxed energy drops below it."),
                   ("28","Compare zero screening, HSE06 and 0.6 inverse bohr.","The kernel weakens monotonically. The difference between two exchange energies can change sign."),
                   ("29","Compare opposite heights and add the five contributions at the planar geometry.","Reflection tests symmetry. A second grid tests integration. The path keeps N–H distances fixed.")]),
+              "## Final four experiments",
+              "Run 30 and 32 at 2.72 Å to compare the same nuclear geometry. Chapter 30 uses fixed RHF states. Chapter 32 optimizes a double-hybrid reference and tests ghost centers. For a like-for-like basis convention, select own fragment bases in 32. For the perturbation derivation, work through 31 first.",
+              "| Chapter | Change one thing | Check your reasoning |\n|---|---|---|\n"
+              + "\n".join(f"| {link(k,ROOT)} | {action} | {result} |" for k,action,result in [
+                  ("30","Move from 2.72 to 3.2 Å.","Compare the refit residual with the VV10 contribution. Why does a shortcut work only at some distances?"),
+                  ("31","Stretch N₂ from 1.098 to 2 Å.","Track excitation costs and the size of the doubles correction before interpreting the flatter curve."),
+                  ("32","Switch counterpoise on, then set the same-spin weight to zero.","Identify the term that changes sign and the term independent of the ghost basis."),
+                  ("33","Change MAE to RMS and CCSD(T) to CCSD.","Separate the sensitivity of the runner-up from the stability of the lowest MAE. Inspect the worst reaction.")]),
+              "**Finish with an independent report.** Use the [reaction inputs](benchmarks/panel-33.json) and [saved energies](benchmarks/reactions-33.csv) to reconstruct the errors. State the basis, reference, grid, metric and cost budget. Predict the effect of dropping one reaction before calculating it. See [reusable code](src/insidedft/postscf/__init__.py) and [numerical checkpoints](benchmarks/README.md).",
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
@@ -197,6 +209,10 @@ def documents():
             if folder.startswith(("08-", "09-")):
                 page += ["[Meta-GGA and hybrid experiments](../../LEARNING.md#meta-gga-and-hybrid-experiments) · "
                          "[Reusable formulas](../../src/insidedft/metahybrid/__init__.py)"]
+            if folder.startswith(("09-", "10-")):
+                page += ["[Four experiments](../../LEARNING.md#final-four-experiments) · "
+                         "[Reusable functions](../../src/insidedft/postscf/__init__.py) · "
+                         "[Reaction energies](../../benchmarks/reactions-33.csv)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -234,6 +250,11 @@ def documents():
                   "[Chapter index](chapters/09-hybrid-and-double-hybrid-functionals/README.md) · "
                   "[Reusable formulas](src/insidedft/metahybrid/__init__.py)\n\n" +
                   table([r for r in groups[8][3] if r[0] in books], ROOT))
+    semilocal += ("\n\n### Benchmarking\n\n"
+                  "[Final four experiments](LEARNING.md#final-four-experiments) · "
+                  "[Reaction inputs](benchmarks/panel-33.json) · [Saved energies](benchmarks/reactions-33.csv) · "
+                  "[Reusable calculations](src/insidedft/postscf/__init__.py)\n\n" +
+                  table([r for r in groups[9][3] if r[0] in books], ROOT))
     after = pre+s_start+"\n"+semilocal+"\n"+s_end+post
     yield readme, before+start+"\n"+summary+"\n"+end+after
 

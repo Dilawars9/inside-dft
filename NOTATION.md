@@ -85,3 +85,10 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - TPSS uses $z=\tau_W/\tau$. SCAN uses $\alpha=(\tau-\tau_W)/\tau_U$. The regularized argument in 26 changes both numerator behavior and denominator.
 - In 27–29, $a$ denotes a fraction of exact exchange. In 28, $\omega$ has units of inverse bohr, $y=k_F r$ measures a scaled pair separation and $\nu=\omega/k_F$. The scalar hole shape $J(s,y)$ and the AO Hartree matrix $J$ have different roles.
 - In 29 the dimensionless spin kinetic variable $T$ is distinct from the total kinetic energy. $K_{\rm AO}$ distinguishes the exchange matrix from the uniform spin coefficient $K$. Heights use ångström and energy differences use kcal/mol.
+
+## 30–33 · Range separation and pair sums
+
+- In 30, $a_L$ is the long-range Fock fraction and $\beta$ is the increment toward short range. The VV10 pair energy uses squared distances and a distinct density grid.
+- In 31 and 32, `g[i,a,j,b]` stores $(ia|jb)$ in chemists' notation. The occupied indices exclude frozen cores. `amp` stores spatial doubles amplitudes in the same order. PySCF stores its amplitudes as `t2[i,j,a,b]`.
+- OS and SS denote opposite-spin and same-spin contributions summed over ordered spatial pairs. The Fock exchange label HF is distinct from the molecular formula of hydrogen fluoride.
+- In 33, $\nu$ has reactions down its rows and molecules across columns. Products are positive. A positive residual means the predicted reaction energy exceeds the reference, even if both values are negative.

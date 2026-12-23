@@ -158,3 +158,29 @@ print(hole_factor(np.array([.1, .5, 2.]), .11/(3*np.pi**2*n)**(1/3)))
 ```
 
 Use positive densities and kinetic energies with physical gradients. Mask near-vacuum points as in the notebooks. `partials` uses complex steps on smooth branches. At a tie or a boundary check one-sided limits separately. `m06_2x` includes the fitted exchange weight and returns semilocal terms only. Add 54% Fock exchange once. `hole_factor` uses SciPy from the notebook requirements and returns a dimensionless enhancement. Its second input is the screening parameter divided by the local Fermi wave vector.
+
+## 30–33 · Range separation, orbital pairs and benchmark scores
+
+The [postscf module](postscf/__init__.py) includes the formulas used in the four notebooks. `wb97` returns only the semilocal contributions per electron. `vv10_energy` takes Cartesian coordinates in bohr and density fields on the separate pair grid. Install SciPy with the notebook requirements for these functions. `hf_pair` constructs coordinates in ångström for PySCF. `hf_d3` expects bohr and supports only the H/F subset of the 2013 DSD-BLYP two-body model.
+
+Use this example to isolate a doubles correction after converging a restricted determinant. Install the project or put `src` on your Python path.
+
+```python
+from pyscf import gto, dft
+from insidedft.postscf import ovov, pair_energies
+
+mol = gto.M(atom="N 0 0 0; N 0 0 1.098", basis="cc-pvdz", unit="Angstrom", verbose=0)
+calc = dft.RKS(mol)
+calc.xc = ".53*HF+.47*B88,.73*LYP"
+calc.grids.level = 2
+calc.small_rho_cutoff = 0
+calc.kernel()
+assert calc.converged
+C, e = calc.mo_coeff, calc.mo_energy
+no = mol.nelectron//2
+block = ovov(mol.intor("int2e", aosym="s1"), C[:,2:no], C[:,no:])
+op, ss, amp = pair_energies(block, e[2:no], e[no:])
+print(calc.e_tot + .27*(op+ss).sum())
+```
+
+The dense AO array is for small systems. Keep active occupied energies aligned with their coefficient columns. `error_summary` and `paired_mae` take a matrix of signed errors with one method per column. See [the benchmark example](../../benchmarks/README.md#reanalyze-chapter-33) to run them without computing orbitals.

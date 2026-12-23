@@ -277,3 +277,18 @@ This term depends on occupied orbitals through $D$. Fock exchange also depends o
 | [29](chapters/09-hybrid-and-double-hybrid-functionals/29-m06-2x.md) | Fitted exchange and both correlation channels | Kinetic and −0.27 times full exchange matrix |
 
 For an independent derivative check rotate an occupied column $c_i$ towards an empty column $c_a$. Differentiating the projector gives $D'=2(c_i c_a^T+c_a c_i^T)$. A single energy term can have a nonzero derivative $4c_i^TVc_a$ at a stationary solution. The derivative of the **sum** must vanish for every occupied–virtual rotation of a converged unconstrained determinant.
+
+## 30–33 · What is optimized and what is added afterward?
+
+For a fixed occupied projector, the Fock contribution in [30](chapters/09-hybrid-and-double-hybrid-functionals/30-wb97x-and-wb97x-v.md) depends on pairs of orbitals. VV10 depends on pairs of density samples. A self-consistent implementation includes their respective variations in the orbital equations. The fixed RHF experiment deliberately holds the states constant to compare just the energy formulas.
+
+In [31](chapters/09-hybrid-and-double-hybrid-functionals/31-b2plyp.md) and [32](chapters/09-hybrid-and-double-hybrid-functionals/32-dsd-double-hybrids.md), solve for a hybrid reference, then sum over occupied and empty orbitals. With ordered spatial indices, write $g=(ia|jb)$, $h=(ib|ja)$, and let $\Delta$ be the positive double excitation cost.
+
+$$
+E_{\rm OS}=-\sum_{ijab}\frac{g^2}{\Delta},\qquad
+E_{\rm SS}=-\frac12\sum_{ijab}\frac{(g-h)^2}{\Delta}.
+$$
+
+When both weights equal 0.27 the combined term reduces to $-0.27\sum g(2g-h)/\Delta$ by virtual-index relabeling. Different weights keep the pair channels distinct. Changing a post-SCF coefficient at fixed reference has a linear effect. Changing the reference exchange fraction also changes the integral transformation and denominators. The two operations answer different questions.
+
+[33](chapters/10-benchmarking/33-functional-benchmarking.md) compares total energies through balanced reactions. If errors on species have covariance $\Sigma$, the linear map to reactions gives covariance $k^2\nu\Sigma\nu^T$ for conversion factor $k$. Even diagonal species covariance can produce off-diagonal reaction covariance. Examine which rows share hydrogen before treating the errors as independent.

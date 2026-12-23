@@ -84,14 +84,14 @@ Derive local exchange and spin correlation, implement BLYP inside PySCF and reco
 26 | SCAN and rSCAN | 04 25 | Rotate acetylene to separate angular scatter, radial bias and functional changes.
 
 # 09-hybrid-and-double-hybrid-functionals | Hybrid and double-hybrid functionals
-Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia.
+Trace where the electronic structure engine must supply exchange, nonlocal correlation or perturbation theory. Solve PBE0 for LiF, integrate the HSE06 exchange hole in ethylene and reconstruct the M06-2X inversion profile of ammonia. Compare two long-range hybrids, derive the doubles correction and isolate spin and dispersion terms in a hydrogen bond.
 27 | PBE0 | 01 T07 | Solve the LiF hybrid equations and compare the relaxed energy with its tangent.
 28 | HSE06 | 05 27 | Integrate a screened exchange hole and contract short-range exchange for ethylene.
 29 | M06-2X | 25 27 | Reconstruct both spin channels and the fitted exchange along ammonia inversion.
-30 | ωB97X and ωB97X-V | 05 06 | Combine range separation with nonlocal correlation.
-31 | B2PLYP | 22 27 | Add perturbative correlation.
-32 | DSD double hybrids | 31 | Scale like- and unlike-spin contributions.
+30 | ωB97X and ωB97X-V | 05 06 28 | Separate the B97 refit from the VV10 interaction in the hydrogen fluoride dimer.
+31 | B2PLYP | M10 Q09 22 27 | Transform AO integrals, trace over spin and test doubles amplitudes along the N₂ stretch.
+32 | DSD double hybrids | 24 30 31 | Reconstruct DSD-BLYP/2013 with D3(BJ) and diagnose basis sharing and spin scaling.
 
 # 10-benchmarking | Benchmarking
-Design comparisons with explicit observables, fixed geometries and separate numerical convergence tests. Start with the held-out examples in 09.
-33 | Functional benchmarking | 09 32 | Compare error distributions and computational cost.
+Compare five functionals with fresh frozen-core CCSD(T) references. Measure cost, examine shared species and test how the ranking changes with the metric or reference.
+33 | Functional benchmarking | 09 31 32 | Build eight balanced reaction energies from 14 molecules, resample paired errors and inspect timing.

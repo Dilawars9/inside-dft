@@ -8,6 +8,10 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "30": "Hydrogen fluoride interaction curves and the change of individual terms from ωB97X to ωB97X-V",
+    "31": "Nitrogen stretch with and without the B2PLYP doubles correction and the largest amplitude",
+    "32": "DSD-BLYP dimer interaction and reference, opposite-spin, same-spin and D3 contributions",
+    "33": "Signed errors on eight reactions and measured time versus error for five functionals",
     "25": "TPSS exchange versus iso-orbital indicator and the distribution of electrons in bent water",
     "26": "SCAN and rSCAN interpolation weights and acetylene orientation errors on a fixed grid",
     "27": "Orbital relaxation energy and LiF orbital gap versus global exact exchange fraction",
