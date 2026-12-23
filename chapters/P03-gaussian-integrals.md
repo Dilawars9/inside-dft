@@ -446,6 +446,6 @@ For this calculation the fitted determinant can lower its own energy by changing
 - [Weigend, 2006](https://doi.org/10.1039/B515623H) discusses Coulomb fitting. See PySCF's [auxiliary basis construction](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/df/addons.py#L243) and [three-center integrals](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/df/incore.py#L40).
 - [Dunning, 1989](https://doi.org/10.1063/1.456153) describes the correlation-consistent orbital basis family.
 
-[Continue to P04 · hartree fock scf](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P04-hartree-fock-scf.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
+[Continue to P04 · Hartree–Fock and SCF](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P04-hartree-fock-scf.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
 
-[Return to the course](../README.md) · [Practice problems](../STUDY.md)
+[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)

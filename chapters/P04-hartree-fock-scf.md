@@ -394,6 +394,6 @@ The long-bond result explains why tightening a convergence threshold cannot remo
 - [Pulay, 1982](https://doi.org/10.1002/jcc.540030413) describes SCF acceleration. Compare [PySCF's DIIS errors](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/diis.py#L68) with the [SCF driver](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/hf.py#L50).
 - [Seeger and Pople, 1977](https://doi.org/10.1063/1.434318) discuss constraints and stability. See [the SCF guide](https://pyscf.org/user/scf.html), [UHF spin](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/uhf.py#L441) and [restricted stability](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/hf.py#L2587).
 
-[Continue to P05 · foundations of dft](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P05-foundations-of-dft.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
+[Continue to P05 · Foundations of DFT](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P05-foundations-of-dft.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
 
-[Return to the course](../README.md) · [Practice problems](../STUDY.md)
+[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)

@@ -97,7 +97,7 @@ Correlation includes a **kinetic** contribution because the interacting and refe
 
 ### Where the exchange–correlation hole enters
 
-For an integer-$N$ state let $P(\mathbf r,\mathbf r')$ count ordered electron pairs. Fix one electron and subtract the unconditional density of the others,
+For a state with a fixed number of electrons $N$, let $P(\mathbf r,\mathbf r')$ count ordered electron pairs. Fix one electron at a point where $n(\mathbf r)>0$. Divide the pair density by $n(\mathbf r)$ to obtain the conditional density of the remaining electrons. Subtracting the full density gives the exchange–correlation hole,
 
 ```math
 h_{xc}(\mathbf r,\mathbf r')=P(\mathbf r,\mathbf r')/n(\mathbf r)-n(\mathbf r'),
@@ -422,6 +422,6 @@ The same scaling argument applies to a GGA exchange enhancement that depends onl
 - [Perdew, Parr, Levy and Balduz, 1982](https://doi.org/10.1103/PhysRevLett.49.1691) treats fractional particle number. [Cohen, Mori-Sánchez and Yang, 2008](https://doi.org/10.1126/science.1158722) explains how approximate density functionals fail in charge-sharing problems.
 - [Becke, 1988](https://doi.org/10.1063/1.454033) develops multicenter integration. Follow [grid construction](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/gen_grid.py#L647), [density derivatives](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/numint.py#L116) and [electronic energy assembly](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/dft/rks.py#L228) in PySCF.
 
-[Continue to 01 · density to pbe](https://github.com/Dilawars9/inside-dft/blob/main/chapters/01-density-to-pbe.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
+[Continue to 01 · From density to PBE](https://github.com/Dilawars9/inside-dft/blob/main/chapters/01-density-to-pbe.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
 
-[Return to the course](../README.md) · [Practice problems](../STUDY.md)
+[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)

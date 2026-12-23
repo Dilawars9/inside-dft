@@ -398,6 +398,6 @@ The x and y components cancel by symmetry. This constructed perturbation tests t
 - [Helgaker, Jørgensen and Olsen, Molecular Electronic-Structure Theory](https://doi.org/10.1002/9781119019572) develops basis transformations, operators and orbital optimization.
 - Follow PySCF from [generalized diagonalization](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/hf.py#L1408) to [density construction](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/hf.py#L879) and [Coulomb and exchange](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/hf.py#L987). The source links use a fixed snapshot so that line numbers remain meaningful.
 
-[Continue to P02 · electrons and correlation](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P02-electrons-and-correlation.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
+[Continue to P02 · Electrons and correlation](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P02-electrons-and-correlation.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
 
-[Return to the course](../README.md) · [Practice problems](../STUDY.md)
+[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)

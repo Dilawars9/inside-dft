@@ -388,6 +388,6 @@ Near equilibrium one pair carries most of the norm. At 4 Å its weight is close 
 - [PySCF FCI API](https://pyscf.org/pyscf_api_docs/pyscf.fci.html) describes the spin sectors and solver interfaces. Compare [the determinant solver](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/fci/direct_spin1.py#L267) with [its RDM conventions](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/fci/direct_spin1.py#L365).
 - [PySCF's spin expectation](https://github.com/Dilawars9/pyscf/blob/deb0662d4922243b18744aaf6d36564fe1ee5698/pyscf/scf/uhf.py#L441) evaluates the occupied alpha–beta overlaps used to diagnose spin contamination. [The SCF guide](https://pyscf.org/user/scf.html) discusses starting guesses and stability.
 
-[Continue to P03 · gaussian integrals](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P03-gaussian-integrals.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
+[Continue to P03 · Gaussian integrals](https://github.com/Dilawars9/inside-dft/blob/main/chapters/P03-gaussian-integrals.md) · [Learning path](https://github.com/Dilawars9/inside-dft#learning-path)
 
-[Return to the course](../README.md) · [Practice problems](../STUDY.md)
+[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)

@@ -52,7 +52,10 @@ def render(path):
                 blocks.append("```text\n" + "\n".join(line.rstrip() for line in text.rstrip().splitlines()) + "\n```")
         else:
             raise ValueError(f"Unsupported cell type {cell.cell_type}")
-    blocks.append("[Return to the course](../README.md) · [Practice problems](../STUDY.md)")
+    if path.stem.startswith("P"):
+        blocks.append("[Reading guide](../REFERENCES.md) · [BibTeX](../REFERENCES.bib)")
+    else:
+        blocks.append("[Return to the course](../README.md) · [Practice problems](../STUDY.md)")
     return {path.stem + ".md": ("\n\n".join(blocks) + "\n").encode(), **figures}
 
 
