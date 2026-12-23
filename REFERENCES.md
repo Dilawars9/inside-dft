@@ -200,3 +200,13 @@ For Libxc 7.1.2, look first at [the mathematical definitions](https://gitlab.com
 - [Lee et al., conical intersection benchmarks](https://doi.org/10.1021/acs.jpca.9b06142) · `Lee_2019CI`. Compare seam optimization with the constrained objective in 18.
 - [Komarov et al., relativistic MRSF](https://doi.org/10.1021/acs.jctc.2c01036) · `Komarov_2023`. Pay attention to the complex amplitudes and spin projections.
 - [Park et al., X-ray absorption](https://doi.org/10.1021/acs.jctc.2c00746) · `Park_2022`. Separate the effect of core-hole relaxation from changing the energy zero.
+
+## 20–24 · Local and semilocal functionals
+
+- **20.** [Dirac (1930)](https://doi.org/10.1017/S0305004100016108) · `Dirac_1930`. Recover the uniform-gas coefficient before applying spin scaling to molecular hydrogen.
+- **21.** Compare [VWN](https://doi.org/10.1139/p80-159) · `Vosko_1980` and [PW92](https://doi.org/10.1103/PhysRevB.45.13244) · `Perdew_1992` at fixed density. The curvature near zero polarization probes the spin stiffness independently of the two endpoint energies.
+- **21–24.** [Martins, Sturdza and Alonso](https://doi.org/10.1145/838250.838251) · `Martins_2003`. Trace the imaginary component of a perturbed energy through the calculation. An absolute value or conversion to real data can erase the derivative.
+- **22.** Read [B88](https://doi.org/10.1103/PhysRevA.38.3098) · `Becke_1988Exchange` for the spin-density gradient and [LYP](https://doi.org/10.1103/PhysRevB.37.785) · `Lee_1988` for correlation. Follow the closed-shell reduction before combining them.
+- **23.** Read the [PW91 applications paper](https://doi.org/10.1103/PhysRevB.46.6671) · `Perdew_PW91_1992` alongside its [erratum](https://doi.org/10.1103/PhysRevB.48.4978.2) · `Perdew_PW91_1993`. The notebook links the precise expressions used by Libxc.
+- **24.** Compare [PBE](https://doi.org/10.1103/PhysRevLett.77.3865) · `Perdew_1996`, [revPBE](https://doi.org/10.1103/PhysRevLett.80.890) · `Zhang_1998`, [RPBE](https://doi.org/10.1103/PhysRevB.59.7413) · `Hammer_1999` and [PBEsol](https://doi.org/10.1103/PhysRevLett.100.136406) · `Perdew_2008`. Identify which approximations share a small-gradient coefficient and which share the large-gradient limit.
+- **24.** [Boys and Bernardi](https://doi.org/10.1080/00268977000101561) · `Boys_Bernardi_1970`. Track the basis functions retained in each of the three energies of a counterpoise calculation.

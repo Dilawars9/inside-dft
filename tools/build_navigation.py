@@ -89,6 +89,8 @@ def documents():
         ("Distinguish two derivatives", "M08 M09 P04 15 17", "Separate spatial density derivatives from nuclear energy gradients."),
         ("Read two-electron code", "M04 M05 M10 P02 P03 P04", "Identify the exchange permutation and reconstruct the energy."),
         ("Build a functional", "P03 P04 P05 01 02 03 04", "Compare your potential with Libxc."),
+        ("Read functional source code", "T02 T05 01 20 21 22 23 24", "Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback."),
+        ("Compare gradient approximations", "T08 01 22 23 24 06", "Separate changes of the formula from changes of the density. Check whether a small energy contribution affects the potential."),
         ("Study exchange and dispersion", "01 02 05 06 09", "Separate local and nonlocal terms."),
         ("Follow a spin flip", "Q05 P02 03 07 08 10 11 12 13 14 15 16", "Track the reference and spin blocks."),
         ("Read a gradient or spectrum", "15 17 18 19", "Check state identity before interpreting energies.")]
@@ -131,6 +133,17 @@ def documents():
                   ("T08","Compress water by a factor of two.","The electron count stays fixed. Kinetic energy quadruples, exchange doubles and correlation follows a different law."),
                   ("T09","Switch from H₂ at 6 bohr to F₂ and move across the integer.","Identify which slopes follow the charged-state energies. Only the site model supplies an exact step here."),
                   ("T10","Compare HF, PBE and PBE0 at 24 and 48 bohr.","Predict both molecular limits by doubling the corresponding atomic midpoint errors.")]),
+              "## Local and semilocal experiments",
+              "Start with one density and its derivatives, then test the full molecular calculation. "
+              "Chapters 20–24 include all formulas needed by their own notebooks. "
+              "Use the [NumPy implementations](src/insidedft/semilocal/__init__.py) for independent projects.",
+              "| Chapter | Try this | What to test |\n|---|---|---|\n"
+              + "\n".join(f"| {link(k,ROOT)} | {action} | {result} |" for k,action,result in [
+                  ("20","Move the Fermi spheres to contact. Stretch H₂ separately.","Check the vanishing momentum overlap and the exchange residual of the frozen one-electron state."),
+                  ("21","Change the sign of the spin polarization.","The energy is even. The two potentials swap. Compare the spin cost on the O₂ grid."),
+                  ("22","Select C–O distances on either side of 1.24 Å.","The B88 and LYP contributions can have nonzero slopes near a minimum of the sum of all terms."),
+                  ("23","Move the gradient marker through 0.1 at fixed density.","The small correction peaks in magnitude. Remove it and check the orbital derivative."),
+                  ("24","Switch between revPBE and RPBE near 2.91 Å.","The exchange curves cross. The molecular ordering also depends on which gradients the dimer and fragments sample.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
@@ -167,6 +180,10 @@ def documents():
                 page += ["[DFT implementations](../../src/insidedft/theory/__init__.py) · "
                          "[Numerical checkpoints](../../benchmarks/README.md) · "
                          "[Ten experiments](../../LEARNING.md#dft-theory-experiments)"]
+            if folder == "08-local-and-semilocal-functionals":
+                page += ["[NumPy recipes](../../src/insidedft/semilocal/__init__.py) · "
+                         "[Numerical checkpoints](../../benchmarks/README.md) · "
+                         "[Interactive experiments](../../LEARNING.md#local-and-semilocal-experiments)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -191,6 +208,15 @@ def documents():
               "[Reusable code](src/insidedft/theory/__init__.py)\n\n" +
               table([r for r in groups[3][3] if r[0] in books], ROOT))
     after = pre+t_start+"\n"+theory+"\n"+t_end+post
+    s_start, s_end = "<!-- semilocal:start -->", "<!-- semilocal:end -->"
+    pre, rest = after.split(s_start)
+    _, post = rest.split(s_end)
+    semilocal = ("### Local and semilocal functionals\n\n"
+                 "[Interactive experiments](LEARNING.md#local-and-semilocal-experiments) · "
+                 "[Chapter index](chapters/08-local-and-semilocal-functionals/README.md) · "
+                 "[NumPy recipes](src/insidedft/semilocal/__init__.py)\n\n" +
+                 table([r for r in groups[7][3] if r[0] in books], ROOT))
+    after = pre+s_start+"\n"+semilocal+"\n"+s_end+post
     yield readme, before+start+"\n"+summary+"\n"+end+after
 
 

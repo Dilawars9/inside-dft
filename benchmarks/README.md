@@ -2,7 +2,7 @@
 
 [Chapters](../chapters/01-mathematical-foundations/README.md) · [Geometries](../molecules/README.md) · [Run locally](../README.md#run-locally)
 
-Run `python tools/chapters.py --run --only M Q T` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
+Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.
 
 | Calculation | Quantity | Reference | Suggested absolute tolerance |
 |---|---|---:|---:|
@@ -44,5 +44,10 @@ Run `python tools/chapters.py --run --only M Q T` in a clean checkout to reprodu
 | T09 · H₂ site model at 4 bohr | Size of the potential step in Eh | 0.62182004 | 1e-7 |
 | T09 · F₂, PBE/aug-cc-pVDZ, 1.41193 Å, level 2 | Vertical ΔSCF gap and orbital gap in eV | 14.73268 and 3.53578 | 2e-3 |
 | T10 · H, STO-3G, PBE, level 2 | Midpoint errors for charge and spin in eV per atom | −1.727514 and +1.498001 | 2e-5 |
+| 20 · H₂ at 1.4 bohr, RHF/cc-pVDZ | LDA and Fock exchange on the same density in Eh | −0.56609005 and −0.65868577 | 2e-7 |
+| 21 · O₂ at 1.20752 Å, ROHF/cc-pVDZ | VWN and original PW92 correlation in Eh | −1.11036828 and −1.10523006 | 2e-6 |
+| 22 · Formaldehyde at 1.20 Å, BLYP/6-31G, level 1 | Total from Python callback in Eh | −114.43429270 | 2e-7 |
+| 23 · CO at 1.13 Å, RHF/cc-pVDZ, level 2 | PW91 XC energy and contribution from H₁ in Eh | −13.84555215 and 0.000004771 | 2e-7 |
+| 24 · Water dimer at 2.91 Å, RHF/6-31G*, level 2 | Counterpoise interaction on fixed orbitals in kcal/mol for PBE, revPBE, RPBE and PBEsol | −4.82854, −3.52175, −3.71989 and −5.53172 | 2e-4 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

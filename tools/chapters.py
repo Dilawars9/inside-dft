@@ -8,6 +8,12 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "20": "Overlap of Fermi spheres and local versus orbital exchange along the H₂ bond",
+    "21": "Correlation per electron and spin potentials of VWN and PW92 at fixed density",
+    "22": "B88 and LYP contributions to a formaldehyde carbonyl stretch and the BLYP energy curve",
+    "23": "PW91 enhancement and two correlation corrections at different gradients and densities",
+    "24": "Exchange enhancement and counterpoise-corrected water dimer interaction curves",
+
     "T06": "Conditional electron density and exchange and correlation holes along the H₂ bond",
     "T07": "Fixed site occupations, interaction integrand and density-restoring bias along the adiabatic connection",
     "T08": "Coordinate-scaled water density and exchange and correlation energies under compression",
@@ -128,7 +134,7 @@ def main():
             NotebookClient(book, kernel_name="python3", timeout=180, record_timing=False).execute()
             book.metadata.pop("language_info", None)
             # Keep static plots portable. Recreate live controls only on Run all.
-            if path.stem.startswith(("M","Q","T")):
+            if any("interactive" in c.metadata.get("tags", []) for c in book.cells):
                 book.metadata.pop("widgets", None)
                 for cell in book.cells:
                     if "interactive" in cell.metadata.get("tags", []):

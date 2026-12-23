@@ -71,3 +71,10 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - T08 uses $n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)$. A grid point moves to its old coordinate divided by $\gamma$, so $\gamma>1$ compresses the state.
 - T09 orders sector energies as $E_{N-1},E_N,E_{N+1}$. Positive affinity means that electron attachment lowers the energy. A difference between two approximate gap estimates does not establish an exact potential jump.
 - T10 uses $a,b$ for the two spin occupations of one spatial orbital. The charge edge has $(q,0)$ and the spin edge has $(1-t,t)$. The fractional errors use each method's own integer endpoints.
+
+## 20–24 · Local and semilocal functionals
+
+- Spin densities are $n_\alpha,n_\beta$, total density is $n=n_\alpha+n_\beta$, and $\zeta=(n_\alpha-n_\beta)/n$ for $n>0$. The local density parameter is $r_s=(3/(4\pi n))^{1/3}$ in bohr.
+- For closed shells, $\sigma=|\nabla n|^2$, $k_F=(3\pi^2 n)^{1/3}$, $k_s=\sqrt{4k_F/\pi}$ in atomic units, $s=\sqrt{\sigma}/(2k_F n)$ and $t=\sqrt{\sigma}/(2k_s n)$. B88 uses a spin-density gradient variable, so its argument requires the conversion in 22.
+- A grid weight multiplies $f=n\epsilon_{xc}$. The potential uses partial derivatives of $f$. See [the matrix derivation](THEORY.md).
+- In 24, $\Delta E=E_{AB}^{AB}-E_A^{AB}-E_B^{AB}$ uses the dimer basis in every term. Negative values mean attraction for the specified frozen fragment geometries.

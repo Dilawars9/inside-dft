@@ -17,7 +17,7 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
 
 <!-- learning:start -->
-**54 chapters available · 68 in the full learning plan**
+**59 chapters available · 68 in the full learning plan**
 
 | Part | Topic | Available |
 |---|---|---|
@@ -28,7 +28,7 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
-| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 0 of 7 |
+| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 5 of 7 |
 | 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
@@ -129,6 +129,20 @@ Read the **full chapter** for the equations, code, results and plots in one page
 
 [Advanced study guide and worked problems](STUDY.md) · [Python PBE implementation](examples/pbe.py) · [Native Libxc example](examples/libxc_b3lyp_point.c)
 
+<!-- semilocal:start -->
+### Local and semilocal functionals
+
+[Interactive experiments](LEARNING.md#local-and-semilocal-experiments) · [Chapter index](chapters/08-local-and-semilocal-functionals/README.md) · [NumPy recipes](src/insidedft/semilocal/__init__.py)
+
+| Chapter | Background | Investigation | Notebook |
+|---|---|---|---|
+| [20 · LDA exchange](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) | [01](chapters/01-density-to-pbe.md) | Intersect two Fermi spheres, build the H₂ matrix and test one-electron self-interaction. | [View](notebooks/08-local-and-semilocal-functionals/20-lda-exchange.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/20-lda-exchange.ipynb) |
+| [21 · VWN and PW92](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) | Recover both spin potentials for triplet O₂ with VWN, PW92 and modified PW92. | [View](notebooks/08-local-and-semilocal-functionals/21-vwn-and-pw92.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/21-vwn-and-pw92.ipynb) |
+| [22 · BLYP](chapters/08-local-and-semilocal-functionals/22-blyp.md) | [02](chapters/02-b3lyp-and-libxc.md) [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Install B88 and LYP as a Python callback and stretch the C–O bond in formaldehyde. | [View](notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) |
+| [23 · PW91](chapters/08-local-and-semilocal-functionals/23-pw91.md) | [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Build the PW91 matrix in CO and identify the contribution of the smaller correlation correction. | [View](notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) |
+| [24 · revPBE, RPBE and PBEsol](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) | [01](chapters/01-density-to-pbe.md) [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) | Compare enhancement curves and counterpoise-corrected water dimer energies. | [View](notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) |
+<!-- semilocal:end -->
+
 ## Which calculation should I try first?
 
 ![Energy and wavefunction changes during H₂ dissociation](chapters/figures/P02-electrons-and-correlation-1.png)
@@ -193,7 +207,7 @@ The lowest calculated singlet of formaldehyde is dark. In [chapter 08](chapters/
 
 - **Study exact constraints** · Follow [T06–T10](chapters/04-dft-theory/README.md) to connect holes, coupling strength and scaling with gaps and fractional occupations.
 
-- **Implement a functional** · Follow T02 → T05 → 01 → 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
+- **Implement a functional** · Follow T02 → T05 → 01 → 20–24 for local and gradient approximations. For spin and higher derivatives, continue through 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
 - **Understand nonlocal terms** · Read P03 and 02, then compare the screened two-electron integrals of 05 with the two-grid-point kernels of 06.
 - **Learn response theory** · Start with the density variation in 01, the spin channels in 03 and the hybrid in 02. Continue through 07 and 08.
 
@@ -231,7 +245,7 @@ For the reusable functions run `python -m pip install -e .`. The notebooks inclu
 
 ## Reference calculations
 
-The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10, Q01–Q10 and T01–T10.
+The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10, Q01–Q10, T01–T10 and 20–24.
 
 These are implementation checks at fixed geometries. Small basis sets and teaching grids make the examples practical on a CPU. Test basis convergence, the electronic state and the physical model before using them for a scientific prediction.
 

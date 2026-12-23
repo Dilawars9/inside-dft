@@ -115,3 +115,27 @@ print("PW92 correlation potential", v - fn)
 ```
 
 This subtraction works because the PBE exchange enhancement is one at zero gradient. The functions assume densities in the physical range. The molecular notebooks control contributions in the far tail explicitly.
+
+## 20–24 · Local and semilocal functionals
+
+The [seven NumPy functions](semilocal/__init__.py) use atomic units. Try the zero-gradient limit before passing a molecular grid.
+
+```python
+import numpy as np
+from insidedft.semilocal import (
+    dirac_exchange, local_correlation, blyp_parts, pw_unpolarized,
+    pw91_parts, pbe_family, gga_partials,
+)
+
+n = np.array([.01, .1, 1.])
+sigma = np.array([0., .001, .04])
+fx, va, vb = dirac_exchange(n/2, n/2)
+ec = local_correlation(n, 0., "PW92")
+np.testing.assert_allclose(ec, pw_unpolarized(n, modified=False))
+np.testing.assert_allclose(sum(pw91_parts(n, 0.)), fx/n + ec)
+for recipe in (blyp_parts, pw91_parts, lambda n, s: pbe_family(n, s, "RPBE")):
+    exc, vrho, vsigma = gga_partials(recipe, n, sigma)
+    print(exc, vrho, vsigma)
+```
+
+`dirac_exchange` returns energy per volume and both spin potentials. `local_correlation` returns energy per electron given total density, spin polarization and one of `VWN`, `PW92` or `PW_MOD`. The GGA recipes take a positive closed-shell density and its squared gradient. They return components per electron. `gga_partials` sums these components and differentiates their product with the density by complex steps. Preserve imaginary perturbations in any recipe you supply. Handle vacuum points before calling the recipes. See [the BLYP callback](../../chapters/08-local-and-semilocal-functionals/22-blyp.md) for a molecular example.

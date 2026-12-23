@@ -235,3 +235,25 @@ $$
 $$
 
 A curved energy can therefore produce an integer gap different from the difference of its local slopes. T09 evaluates those slopes for frozen neutral orbitals. T10 measures a related departure from a chord over an entire interval. The spin path instead compares degenerate states at the same particle number.
+
+## 20–24 · From a pointwise energy to an orbital matrix
+
+On a fixed quadrature grid, write $E_{xc}=\sum_g w_g f(n_g,\sigma_g)$ with $f=n\epsilon_{xc}$ and $\sigma=\nabla n\cdot\nabla n$. Libxc returns `exc` as $\epsilon_{xc}$ and `vrho` and `vsigma` as $f_n$ and $f_\sigma$. The distinction follows from differentiating the product
+
+$$
+f_n=\epsilon_{xc}+n\partial_n\epsilon_{xc},
+\qquad f_\sigma=n\partial_\sigma\epsilon_{xc}.
+$$
+
+For real basis functions and the spin-summed density matrix, a variation $\delta D_{\mu\nu}$ contributes $\chi_\mu\chi_\nu\delta D_{\mu\nu}$ to the density. Since $\delta\sigma=2\nabla n\cdot\nabla\delta n$, the coefficient of this variation in the energy is
+
+$$
+V_{\mu\nu}^{xc}=\sum_g w_g
+\left[f_n\chi_\mu\chi_\nu+
+2 f_\sigma\nabla n\cdot
+(\chi_\nu\nabla\chi_\mu+\chi_\mu\nabla\chi_\nu)\right]_g.
+$$
+
+This expression sums over all ordered AO pairs. In a check perturbing a symmetric pair of off-diagonal matrix elements together, both entries contribute. At fixed grid and orbitals, compare the numerical directional derivative with $\mathrm{Tr}(V^{xc}\delta D)$. A recipe can agree in total energy while failing that test.
+
+[20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) drops the gradient term for local exchange. [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) changes variables to total density and spin polarization. [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) hands the partials to PySCF. [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) assembles the matrix explicitly. [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) holds each system's orbitals fixed to isolate changes in the energy expression.

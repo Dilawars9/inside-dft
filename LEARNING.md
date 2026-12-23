@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**54 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**59 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
@@ -70,6 +70,14 @@ Identify the exchange permutation and reconstruct the energy.
 [P03](chapters/P03-gaussian-integrals.md) → [P04](chapters/P04-hartree-fock-scf.md) → [P05](chapters/P05-foundations-of-dft.md) → [01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md) → [03](chapters/03-spin-pbe.md) → [04](chapters/04-r2scan.md)<br>
 Compare your potential with Libxc.
 
+**Read functional source code**<br>
+[T02](chapters/04-dft-theory/T02-functional-derivatives.md) → [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) → [01](chapters/01-density-to-pbe.md) → [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) → [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md)<br>
+Follow exchange and correlation from scalar formulas to Libxc, matrix elements and a working Python callback.
+
+**Compare gradient approximations**<br>
+[T08](chapters/04-dft-theory/T08-density-scaling.md) → [01](chapters/01-density-to-pbe.md) → [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) → [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) → [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) → [06](chapters/06-vv10.md)<br>
+Separate changes of the formula from changes of the density. Check whether a small energy contribution affects the potential.
+
 **Study exchange and dispersion**<br>
 [01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md) → [05](chapters/05-cam-b3lyp.md) → [06](chapters/06-vv10.md) → [09](chapters/09-functional-design.md)<br>
 Separate local and nonlocal terms.
@@ -128,6 +136,18 @@ Run the notebook in Colab, predict the result of one control change, then compar
 | [T09](chapters/04-dft-theory/T09-derivative-discontinuity.md) | Switch from H₂ at 6 bohr to F₂ and move across the integer. | Identify which slopes follow the charged-state energies. Only the site model supplies an exact step here. |
 | [T10](chapters/04-dft-theory/T10-fractional-charge-and-spin.md) | Compare HF, PBE and PBE0 at 24 and 48 bohr. | Predict both molecular limits by doubling the corresponding atomic midpoint errors. |
 
+## Local and semilocal experiments
+
+Start with one density and its derivatives, then test the full molecular calculation. Chapters 20–24 include all formulas needed by their own notebooks. Use the [NumPy implementations](src/insidedft/semilocal/__init__.py) for independent projects.
+
+| Chapter | Try this | What to test |
+|---|---|---|
+| [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) | Move the Fermi spheres to contact. Stretch H₂ separately. | Check the vanishing momentum overlap and the exchange residual of the frozen one-electron state. |
+| [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Change the sign of the spin polarization. | The energy is even. The two potentials swap. Compare the spin cost on the O₂ grid. |
+| [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) | Select C–O distances on either side of 1.24 Å. | The B88 and LYP contributions can have nonzero slopes near a minimum of the sum of all terms. |
+| [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) | Move the gradient marker through 0.1 at fixed density. | The small correction peaks in magnitude. Remove it and check the orbital derivative. |
+| [24](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) | Switch between revPBE and RPBE near 2.91 Å. | The exchange curves cross. The molecular ordering also depends on which gradients the dimer and fragments sample. |
+
 ## Find a subject
 
 | Part | Topic | Available |
@@ -139,7 +159,7 @@ Run the notebook in Colab, predict the result of one control change, then compar
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
-| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 0 of 7 |
+| 08 | [Local and semilocal functionals](chapters/08-local-and-semilocal-functionals/README.md) | 5 of 7 |
 | 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
@@ -250,15 +270,15 @@ Use the spin environment in requirements-spin.txt. Follow the determinant labels
 
 ## 08 · Local and semilocal functionals
 
-Study individual functional families in depth. The existing PBE, B3LYP and r²SCAN chapters introduce several of these ingredients.
+Derive local exchange and spin correlation, implement BLYP inside PySCF and reconstruct the PW91 matrix. Compare four PBE variants on a common set of water dimer orbitals. Chapters 20–24 use the base environment and can be read independently of the spin-flip series.
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| 20 · LDA exchange | [01](chapters/01-density-to-pbe.md) | Derive uniform-gas exchange. | Planned |
-| 21 · VWN and PW92 | 20 | Compare spin interpolation. | Planned |
-| 22 · BLYP | [02](chapters/02-b3lyp-and-libxc.md) 21 | Separate exchange and correlation. | Planned |
-| 23 · PW91 | 21 | Examine gradient constraints. | Planned |
-| 24 · revPBE, RPBE and PBEsol | [01](chapters/01-density-to-pbe.md) 23 | Compare enhancement factors. | Planned |
+| [20 · LDA exchange](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) | [01](chapters/01-density-to-pbe.md) | Intersect two Fermi spheres, build the H₂ matrix and test one-electron self-interaction. | [View](notebooks/08-local-and-semilocal-functionals/20-lda-exchange.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/20-lda-exchange.ipynb) |
+| [21 · VWN and PW92](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | [20](chapters/08-local-and-semilocal-functionals/20-lda-exchange.md) | Recover both spin potentials for triplet O₂ with VWN, PW92 and modified PW92. | [View](notebooks/08-local-and-semilocal-functionals/21-vwn-and-pw92.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/21-vwn-and-pw92.ipynb) |
+| [22 · BLYP](chapters/08-local-and-semilocal-functionals/22-blyp.md) | [02](chapters/02-b3lyp-and-libxc.md) [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Install B88 and LYP as a Python callback and stretch the C–O bond in formaldehyde. | [View](notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/22-blyp.ipynb) |
+| [23 · PW91](chapters/08-local-and-semilocal-functionals/23-pw91.md) | [21](chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md) | Build the PW91 matrix in CO and identify the contribution of the smaller correlation correction. | [View](notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/23-pw91.ipynb) |
+| [24 · revPBE, RPBE and PBEsol](chapters/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.md) | [01](chapters/01-density-to-pbe.md) [23](chapters/08-local-and-semilocal-functionals/23-pw91.md) | Compare enhancement curves and counterpoise-corrected water dimer energies. | [View](notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/08-local-and-semilocal-functionals/24-revpbe-rpbe-and-pbesol.ipynb) |
 | 25 · TPSS | [04](chapters/04-r2scan.md) | Resolve kinetic-energy dependence. | Planned |
 | 26 · SCAN and rSCAN | [04](chapters/04-r2scan.md) 25 | Compare interpolation and grid sensitivity. | Planned |
 
@@ -272,7 +292,7 @@ Trace where the electronic structure engine must supply exchange, nonlocal corre
 | 28 · HSE06 | [05](chapters/05-cam-b3lyp.md) 27 | Screen the exchange interaction. | Planned |
 | 29 · M06-2X | 25 27 | Examine a parameterized hybrid meta-GGA. | Planned |
 | 30 · ωB97X and ωB97X-V | [05](chapters/05-cam-b3lyp.md) [06](chapters/06-vv10.md) | Combine range separation with nonlocal correlation. | Planned |
-| 31 · B2PLYP | 22 27 | Add perturbative correlation. | Planned |
+| 31 · B2PLYP | [22](chapters/08-local-and-semilocal-functionals/22-blyp.md) 27 | Add perturbative correlation. | Planned |
 | 32 · DSD double hybrids | 31 | Scale like- and unlike-spin contributions. | Planned |
 
 ## 10 · Benchmarking
