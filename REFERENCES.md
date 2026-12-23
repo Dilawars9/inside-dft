@@ -89,6 +89,16 @@ The first three papers give the variational constructions. The final two connect
 - **T04** compares [Levy's constrained search](https://doi.org/10.1073/pnas.76.12.6062) (`Levy_1979`) with [Lieb's convex formulation](https://doi.org/10.1002/qua.560240302) (`Lieb_1983`). Use the H₂ singlet example to identify which steps depend on inversion symmetry and the two-orbital space.
 - **T05** combines [Kohn and Sham](https://doi.org/10.1103/PhysRev.140.A1133) with the [Perdew–Wang uniform-gas parameterization](https://doi.org/10.1103/PhysRevB.45.13244). The numerical checks explicitly select the modified constants through `LDA_C_PW_MOD`. Compare [RKS energy assembly](https://pyscf.org/_modules/pyscf/dft/rks.html) and [SCF iteration](https://pyscf.org/_modules/pyscf/scf/hf.html#kernel).
 
+## T06–T10 · Holes, scaling, gaps and fractional occupations
+
+[Experiment guide](LEARNING.md#dft-theory-experiments) · [Theory index](chapters/04-dft-theory/README.md) · [Cases and tolerances](benchmarks/README.md)
+
+- **T06** uses the [pair density and its holes](https://dft.uci.edu/pubs/MB00.pdf) and [Baerends on dissociated hydrogen](https://doi.org/10.1103/PhysRevLett.87.133004) (`Baerends_2001`). Compare the sign of the correlation hole near each nucleus with the sign of its integrated Coulomb contribution.
+- **T07** pairs [Harris and Jones](https://doi.org/10.1088/0305-4608/4/8/013) (`Harris_Jones_1974`) with the [Hubbard dimer study](https://doi.org/10.1088/0953-8984/27/39/393001) (`Carrascal_2015`). Use the latter for the site constraint. Our two-site calculation retains the full projected repulsion matrix.
+- **T08** derives the scaling relations discussed by [Levy and Perdew](https://doi.org/10.1103/PhysRevA.32.2010) (`Levy_Perdew_1985`). Compare the reduced gradient in [PBE](https://doi.org/10.1103/PhysRevLett.77.3865) with the scale-dependent correlation radius.
+- **T09** follows [integer-energy slopes](https://doi.org/10.1103/PhysRevLett.49.1691) and [Perdew and Levy on gaps](https://doi.org/10.1103/PhysRevLett.51.1884) (`Perdew_Levy_1983`). Use the [NIST fluorine constants](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000) (`NIST_F2`) for the neutral geometry. Compare [UKS](https://pyscf.org/_modules/pyscf/dft/uks.html) with the fixed-orbital calculation.
+- **T10** connects [fractional-spin constancy](https://doi.org/10.1063/1.2987202) (`Cohen_Spin_2008`) to [the flat-plane condition](https://doi.org/10.1103/PhysRevLett.102.066403) (`MoriSanchez_2009`). Track both spin densities through [Libxc's PySCF interface](https://pyscf.org/_modules/pyscf/dft/libxc.html).
+
 ## 01 · Semilocal functionals and integration
 
 Separate the numerical integration scheme from the uniform gas, gradient approximation and hybrid construction.

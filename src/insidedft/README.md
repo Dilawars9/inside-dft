@@ -84,7 +84,7 @@ for sign in (1, -1):
 
 Use these functions for small systems. The explicit permutation sum takes factorial time. The CI calculation stores one vector per ordered spatial orbital pair.
 
-## T01–T05 · DFT theory
+## T01–T10 · DFT theory
 
 The [theory module](theory/__init__.py) uses NumPy. Each [notebook](../../notebooks/04-dft-theory/README.md) includes its corresponding function and the molecular calculation that tests it.
 
@@ -95,8 +95,13 @@ The [theory module](theory/__init__.py) uses NumPy. Each [notebook](../../notebo
 | `two_electron_matrix(h, eri)` | Real orthonormal orbitals with chemists’ integrals | Hamiltonian in the one-alpha, one-beta basis, beta index fastest |
 | `singlet_search(p, A, B, K, odd)` | Half the u occupation and T04 internal matrix entries | Singlet constrained minimum for the specified inversion-even family |
 | `lda_pw92(rho)` | Positive unpolarized density in atomic units | Local exchange plus modified PW92 correlation per electron and the derivative of the volume energy |
+| `singlet_hole(ci, anchor, orbitals)` | Normalized two-electron singlet CI table, one orbital row at the anchor and partner rows | Conditional density, exchange hole and physical correlation hole |
+| `constrained_ground(H, Q, target)` | Hermitian matrices and target expectation with a continuous bracketed response | Bias, ground vector and energy with the bias contribution removed |
+| `uniform_scale(points, weights, fields, gamma)` | N points, N weights and a 4 × N array with density and three derivatives | Transformed points, volume weights and fields |
+| `gap_components(energies, homo, lumo)` | Cation, neutral and anion energies in that order, plus neutral frontier energies | Ionization, affinity, fundamental gap, orbital gap and difference |
+| `one_orbital_terms(alpha, beta, h, J)` | Fractional occupations, one-body integral and orbital self-repulsion | One-body energy, Hartree energy and Fock exchange |
 
-Compare the energy conventions in the last two functional routines. A local functional returns energy per electron here. Multiply by the density before comparing with a derivative of the volume energy.
+Compare the energy conventions in `pbe_x_partials` and `lda_pw92`. A local functional returns energy per electron here. Multiply by the density before comparing with a derivative of the volume energy.
 
 ```python
 import numpy as np

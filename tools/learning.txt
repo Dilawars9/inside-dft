@@ -33,17 +33,17 @@ P04 | Hartree–Fock and SCF | P02 P03 | Diagnose an unstable solution.
 P05 | Foundations of DFT | P04 | Test self-interaction and fractional charge.
 
 # 04-dft-theory | DFT theory
-Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water.
+Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water. Continue with exchange and correlation holes, coupling strength and scaling. Finish by comparing orbital gaps, charged states and two dissociation errors.
 T01 | From wavefunction to density | P02 Q10 | Remove electrons from the LiH CI state and recover its density and dipole.
 T02 | Functional derivatives | M09 P05 | Rotate water orbitals to check PBE exchange against Libxc and finite differences.
 T03 | Hohenberg–Kohn theorems | T01 | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis.
 T04 | Levy–Lieb formulation | T03 | Solve the singlet search for H₂ and recover a supporting potential.
 T05 | Kohn–Sham theory | T02 T04 | Build an LDA solver for water and diagnose unstable density mixing.
-T06 | Exchange-correlation hole | T05 | Test sum rules in atoms.
-T07 | Adiabatic connection | T06 | Follow the coupling strength.
-T08 | Constraints and scaling | T05 | Scale a density without changing charge.
-T09 | Derivative discontinuity | T05 | Separate orbital and fundamental gaps.
-T10 | Errors in DFT | T08 T09 | Distinguish charge and spin errors.
+T06 | Exchange-correlation hole | T05 | Integrate the conditional density in He and H₂ and resolve the missing electron.
+T07 | Adiabatic connection | T06 | Invert a site potential for H₂ and integrate the interaction at fixed site populations.
+T08 | Constraints and scaling | T05 | Scale water orbitals and grids independently and check PBE against exact scaling laws.
+T09 | Derivative discontinuity | T05 | Recover a site-model step and compare three F₂ charge states with the neutral PBE gap.
+T10 | Errors in DFT | T08 T09 | Predict H₂⁺ and H₂ dissociation limits from fractional occupations of atomic H.
 
 # 05-functional-implementations | Functional implementations
 Follow energy ingredients through derivatives, quadrature and matrix assembly. Start with 01 for semilocal exchange or 02 for the Libxc interface.

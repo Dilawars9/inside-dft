@@ -1,4 +1,4 @@
-"""Analytic checks of T01–T05 and parity with the self-contained notebooks."""
+"""Analytic checks of T01–T10 and parity with the self-contained notebooks."""
 import inspect
 import json
 from pathlib import Path
@@ -75,9 +75,73 @@ class TheoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             th.lda_pw92([0.])
 
+    def test_hole_on_disjoint_sites(self):
+        X = np.eye(2)
+        C = np.array([[0.,1.],[1.,0.]])/np.sqrt(2.)
+        partner,hx,hc = th.singlet_hole(C,X[0],X)
+        np.testing.assert_allclose(partner,[0.,1.])
+        np.testing.assert_allclose(hx,[-.5,-.5])
+        np.testing.assert_allclose(hc,[-.5,.5])
+        np.testing.assert_allclose(hx+hc,[-1.,0.],atol=1e-14)
+        # One orbital doubly occupied gives no correlation hole.
+        phi = np.array([1.,1j])/np.sqrt(2.)
+        _,_,hc = th.singlet_hole(np.outer(phi,phi),X[0],X)
+        np.testing.assert_allclose(hc,0,atol=1e-14)
+        with self.assertRaises(ValueError):
+            th.singlet_hole(np.diag([1.,0.]),X[1],X)
+
+    def test_density_inverse(self):
+        H = np.array([[0.,-1.],[-1.,0.]])
+        Q = np.diag([-1.,1.])
+        # Lower eigenvalue is -sqrt(1+b²). Its derivative is -b/sqrt(1+b²).
+        for q in (-.85,0.,.4):
+            b,y,F = th.constrained_ground(H,Q,q)
+            self.assertAlmostEqual(b,-q/np.sqrt(1-q*q),places=10)
+            self.assertAlmostEqual(F,-np.sqrt(1-q*q),places=11)
+            self.assertAlmostEqual(y@Q@y,q,places=11)
+        with self.assertRaises(ValueError):
+            th.constrained_ground(H,Q,1.2)
+        with self.assertRaises(RuntimeError):
+            th.constrained_ground(0*H,Q,0.)
+
+    def test_scaling_gradient_and_volume(self):
+        xyz = np.array([[1.,0.,0.],[0.,2.,-1.]])
+        w = np.array([.3,.7])
+        r = np.exp(-np.sum(xyz**2,axis=1))
+        fields = np.vstack((r,-2*xyz.T*r))
+        gamma = 1.7
+        x,v,d = th.uniform_scale(xyz,w,fields,gamma)
+        np.testing.assert_allclose(d[0],gamma**3*np.exp(-gamma**2*np.sum(x*x,axis=1)))
+        np.testing.assert_allclose(d[1:],-2*gamma**2*x.T*d[0])
+        self.assertAlmostEqual(v@d[0],w@r)
+        for expected,actual in zip((xyz,w,fields),th.uniform_scale(x,v,d,1/gamma)):
+            np.testing.assert_allclose(expected,actual)
+        with self.assertRaises(ValueError):
+            th.uniform_scale(xyz,w,fields,0.)
+
+    def test_gap_sign_and_constant(self):
+        E = np.array([-2.,-3.,-3.25])
+        results = th.gap_components(E,-.8,-.3)
+        np.testing.assert_allclose(results,[1.,.25,.75,.5,.25])
+        # Shift the potential by a constant per electron and add a nuclear offset.
+        shifted = th.gap_components(E+4+.3*np.arange(1,4),-.5,0.)
+        np.testing.assert_allclose(shifted[:2],[.7,-.05])
+        np.testing.assert_allclose(shifted[2:],results[2:])
+
+    def test_one_orbital_fractional_occupations(self):
+        a = np.linspace(0,1,15)
+        b = 1-a
+        h,J = -.5,.625
+        np.testing.assert_allclose(sum(th.one_orbital_terms(a,0.,h,J)),a*h)
+        np.testing.assert_allclose(sum(th.one_orbital_terms(a,b,h,J)),h+J*a*b)
+        with self.assertRaises(ValueError):
+            th.one_orbital_terms(-.01,.5,h,J)
+
     def test_notebook_sources(self):
         kernels = [th.ci_one_body,th.pbe_x_partials,th.two_electron_matrix,
-                   th.singlet_search,th.lda_pw92]
+                   th.singlet_search,th.lda_pw92,th.singlet_hole,
+                   th.constrained_ground,th.uniform_scale,th.gap_components,
+                   th.one_orbital_terms]
         for i,kernel in enumerate(kernels,1):
             book, = (root/"notebooks").rglob(f"T{i:02}-*.ipynb")
             cells = json.loads(book.read_text())["cells"]

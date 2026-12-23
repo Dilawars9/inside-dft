@@ -17,14 +17,14 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 Read the **full chapter** for the equations, code, results and plots in one page. Open a **notebook** to inspect the saved calculation. To experiment, choose **Open in Colab**, connect a fresh CPU runtime and select **Runtime → Run all**. PySCF is installed by the first cell when needed. Each notebook runs independently.
 
 <!-- learning:start -->
-**49 chapters available · 68 in the full learning plan**
+**54 chapters available · 68 in the full learning plan**
 
 | Part | Topic | Available |
 |---|---|---|
 | 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
 | 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 10 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
-| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 5 of 10 |
+| 04 | [DFT theory](chapters/04-dft-theory/README.md) | 10 of 10 |
 | 05 | [Functional implementations](chapters/05-functional-implementations/README.md) | 6 of 6 |
 | 06 | [Response and functional design](chapters/06-response-and-functional-design/README.md) | 3 of 3 |
 | 07 | [Spin-flip and excited states](chapters/07-spin-flip-and-excited-states/README.md) | 10 of 10 |
@@ -80,7 +80,7 @@ Read the **full chapter** for the equations, code, results and plots in one page
 <!-- theory:start -->
 ### DFT theory
 
-[Five interactive experiments](LEARNING.md#dft-theory-experiments) · [Theory index](chapters/04-dft-theory/README.md) · [Reusable code](src/insidedft/theory/__init__.py)
+[Ten interactive experiments](LEARNING.md#dft-theory-experiments) · [Theory index](chapters/04-dft-theory/README.md) · [Reusable code](src/insidedft/theory/__init__.py)
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
@@ -89,6 +89,11 @@ Read the **full chapter** for the equations, code, results and plots in one page
 | [T03 · Hohenberg–Kohn theorems](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | [T01](chapters/04-dft-theory/T01-wavefunction-to-density.md) | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis. | [View](notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) |
 | [T04 · Levy–Lieb formulation](chapters/04-dft-theory/T04-levy-lieb-search.md) | [T03](chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | Solve the singlet search for H₂ and recover a supporting potential. | [View](notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) |
 | [T05 · Kohn–Sham theory](chapters/04-dft-theory/T05-kohn-sham-equations.md) | [T02](chapters/04-dft-theory/T02-functional-derivatives.md) [T04](chapters/04-dft-theory/T04-levy-lieb-search.md) | Build an LDA solver for water and diagnose unstable density mixing. | [View](notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) |
+| [T06 · Exchange-correlation hole](chapters/04-dft-theory/T06-exchange-correlation-hole.md) | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Integrate the conditional density in He and H₂ and resolve the missing electron. | [View](notebooks/04-dft-theory/T06-exchange-correlation-hole.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T06-exchange-correlation-hole.ipynb) |
+| [T07 · Adiabatic connection](chapters/04-dft-theory/T07-adiabatic-connection.md) | [T06](chapters/04-dft-theory/T06-exchange-correlation-hole.md) | Invert a site potential for H₂ and integrate the interaction at fixed site populations. | [View](notebooks/04-dft-theory/T07-adiabatic-connection.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T07-adiabatic-connection.ipynb) |
+| [T08 · Constraints and scaling](chapters/04-dft-theory/T08-density-scaling.md) | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Scale water orbitals and grids independently and check PBE against exact scaling laws. | [View](notebooks/04-dft-theory/T08-density-scaling.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T08-density-scaling.ipynb) |
+| [T09 · Derivative discontinuity](chapters/04-dft-theory/T09-derivative-discontinuity.md) | [T05](chapters/04-dft-theory/T05-kohn-sham-equations.md) | Recover a site-model step and compare three F₂ charge states with the neutral PBE gap. | [View](notebooks/04-dft-theory/T09-derivative-discontinuity.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T09-derivative-discontinuity.ipynb) |
+| [T10 · Errors in DFT](chapters/04-dft-theory/T10-fractional-charge-and-spin.md) | [T08](chapters/04-dft-theory/T08-density-scaling.md) [T09](chapters/04-dft-theory/T09-derivative-discontinuity.md) | Predict H₂⁺ and H₂ dissociation limits from fractional occupations of atomic H. | [View](notebooks/04-dft-theory/T10-fractional-charge-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T10-fractional-charge-and-spin.ipynb) |
 <!-- theory:end -->
 
 ### Advanced learning
@@ -186,6 +191,8 @@ The lowest calculated singlet of formaldehyde is dark. In [chapter 08](chapters/
 
 **Suggested routes**
 
+- **Study exact constraints** · Follow [T06–T10](chapters/04-dft-theory/README.md) to connect holes, coupling strength and scaling with gaps and fractional occupations.
+
 - **Implement a functional** · Follow T02 → T05 → 01 → 02 → 03 → 04 → 09. Use 07 before implementing the second derivatives in 09.
 - **Understand nonlocal terms** · Read P03 and 02, then compare the screened two-electron integrals of 05 with the two-grid-point kernels of 06.
 - **Learn response theory** · Start with the density variation in 01, the spin channels in 03 and the hybrid in 02. Continue through 07 and 08.
@@ -224,7 +231,7 @@ For the reusable functions run `python -m pip install -e .`. The notebooks inclu
 
 ## Reference calculations
 
-The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10, Q01–Q10 and T01–T05.
+The [numerical checkpoints](benchmarks/README.md) give reference values and tolerances for M01–M10, Q01–Q10 and T01–T10.
 
 These are implementation checks at fixed geometries. Small basis sets and teaching grids make the examples practical on a CPU. Test basis convergence, the electronic state and the physical model before using them for a scientific prediction.
 

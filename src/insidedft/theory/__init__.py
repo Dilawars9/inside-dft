@@ -1,4 +1,4 @@
-"""Small, inspectable DFT theory calculations for T01–T05."""
+"""Small, inspectable DFT theory calculations for T01–T10."""
 import numpy as np
 
 
@@ -84,3 +84,68 @@ def lda_pw92(rho):
     ec = -2*a*(1+alpha*x*x)*L
     dec = -2*a*(2*alpha*x*L+(1+alpha*x*x)*dL)
     return ex+ec,4*ex/3+ec-x*dec/6
+
+
+def singlet_hole(ci, anchor, orbitals):
+    """Conditional density, KS exchange and physical correlation holes, two electrons."""
+    C,phi,X = map(np.asarray,(ci,anchor,orbitals))
+    if C.ndim != 2 or C.shape != (phi.size,phi.size) or phi.ndim != 1:
+        raise ValueError("Match the CI matrix to one vector of orbital values")
+    if not np.allclose(C,C.T,atol=1e-9,rtol=0) or abs(np.vdot(C,C)-1) > 1e-9:
+        raise ValueError("Use normalized symmetric singlet coefficients")
+    b = phi@C
+    norm = np.vdot(b,b).real
+    if not norm > 1e-20:
+        raise ValueError("Choose a reference electron inside the density")
+    n = 2*np.sum(abs(X@C)**2,axis=1)
+    conditional = abs(X@b)**2/norm
+    hx = -.5*n
+    return conditional,hx,conditional-.5*n
+
+
+def constrained_ground(H, Q, target, bracket=(-10.,10.), tol=1e-12):
+    """Invert a decreasing ground-state expectation of Q by bisection."""
+    def at(bias):
+        e,U = np.linalg.eigh(H+bias*Q)
+        y = U[:,0]
+        return np.vdot(y,Q@y).real,y,e[0]-bias*target
+    lo,hi = bracket
+    if not lo < hi or not at(lo)[0] >= target >= at(hi)[0]:
+        raise ValueError("Bracket the desired expectation")
+    for _ in range(100):
+        mid = (lo+hi)/2
+        value,y,dual = at(mid)
+        if abs(value-target) <= tol:
+            return mid,y,dual
+        if value > target:
+            lo = mid
+        else:
+            hi = mid
+    raise RuntimeError("Unresolved target. Check for a ground-state crossing")
+
+
+def uniform_scale(points, weights, fields, gamma):
+    """Scale a grid and its density and Cartesian derivatives in co-moving order."""
+    xyz,w,r = map(np.asarray,(points,weights,fields))
+    if gamma <= 0 or not np.isfinite(gamma):
+        raise ValueError("Use a positive finite scale")
+    if xyz.shape != (w.size,3) or w.ndim != 1 or r.shape != (4,w.size):
+        raise ValueError("Use N×3 points, N weights and a 4×N density array")
+    return xyz/gamma,w/gamma**3,r*np.array([gamma**3]+[gamma**4]*3)[:,None]
+
+
+def gap_components(energies, homo, lumo):
+    """Vertical energy differences for N-1, N, N+1 and neutral orbital energies."""
+    minus,neutral,plus = energies
+    I = minus-neutral
+    A = neutral-plus
+    orbital = lumo-homo
+    return I,A,I-A,orbital,(I-A)-orbital
+
+
+def one_orbital_terms(alpha, beta, h, J):
+    """Frozen normalized spatial orbital, independent fractional spin occupations."""
+    a,b = np.broadcast_arrays(np.asarray(alpha,float),np.asarray(beta,float))
+    if not np.all((a >= 0) & (a <= 1) & (b >= 0) & (b <= 1)):
+        raise ValueError("Each spin occupation must lie between zero and one")
+    return (a+b)*h,.5*(a+b)**2*J,-.5*(a*a+b*b)*J

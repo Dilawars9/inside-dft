@@ -2,7 +2,7 @@
 
 [← Previous subject](../03-electronic-structure/README.md) · [All subjects](../README.md) · [Learning guide](../../LEARNING.md) · [Theory](../../THEORY.md) · [References](../../REFERENCES.md) · [Next subject →](../05-functional-implementations/README.md)
 
-Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water.
+Start with P05. Recover a molecular density from a correlated state and test the potential that differentiates an energy functional. Use H₂ to explore density–potential uniqueness and the constrained search. Then implement the Kohn–Sham equations for water. Continue with exchange and correlation holes, coupling strength and scaling. Finish by comparing orbital gaps, charged states and two dissociation errors.
 
 Open a chapter for the full derivation, View for saved outputs, or Colab to run it.
 
@@ -13,13 +13,10 @@ Open a chapter for the full derivation, View for saved outputs, or Colab to run 
 | [T03 · Hohenberg–Kohn theorems](../../chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | [T01](../../chapters/04-dft-theory/T01-wavefunction-to-density.md) | Test variational inequalities in H₂ and construct an invisible perturbation in a finite basis. | [View](T03-hohenberg-kohn-theorems.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T03-hohenberg-kohn-theorems.ipynb) |
 | [T04 · Levy–Lieb formulation](../../chapters/04-dft-theory/T04-levy-lieb-search.md) | [T03](../../chapters/04-dft-theory/T03-hohenberg-kohn-theorems.md) | Solve the singlet search for H₂ and recover a supporting potential. | [View](T04-levy-lieb-search.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T04-levy-lieb-search.ipynb) |
 | [T05 · Kohn–Sham theory](../../chapters/04-dft-theory/T05-kohn-sham-equations.md) | [T02](../../chapters/04-dft-theory/T02-functional-derivatives.md) [T04](../../chapters/04-dft-theory/T04-levy-lieb-search.md) | Build an LDA solver for water and diagnose unstable density mixing. | [View](T05-kohn-sham-equations.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T05-kohn-sham-equations.ipynb) |
+| [T06 · Exchange-correlation hole](../../chapters/04-dft-theory/T06-exchange-correlation-hole.md) | [T05](../../chapters/04-dft-theory/T05-kohn-sham-equations.md) | Integrate the conditional density in He and H₂ and resolve the missing electron. | [View](T06-exchange-correlation-hole.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T06-exchange-correlation-hole.ipynb) |
+| [T07 · Adiabatic connection](../../chapters/04-dft-theory/T07-adiabatic-connection.md) | [T06](../../chapters/04-dft-theory/T06-exchange-correlation-hole.md) | Invert a site potential for H₂ and integrate the interaction at fixed site populations. | [View](T07-adiabatic-connection.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T07-adiabatic-connection.ipynb) |
+| [T08 · Constraints and scaling](../../chapters/04-dft-theory/T08-density-scaling.md) | [T05](../../chapters/04-dft-theory/T05-kohn-sham-equations.md) | Scale water orbitals and grids independently and check PBE against exact scaling laws. | [View](T08-density-scaling.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T08-density-scaling.ipynb) |
+| [T09 · Derivative discontinuity](../../chapters/04-dft-theory/T09-derivative-discontinuity.md) | [T05](../../chapters/04-dft-theory/T05-kohn-sham-equations.md) | Recover a site-model step and compare three F₂ charge states with the neutral PBE gap. | [View](T09-derivative-discontinuity.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T09-derivative-discontinuity.ipynb) |
+| [T10 · Errors in DFT](../../chapters/04-dft-theory/T10-fractional-charge-and-spin.md) | [T08](../../chapters/04-dft-theory/T08-density-scaling.md) [T09](../../chapters/04-dft-theory/T09-derivative-discontinuity.md) | Predict H₂⁺ and H₂ dissociation limits from fractional occupations of atomic H. | [View](T10-fractional-charge-and-spin.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/04-dft-theory/T10-fractional-charge-and-spin.ipynb) |
 
-[DFT implementations](../../src/insidedft/theory/__init__.py) · [Numerical checkpoints](../../benchmarks/README.md) · [Five experiments](../../LEARNING.md#dft-theory-experiments)
-
-## Planned
-
-- T06 · Exchange-correlation hole
-- T07 · Adiabatic connection
-- T08 · Constraints and scaling
-- T09 · Derivative discontinuity
-- T10 · Errors in DFT
+[DFT implementations](../../src/insidedft/theory/__init__.py) · [Numerical checkpoints](../../benchmarks/README.md) · [Ten experiments](../../LEARNING.md#dft-theory-experiments)

@@ -66,3 +66,8 @@ A derivative with respect to a radian angle becomes a derivative with respect to
 - T03 writes $E[v]$ for electronic energy. A change $v\mapsto v+c$ shifts $E[v]$ by $Nc$. The bias parameter changes the attractions at two fixed centres.
 - T04 uses $F[n]$ for the internal constrained energy. In the two-orbital singlet example $p$ is half the antibonding occupation. The supporting coefficient is $c=-F'(p)$ with the density parameter as independent variable.
 - T05 uses $F$ for the Kohn–Sham matrix. The AO overlap is $S$ and the orthogonalizer is $X=S^{-1/2}$. Local exchange and correlation are given per electron. Only the quadrature energy includes a factor of density in addition to the weights.
+- T06 uses an ordered pair density $P(\mathbf r,\mathbf r')$ with integral $N(N-1)$. The first coordinate anchors the reference electron. Every conditional normalization integrates over the second coordinate.
+- T07 uses $\lambda$ for interaction strength and $q=(n_R-n_L)/2$ for a site population difference. The ground energy includes the compensating bias $bq$. The constrained internal energy excludes it.
+- T08 uses $n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)$. A grid point moves to its old coordinate divided by $\gamma$, so $\gamma>1$ compresses the state.
+- T09 orders sector energies as $E_{N-1},E_N,E_{N+1}$. Positive affinity means that electron attachment lowers the energy. A difference between two approximate gap estimates does not establish an exact potential jump.
+- T10 uses $a,b$ for the two spin occupations of one spatial orbital. The charge edge has $(q,0)$ and the spin edge has $(1-t,t)$. The fractional errors use each method's own integer endpoints.

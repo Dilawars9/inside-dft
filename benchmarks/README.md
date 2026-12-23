@@ -37,5 +37,12 @@ Run `python tools/chapters.py --run --only M Q T` in a clean checkout to reprodu
 | T04 · H₂, 1.4 bohr, STO-3G, p = 0.2 | Minimum internal singlet energy in Eh | 2.10977209 | 1e-7 |
 | T04 · Same H₂ after releasing p | Total molecular energy in Eh | −1.13727594 | 1e-7 |
 | T05 · Water, 6-31G, LDA_X + LDA_C_PW_MOD, level 1 | Converged total energy in Eh at mixing fraction 0.4 | −75.81509748 | 1e-7 |
+| T06 · He, FCI/cc-pVDZ | Interaction correlation in Eh | −0.0628883 | 2e-6 |
+| T06 · H₂, 4 bohr, FCI/cc-pVDZ, level 3 | Integrated total hole at each of three anchors | −1 | 3e-5 |
+| T07 · H₂ site model, 2.6 bohr, bias 0.12 Eh | Correlation energy at fixed site populations in Eh | −0.068491266 | 1e-8 |
+| T08 · Scaled water, RHF/6-31G, level 2, γ = 2 | PBE exchange and correlation in Eh | −17.8692696 and −0.3610446 | 2e-6 |
+| T09 · H₂ site model at 4 bohr | Size of the potential step in Eh | 0.62182004 | 1e-7 |
+| T09 · F₂, PBE/aug-cc-pVDZ, 1.41193 Å, level 2 | Vertical ΔSCF gap and orbital gap in eV | 14.73268 and 3.53578 | 2e-3 |
+| T10 · H, STO-3G, PBE, level 2 | Midpoint errors for charge and spin in eV per atom | −1.727514 and +1.498001 | 2e-5 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

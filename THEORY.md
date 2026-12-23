@@ -2,7 +2,7 @@
 
 [Learning guide](LEARNING.md) · [Symbols and shapes](NOTATION.md) · [Glossary](GLOSSARY.md) · [Reading](REFERENCES.md)
 
-Use this page to follow one quantity through several chapters. The full calculations live in the linked lessons. [T01–T05](chapters/04-dft-theory/README.md) develop the density, variational principles and molecular Kohn–Sham solver. The same index lists the proposed T06–T10 topics.
+Use this page to follow one quantity through several chapters. The full calculations live in the linked lessons. [T01–T05](chapters/04-dft-theory/README.md) develop the density, variational principles and molecular Kohn–Sham solver. T06–T10 use the resulting equations to test exchange and correlation, scaling, molecular gaps and dissociation.
 
 ## 1 · Coordinate, function, coefficient
 
@@ -201,3 +201,37 @@ $$
 $$
 
 For real orbitals this condition for every occupied–virtual pair is equivalent to $FPS-SPF=0$ for the occupied projector with spin factor two. Check occupations as well. An excited determinant built from a different subset of eigenvectors can also commute with the matrix.
+
+## What stays fixed during a DFT test?
+
+The five experiments below distinguish the quantity being varied from the quantities being preserved.
+
+| Experiment | Vary | Preserve | Independent check |
+|---|---|---|---|
+| [T06 · Hole](chapters/04-dft-theory/T06-exchange-correlation-hole.md) | Position of a reference electron | Ground state at a given geometry | The partner count is one and the total hole integrates to −1 |
+| [T07 · Coupling](chapters/04-dft-theory/T07-adiabatic-connection.md) | Repulsion strength and compensating bias | Both site populations | Coupling integral agrees with endpoint energy difference after subtracting first order |
+| [T08 · Scaling](chapters/04-dft-theory/T08-density-scaling.md) | Coordinate scale | Particle count and normalized orbital occupations | Directly transformed basis and scaled quadrature agree |
+| [T09 · Gap](chapters/04-dft-theory/T09-derivative-discontinuity.md) | Particle count | Nuclear geometry and external Hamiltonian | The difference of one-sided slopes equals the integer gap for the ensemble interpolation |
+| [T10 · Errors](chapters/04-dft-theory/T10-fractional-charge-and-spin.md) | Spin occupations | Single spatial orbital on the atomic test | Two midpoint errors predict the separate molecular limits |
+
+### Relating the hole, coupling strength and scaling
+
+Let $u(\lambda)=\langle W\rangle_\lambda-\langle W\rangle_0$ on the continuum density-constrained path. Its endpoint is the interaction correlation, and its integral is the full correlation energy. Differentiating the coordinate-scaling identity gives a second route to the kinetic part.
+
+$$
+E_c=\int_0^1 u(\lambda)\,d\lambda,\qquad
+T_c=E_c-u(1)=
+\left.\frac{d E_c[n_\gamma]}{d\gamma}\right|_{\gamma=1}-E_c[n].
+$$
+
+T06 computes an endpoint for a two-electron singlet. T07 verifies the corresponding area identity for a site density, where the fixed one-body operator includes hopping. T08 differentiates an approximate water correlation functional. These three numbers belong to different calculations. Their shared structure is the distinction between an endpoint, an integral and a derivative.
+
+### Connecting gaps with fractional occupations
+
+Let $m_-$ and $m_+$ be the slopes of the two integer chords at electron number $N$. If the one-sided derivatives of an approximate energy are $s_-$ and $s_+$, simple subtraction gives
+
+$$
+(m_+-m_-)-(s_+-s_-)=(m_+-s_+)-(m_--s_-).
+$$
+
+A curved energy can therefore produce an integer gap different from the difference of its local slopes. T09 evaluates those slopes for frozen neutral orbitals. T10 measures a related departure from a chord over an entire interval. The spin path instead compares degenerate states at the same particle number.

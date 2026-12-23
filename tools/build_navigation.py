@@ -77,7 +77,9 @@ def documents():
         ("Learn quantum mechanics", "Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 P01 P02", "Follow a wavefunction from probability and spin to a correlated molecular density."),
         ("Calculate a bond force", "M05 Q06 Q07 Q04", "Vary the trial space at fixed geometry, then vary the geometry and keep the overlap derivative."),
         ("Connect determinants to DFT", "Q05 Q08 Q09 Q10 P02 P05 01", "Build an antisymmetric state, recover the pair density and identify the information lost in the electron density."),
-        ("Learn DFT theory", "Q10 P05 T01 T02 T03 T04 T05 01", "Go from a correlated density to an independently tested Kohn–Sham calculation."),
+        ("Learn DFT theory", "Q10 P05 T01 T02 T03 T04 T05 T06 T07 T08 T09 T10 01", "Build a Kohn–Sham solver and test its assumptions against interacting states and exact constraints."),
+        ("Explain the correlation energy", "Q08 Q10 T04 T06 T07 T08", "Separate the physical interaction hole from the energy obtained by integrating the coupling strength."),
+        ("Understand molecular gaps and dissociation", "P02 P05 T07 T09 T10", "Use charged molecules and separated fragments to distinguish a potential step from errors in approximate energies."),
         ("Recover a potential", "T01 T03 T04", "Compare a potential that a basis cannot detect with one that selects a target density."),
         ("Implement the orbital equations", "M07 P04 T02 T05 01 02", "Build an LDA matrix, extend the derivative to a GGA and inspect the hybrid operator."),
         ("Connect a state to a property", "M02 M07 Q01 Q02 Q03 07", "Use energy differences and transition integrals to calculate a response."),
@@ -123,11 +125,16 @@ def documents():
                   ("T02","Turn off the gradient term and shrink the rotation step.","A persistent error reveals the missing part of the exchange derivative."),
                   ("T03","Reverse the sign of the bias on H₂.","The density reflects, the slope changes sign and the energy stays fixed."),
                   ("T04","Change the half-occupation and read the phase curve.","For one density the phase changes the repulsion. The lower envelope gives the constrained minimum."),
-                  ("T05","Raise the water mixing fraction from 0.4 to 1.","Compare the energy with both residuals and check whether the run actually converged.")]),
+                  ("T05","Raise the water mixing fraction from 0.4 to 1.","Compare the energy with both residuals and check whether the run actually converged."),
+                  ("T06","Place the reference electron at the left nucleus and stretch H₂.","The partner moves to the right while the exchange hole spans both centres. Check the full three-dimensional integrals."),
+                  ("T07","Select a bias of 0.12 hartree and reduce the coupling.","Compare the site populations with and without potential adjustment. Inspect the midpoint density separately."),
+                  ("T08","Compress water by a factor of two.","The electron count stays fixed. Kinetic energy quadruples, exchange doubles and correlation follows a different law."),
+                  ("T09","Switch from H₂ at 6 bohr to F₂ and move across the integer.","Identify which slopes follow the charged-state energies. Only the site model supplies an exact step here."),
+                  ("T10","Compare HF, PBE and PBE0 at 24 and 48 bohr.","Predict both molecular limits by doubling the corresponding atomic midpoint errors.")]),
               "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
-              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves."]
+              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries. Q04 builds an 81-point H₂ curve on CPU and reuses it for both isotopes. Q10 solves 21 small full configuration interaction problems once and reuses the results when the slider moves. T09 computes three fluorine charge states on two grids. T10 builds six H₂ geometries before activating its controls."]
     for section in ["chapters", "notebooks"]:
         d = ROOT/section
         landing = [f"# {section.capitalize()}", "[Learning guide](../LEARNING.md) · [Home](../README.md)"]
@@ -159,7 +166,7 @@ def documents():
             if folder == "04-dft-theory":
                 page += ["[DFT implementations](../../src/insidedft/theory/__init__.py) · "
                          "[Numerical checkpoints](../../benchmarks/README.md) · "
-                         "[Five experiments](../../LEARNING.md#dft-theory-experiments)"]
+                         "[Ten experiments](../../LEARNING.md#dft-theory-experiments)"]
             if len(available) < len(rows):
                 page += ["## Planned", "\n".join(f"- {k} · {t}" for k,t,_,_ in rows if k not in books)]
             yield sub/"README.md", "\n\n".join(page)
@@ -179,7 +186,7 @@ def documents():
     t_start, t_end = "<!-- theory:start -->", "<!-- theory:end -->"
     pre, rest = after.split(t_start)
     _, post = rest.split(t_end)
-    theory = ("### DFT theory\n\n[Five interactive experiments](LEARNING.md#dft-theory-experiments) · "
+    theory = ("### DFT theory\n\n[Ten interactive experiments](LEARNING.md#dft-theory-experiments) · "
               "[Theory index](chapters/04-dft-theory/README.md) · "
               "[Reusable code](src/insidedft/theory/__init__.py)\n\n" +
               table([r for r in groups[3][3] if r[0] in books], ROOT))

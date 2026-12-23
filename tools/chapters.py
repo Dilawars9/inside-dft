@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "T06": "Conditional electron density and exchange and correlation holes along the H₂ bond",
+    "T07": "Fixed site occupations, interaction integrand and density-restoring bias along the adiabatic connection",
+    "T08": "Coordinate-scaled water density and exchange and correlation energies under compression",
+    "T09": "Electron addition and removal slopes and the separation of fundamental and orbital gaps",
+    "T10": "Fractional-charge and fractional-spin errors in hydrogen compared with molecular dissociation limits",
     "T01": "LiH density, its change from RHF and accumulated electron transfer at a selected bond length",
     "T02": "Water exchange energy along an orbital rotation and finite difference errors with both terms or just the local term",
     "T03": "Electronic energy and variational upper bounds for H₂ under a charge bias, with the bond density",
