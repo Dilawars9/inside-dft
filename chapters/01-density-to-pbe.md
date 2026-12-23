@@ -1,7 +1,7 @@
 # From molecular orbitals to a working PBE functional
 **A numerical walkthrough in PySCF** &nbsp; • &nbsp; H₂ at 0.74 Å &nbsp; • &nbsp; 6-31G &nbsp; • &nbsp; real, closed-shell restricted Kohn–Sham (RKS)
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/dft-with-pyscf/blob/main/notebooks/01-density-to-pbe.ipynb) · [Course home](https://github.com/Dilawars9/dft-with-pyscf) · [Read chapter](https://github.com/Dilawars9/dft-with-pyscf/blob/main/chapters/01-density-to-pbe.md) · [Notebook](https://github.com/Dilawars9/dft-with-pyscf/blob/main/notebooks/01-density-to-pbe.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-density-to-pbe.ipynb) · [Course home](https://github.com/Dilawars9/inside-dft) · [Read chapter](https://github.com/Dilawars9/inside-dft/blob/main/chapters/01-density-to-pbe.md) · [Notebook](https://github.com/Dilawars9/inside-dft/blob/main/notebooks/01-density-to-pbe.ipynb)
 
 How does changing a molecular orbital change the energy and then the orbital itself? Follow one calculation around the loop.
 
@@ -14,7 +14,7 @@ First we take converged orbitals to inspect actual numbers. Then we implement bo
 
 **Run in order.** Sections 1–4 explain the density. Section 5 gives a complete exchange-only LDA example. Sections 6–9 build full PBE. Sections 10–12 close the loop. Sections 13–15 cover hybrids, source code and a numerical challenge. We use atomic units unless labelled otherwise. Dependencies are PySCF, NumPy, SciPy, Matplotlib and IPython.
 
-**In Colab**, connect a CPU runtime and choose **Runtime → Run all**. The first cell installs PySCF in Colab if necessary. For a local kernel, follow the [setup guide](https://github.com/Dilawars9/dft-with-pyscf#run-locally) first.
+**In Colab**, connect a CPU runtime and choose **Runtime → Run all**. The first cell installs PySCF in Colab if necessary. For a local kernel, follow the [setup guide](https://github.com/Dilawars9/inside-dft#run-locally) first.
 
 ```python
 import sys
@@ -761,6 +761,6 @@ h = 1e-04    finite difference = -0.5900522025    error = 2.76e-10
 h = 1e-05    finite difference = -0.5900522028    error = 4.22e-12
 ```
 
-Both ordered pairs contribute. Missing a transpose in the product rule can give the wrong slope even when the scalar energy is right. Next, [build B3LYP with Libxc](https://github.com/Dilawars9/dft-with-pyscf/blob/main/chapters/02-b3lyp-and-libxc.md).
+Both ordered pairs contribute. Missing a transpose in the product rule can give the wrong slope even when the scalar energy is right. Next, [build B3LYP with Libxc](https://github.com/Dilawars9/inside-dft/blob/main/chapters/02-b3lyp-and-libxc.md).
 
 [Return to the course](../README.md) · [Practice problems](../STUDY.md)

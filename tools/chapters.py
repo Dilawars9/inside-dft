@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "P01": "Diffuse orbital conditioning on water and the effect of two kinds of benzene orbital rotation",
+    "P02": "H₂ dissociation energies, natural occupations and unrestricted spin contamination",
+    "P03": "Water basis-set convergence and estimated tensor storage for benzene and naphthalene",
+    "P04": "Convergence of plain iteration, damped iteration and DIIS for water and ammonia",
+    "P05": "Fractional charge in hydrogen and the cost of localizing the electron in H₂⁺",
     "01": "Occupied and empty orbitals and electron density along the H₂ bond",
     "02": "Water total energy and orbital relaxation as the exact exchange fraction changes",
 }
@@ -20,6 +25,10 @@ def render(path):
     figures = {}
     for cell in book.cells:
         if cell.cell_type == "markdown":
+            # GitHub can mistake a bare less-than sign followed by a letter for HTML.
+            for formula in re.findall(r"\$\$(.*?)\$\$", cell.source, flags=re.S):
+                if re.search(r"<[a-zA-Z]", formula):
+                    raise ValueError(f"Use a LaTeX less-than command in {path.name}, cell {cell.id}")
             # GitHub math fences keep TeX alignment and subscripts intact.
             text = re.sub(r"\$\$(.*?)\$\$", lambda m: "```math\n" + m[1].strip() + "\n```",
                           cell.source, flags=re.S)
@@ -35,7 +44,7 @@ def render(path):
                     if "image/png" in out.data:
                         name = f"figures/{path.stem}-{len(figures)+1}.png"
                         figures[name] = base64.b64decode(out.data["image/png"])
-                        blocks.append(f"![{alt.get(path.stem[:2], 'Notebook figure')}]({name})")
+                        blocks.append(f"![{alt.get(path.stem.split('-')[0], 'Notebook figure')}]({name})")
                         continue
                     text = out.data["text/plain"]
                 else:
@@ -49,12 +58,17 @@ def render(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", help="Limit to notebook names starting with a given prefix, e.g. P or P03")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--run", action="store_true", help="Reexecute locally before rendering")
     args = parser.parse_args()
     if args.check and args.run:
         parser.error("Use --check on saved outputs, or --run to regenerate them")
-    for path in sorted((root / "notebooks").glob("*.ipynb")):
+    paths = sorted(p for p in (root / "notebooks").glob("*.ipynb")
+                   if p.stem.startswith(args.only or ""))
+    if not paths:
+        parser.error("No matching notebooks")
+    for path in paths:
         if args.run:
             from nbclient import NotebookClient
             book = nbformat.read(path, as_version=4)
