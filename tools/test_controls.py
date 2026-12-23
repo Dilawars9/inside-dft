@@ -1,4 +1,4 @@
-"""Execute the five trusted math notebooks headlessly and call the plot callbacks."""
+"""Execute the trusted math notebooks headlessly and call the plot callbacks."""
 import os
 os.environ["MPLBACKEND"] = "Agg"
 from contextlib import redirect_stdout
@@ -15,6 +15,11 @@ cases = {
     "M03": ("compare", [(.5,0), (.74,1), (2.4,1)]),
     "M04": ("two_rotations", [(0,0), (90,45), (360,180)]),
     "M05": ("ring_view", [(0,1), (.5,3), (1,6)]),
+    "M06": ("basis_view", [(1,2), (9,7), (11,12)]),
+    "M07": ("ion_view", [(.8,"sto-3g",1), (2.,"cc-pvdz",0), (8.,"cc-pvdz",1)]),
+    "M08": ("calculus_view", [(.5,.5,"Density"), (1.,2.5,"Slope"), (2.,10.,"Laplacian")]),
+    "M09": ("bend_model", [(-20,), (0,), (20,)]),
+    "M10": ("pair_view", [(0,0), (0,1), (1,1)]),
 }
 for key, (name, values) in cases.items():
     path, = (root/"notebooks").rglob(key+"-*.ipynb")

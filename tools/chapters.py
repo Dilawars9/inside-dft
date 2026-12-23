@@ -8,6 +8,11 @@ import nbformat
 root = Path(__file__).resolve().parents[1]
 destination = root / "chapters"
 alt = {
+    "M06": "Water basis singular values and orthogonality errors as two columns coincide",
+    "M07": "H₂⁺ potential curves and axial probability density at the selected separation",
+    "M08": "Hydrogen radial distribution and bond-axis density derivatives for H₂",
+    "M09": "Water bending energy, local predictions and curvature corrections",
+    "M10": "Direct and exchange integrals and MP2 pair contributions in LiH",
     "M01": "Water bond vectors and nuclear repulsion along a fixed-length bend",
     "M02": "Relative phase, interference density and one-electron energy in hydrogen",
     "M03": "Small-basis projections and residuals for the hydrogen molecule",
@@ -83,14 +88,14 @@ def render(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", help="Limit to notebook names starting with a given prefix, e.g. P or P03")
+    parser.add_argument("--only", nargs="+", help="Run one or more prefixes such as M06 M07")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--run", action="store_true", help="Reexecute locally before rendering")
     args = parser.parse_args()
     if args.check and args.run:
         parser.error("Use --check on saved outputs, or --run to regenerate them")
     paths = sorted(p for p in (root / "notebooks").rglob("*.ipynb")
-                   if p.stem.startswith(args.only or ""))
+                   if p.stem.startswith(tuple(args.only or [""])))
     if not paths:
         parser.error("No matching notebooks")
     for path in paths:

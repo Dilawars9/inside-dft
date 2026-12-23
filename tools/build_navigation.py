@@ -73,17 +73,30 @@ def documents():
              "to activate the controls. Unlinked chapters are planned.",
              "## Choose a starting point"]
     routes = [
-        ("Start with vectors", "M01 M02 M03 M04 M05 P01", "Recover the electron count of water."),
+        ("Start with vectors", "M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 P01", "Recover the electron count of water."),
+        ("Understand the basis", "M03 M05 M06 M07 P01", "Decide whether a small residual implies an accurate orbital."),
+        ("Build density derivatives", "M02 M04 M08 01 04", "Check a density gradient before entering the GGA and meta-GGA formulas."),
+        ("Distinguish two derivatives", "M08 M09 P04 15 17", "Separate spatial density derivatives from nuclear energy gradients."),
+        ("Read two-electron code", "M04 M05 M10 P02 P03 P04", "Identify the exchange permutation and reconstruct the energy."),
         ("Build a functional", "P03 P04 P05 01 02 03 04", "Compare your potential with Libxc."),
         ("Study exchange and dispersion", "01 02 05 06 09", "Separate local and nonlocal terms."),
         ("Follow a spin flip", "P02 03 07 08 10 11 12 13 14 15 16", "Track the reference and spin blocks."),
         ("Read a gradient or spectrum", "15 17 18 19", "Check state identity before interpreting energies.")]
     for title, keys, goal in routes:
         guide.append(f"**{title}**<br>\n" + " → ".join(link(k, ROOT) for k in keys.split()) + f"<br>\n{goal}")
-    guide += ["## Find a subject", overview(ROOT),
+    guide += ["## Check your understanding after M05",
+              "Follow M06–M10 in order or choose a question below. Each notebook creates its own inputs.",
+              "| Question | Try this before reading the result |\n|---|---|\n"
+              + "\n".join(f"| {link(k, ROOT)} · {question} | {test} |" for k,question,test in [
+                  ("M06","Can QR reconstruct an unreliable basis?","Compare the reconstruction and orthogonality errors, then inspect the second pass."),
+                  ("M07","Does a small residual certify the right equation?","Evaluate the same eigenvectors with and without the overlap matrix."),
+                  ("M08","What is missing from a bond-axis plot?","At the midpoint compare the axial second derivative with the full Laplacian."),
+                  ("M09","When is the projected Hessian incomplete?","Hold the O–H lengths fixed and compare two predictions at a 14° displacement."),
+                  ("M10","Can symmetry hide an exchange error?","Compare blocks (0,0) and (0,1), then repeat the energy sum with the core frozen.")]),
+              "## Find a subject", overview(ROOT),
               "Use the background column to revisit a prerequisite. For local runs see "
               "[installation](README.md#run-locally). The spin series has extra dependencies. "
-              "Chapter 18 runs multiple gradient jobs. M01–M05 use small CPU calculations."]
+              "Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries."]
     for section in ["chapters", "notebooks"]:
         d = ROOT/section
         landing = [f"# {section.capitalize()}", "[Learning guide](../LEARNING.md) · [Home](../README.md)"]

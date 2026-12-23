@@ -12,5 +12,11 @@ Run `python tools/chapters.py --run --only M` in a clean checkout to reproduce t
 | M04 · H₂O, RHF/cc-pVDZ | Dipole magnitude in D | 2.05741225 | 2e-5 |
 | M05 · Benzene, RHF/STO-3G | Lowest odd orbital energy in Eh | −0.4549714 | 1e-6 |
 | M05 · Six-site Hückel ring | Derivative of occupied energy with respect to closing link in hopping units | −4/3 | 1e-8 |
+| M06 · H₂O, final H function mixed with δ = 10⁻⁷ | Lost occupancy after discarding the weakest direction | 0.36711330 | 2e-6 |
+| M07 · H₂⁺ at 2 bohr, cc-pVDZ | Total energy in Eh | −0.60026467 | 1e-7 |
+| M08 · H₂ at 1.4 bohr, RHF/cc-pVDZ | Density Laplacian at midpoint in bohr⁻⁵ | −1.3505688 | 2e-6 |
+| M09 · H₂O, 1.10 Å and 115°, RHF/STO-3G | Full angular curvature in Eh per radian squared | 0.2254716 | 3e-6 |
+| M10 · LiH, 1.60 Å, STO-3G | All-electron MP2 correlation energy in Eh | −0.01290409547 | 1e-8 |
+| M10 · Same LiH, lowest orbital frozen | Frozen-core MP2 correlation energy in Eh | −0.01267587022 | 1e-8 |
 
 These are reproducibility targets for specific calculations. Experimental agreement requires a separate comparison. Inspect the units, occupation factors, grid and basis before tightening convergence. Compare degenerate spaces through their projectors. Individual vectors can change sign or rotate inside a degenerate pair.

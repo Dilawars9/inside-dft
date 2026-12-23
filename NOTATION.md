@@ -33,3 +33,15 @@ Count $K$ atomic orbitals, $L$ molecular orbitals, $G$ grid points and $A$ atoms
 ## Units
 
 Use atomic units for integrals. `pyscf.lib.param.BOHR` gives ångström per bohr, so divide a distance in ångström by this number to convert to bohr. Convert degrees to radians before differentiating a trigonometric function. An mEh is one thousandth of a hartree. M05's dimensionless model levels are in units of the magnitude of the hopping integral.
+
+## Index checks for M06–M10
+
+| Chapter | Array | Interpretation |
+|---|---|---|
+| M06 | `U, sigma, Vt` | Real thin SVD. Reconstruct as `(U*sigma)@Vt`. |
+| M07 | `X` | K AO rows and one column per retained overlap eigenvector. |
+| M08 | `ao` | Shape (10, G, K). Channels are value, x, y, z, xx, xy, xz, yy, yz, zz. |
+| M09 | `blocks` | PySCF axes (atom, atom, Cartesian, Cartesian). Use `transpose(0,2,1,3)` before reshaping. |
+| M10 | `G[i,a,j,b]` | Occupied, virtual, occupied, virtual. Local virtual index 0 maps to the first unoccupied MO. |
+
+A derivative with respect to a radian angle becomes a derivative with respect to degrees by multiplication by $\pi/180$. Apply that factor once for each angular differentiation. In M08 position derivatives instead add one inverse bohr per derivative.

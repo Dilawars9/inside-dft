@@ -5,11 +5,11 @@ M02 | Complex numbers and phase | M01 | Separate a global phase from interferenc
 M03 | Vector spaces, bases and projection | M01 M02 | Quantify the lost norm of an H₂ orbital in a smaller basis.
 M04 | Matrices and operators | M03 | Rotate water and its occupied orbitals independently.
 M05 | Eigenvalues and eigenvectors | M02 M04 | Derive benzene's π spectrum and compare with PySCF.
-M06 | Orthogonalization, QR and SVD | M05 | Diagnose redundant functions.
-M07 | Nonorthogonal eigenproblems | M06 | Solve H₂⁺ in a metric.
-M08 | Differential and integral calculus | M01 | Normalize hydrogenic orbitals.
-M09 | Gradients, Hessians and chain rules | M08 | Relate derivatives to molecular distortion.
-M10 | Tensor notation and contractions | M04 | Transform four-index integrals.
+M06 | Orthogonalization, QR and SVD | M05 | Implement QR and Jacobi SVD on nearly dependent water functions.
+M07 | Nonorthogonal eigenproblems | M06 | Solve H₂⁺ in three bases and scan two potential curves.
+M08 | Differential and integral calculus | M01 M02 | Normalize H 1s and verify the gradient and Laplacian of H₂.
+M09 | Gradients, Hessians and chain rules | M04 M08 | Transform the Hessian of water and test the missing curvature term.
+M10 | Tensor notation and contractions | M04 M05 | Transform LiH integrals and verify a spin-summed MP2 energy.
 
 # 02-quantum-mechanics | Quantum mechanics
 Connect amplitudes and operators with measurements and fermionic states. M02 and M05 provide working examples while these chapters are in development.

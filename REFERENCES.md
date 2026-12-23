@@ -14,6 +14,14 @@ Choose a section by the question you are working on. The references include book
 - **M03** compares contracted hydrogen bases. Inspect the primitives with the [Basis Set Exchange](https://www.basissetexchange.org/) and read the [database paper](https://doi.org/10.1021/acs.jcim.9b00725) (`Pritchard_2019`).
 - **M05** follows the secular problem from ethylene to benzene. Compare the ring eigenvectors with [MIT 5.61, lecture 26](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/0d3d7427e4180c2e1b59bb0c09827092_MIT5_61F17_lec26.pdf) (`MIT_Huckel`). The RHF spectrum is an independent computation at a specified ideal geometry.
 
+## M06–M10 · From basis stability to four-index integrals
+
+- **M06** derives one-sided Jacobi rotations and tests loss of orthogonality. Read [Strang on QR](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/) and compare the SVD experiment with [Lehtola's pivoted Cholesky treatment](https://doi.org/10.1063/1.5139948) (`Lehtola_2019`). The latter selects basis functions by a different method.
+- **M07** connects [Löwdin's treatment of overlap](https://doi.org/10.1063/1.1747632) (`Lowdin_1950`) to [Roothaan's molecular orbital equations](https://doi.org/10.1103/RevModPhys.23.69) (`Roothaan_1951`). Identify which quantities in H₂⁺ still depend on the overlap when the density iteration disappears.
+- **M08** starts with the [spherical volume element](https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates). Compare [Becke's molecular quadrature](https://doi.org/10.1063/1.454033) (`Becke_1988Grid`) with [PySCF's density derivative channels](https://pyscf.org/_modules/pyscf/dft/numint.html).
+- **M09** uses the central differences generalized in [Fornberg's paper on finite-difference weights](https://doi.org/10.1090/S0025-5718-1988-0935077-0) (`Fornberg_1988`). Follow the analytic side in [PySCF's RHF Hessian](https://pyscf.org/_modules/pyscf/hessian/rhf.html).
+- **M10** applies [Møller and Plesset's perturbation theory](https://doi.org/10.1103/PhysRev.46.618) (`Moller_1934`). Trace a block from [AO-to-MO transformation](https://pyscf.org/_modules/pyscf/ao2mo/incore.html) into the [MP2 kernel](https://pyscf.org/_modules/pyscf/mp/mp2.html).
+
 ## P01 and P02 · Orbitals and many-electron states
 
 Use the first paper for the metric transformation and the book for determinant algebra, basis transformations and density matrices.

@@ -94,3 +94,26 @@ E_\mathrm{tot}&=\mathrm{Tr}(Dh)+\frac{1}{2}\mathrm{Tr}(DJ)+E_{xc}
 $$
 
 In general the exchange-correlation energy differs from the trace of its potential against the density. A hybrid also needs the appropriate nonlocal exchange term. Follow [B3LYP](chapters/02-b3lyp-and-libxc.md), [range separation](chapters/05-cam-b3lyp.md) and [nonlocal correlation](chapters/06-vv10.md) for three different extensions. Continue to [response](chapters/06-response-and-functional-design/README.md) and [spin-flip methods](chapters/07-spin-flip-and-excited-states/README.md) for excitations.
+
+## 7 · Five diagnostics for the mathematics behind a calculation
+
+**Is the orbital space well resolved?** With AO columns represented by $A$, the metric $S=A^\dagger A$ has eigenvalues equal to squared singular values. Test both reconstruction and orthogonality after QR. After discarding directions, test the residual inside the retained space. [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) and [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) explain when the full residual can remain nonzero.
+
+$$
+A=QR,\quad Q^\dagger Q=I,\qquad
+X^\dagger S X=I,\quad X^\dagger(FC-SC\epsilon)=0.
+$$
+
+**Which coordinates move?** [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) varies the electronic observation point at fixed density matrix. For real AO values $f$ at one point and a symmetric $D$,
+
+$$
+\nabla^2\rho=2(\nabla^2 f)^T Df+2\sum_k(\partial_k f)^T D(\partial_k f).
+$$
+
+[M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) moves the nuclear positions $x(q)$ and recomputes the electronic state. Here $J$ denotes the coordinate Jacobian rather than the Coulomb matrix. The bend paths in water are nonlinear.
+
+$$
+H_q=J^T H_x J+\sum_a(\partial_{x_a}E)\,\nabla_q^2 x_a.
+$$
+
+**Which axes are paired?** In [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md), exchange changes $(ia|jb)$ to $(ib|ja)$ for real spatial orbitals. Interchanging the two electron pairs gives $(jb|ia)$ and leaves the original value unchanged. Compare mixed occupied pairs to test the difference.

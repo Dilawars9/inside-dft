@@ -2,7 +2,7 @@
 
 [Learning guide](../LEARNING.md) · [Home](../README.md)
 
-- [01 · Mathematical foundations](01-mathematical-foundations/README.md) · 5 of 10 available
+- [01 · Mathematical foundations](01-mathematical-foundations/README.md) · 10 of 10 available
 
 - [02 · Quantum mechanics](02-quantum-mechanics/README.md) · 0 of 10 available
 

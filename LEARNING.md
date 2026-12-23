@@ -2,13 +2,29 @@
 
 [Home](README.md) · [Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Exercises](STUDY.md) · [Reading](REFERENCES.md)
 
-**29 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
+**34 of 68 chapters available.** Each linked title opens the full lesson. View shows saved results. Colab starts an independent notebook. Select Runtime → Run all to activate the controls. Unlinked chapters are planned.
 
 ## Choose a starting point
 
 **Start with vectors**<br>
-[M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) → [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
+[M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) → [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) → [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) → [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
 Recover the electron count of water.
+
+**Understand the basis**<br>
+[M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) → [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) → [P01](chapters/P01-molecular-linear-algebra.md)<br>
+Decide whether a small residual implies an accurate orbital.
+
+**Build density derivatives**<br>
+[M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) → [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) → [01](chapters/01-density-to-pbe.md) → [04](chapters/04-r2scan.md)<br>
+Check a density gradient before entering the GGA and meta-GGA formulas.
+
+**Distinguish two derivatives**<br>
+[M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) → [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) → [P04](chapters/P04-hartree-fock-scf.md) → [15](chapters/15-openqp-mrsf.md) → [17](chapters/17-mrsf-gradients.md)<br>
+Separate spatial density derivatives from nuclear energy gradients.
+
+**Read two-electron code**<br>
+[M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) → [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) → [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) → [P02](chapters/P02-electrons-and-correlation.md) → [P03](chapters/P03-gaussian-integrals.md) → [P04](chapters/P04-hartree-fock-scf.md)<br>
+Identify the exchange permutation and reconstruct the energy.
 
 **Build a functional**<br>
 [P03](chapters/P03-gaussian-integrals.md) → [P04](chapters/P04-hartree-fock-scf.md) → [P05](chapters/P05-foundations-of-dft.md) → [01](chapters/01-density-to-pbe.md) → [02](chapters/02-b3lyp-and-libxc.md) → [03](chapters/03-spin-pbe.md) → [04](chapters/04-r2scan.md)<br>
@@ -26,11 +42,23 @@ Track the reference and spin blocks.
 [15](chapters/15-openqp-mrsf.md) → [17](chapters/17-mrsf-gradients.md) → [18](chapters/18-state-tracking.md) → [19](chapters/19-soc-xas.md)<br>
 Check state identity before interpreting energies.
 
+## Check your understanding after M05
+
+Follow M06–M10 in order or choose a question below. Each notebook creates its own inputs.
+
+| Question | Try this before reading the result |
+|---|---|
+| [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) · Can QR reconstruct an unreliable basis? | Compare the reconstruction and orthogonality errors, then inspect the second pass. |
+| [M07](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) · Does a small residual certify the right equation? | Evaluate the same eigenvectors with and without the overlap matrix. |
+| [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) · What is missing from a bond-axis plot? | At the midpoint compare the axial second derivative with the full Laplacian. |
+| [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) · When is the projected Hessian incomplete? | Hold the O–H lengths fixed and compare two predictions at a 14° displacement. |
+| [M10](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) · Can symmetry hide an exchange error? | Compare blocks (0,0) and (0,1), then repeat the energy sum with the core frozen. |
+
 ## Find a subject
 
 | Part | Topic | Available |
 |---|---|---|
-| 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 5 of 10 |
+| 01 | [Mathematical foundations](chapters/01-mathematical-foundations/README.md) | 10 of 10 |
 | 02 | [Quantum mechanics](chapters/02-quantum-mechanics/README.md) | 0 of 10 |
 | 03 | [Electronic structure](chapters/03-electronic-structure/README.md) | 5 of 5 |
 | 04 | [DFT theory](chapters/04-dft-theory/README.md) | 0 of 10 |
@@ -41,7 +69,7 @@ Check state identity before interpreting energies.
 | 09 | [Hybrid and double-hybrid functionals](chapters/09-hybrid-and-double-hybrid-functionals/README.md) | 0 of 6 |
 | 10 | [Benchmarking](chapters/10-benchmarking/README.md) | 0 of 1 |
 
-Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M05 use small CPU calculations.
+Use the background column to revisit a prerequisite. For local runs see [installation](README.md#run-locally). The spin series has extra dependencies. Chapter 18 runs multiple gradient jobs. M01–M10 use small CPU calculations. M09 runs a scan of 41 independent water geometries.
 
 ## 01 · Mathematical foundations
 
@@ -54,11 +82,11 @@ Build the algebra behind a molecular calculation. Start with arithmetic, angles 
 | [M03 · Vector spaces, bases and projection](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) | Quantify the lost norm of an H₂ orbital in a smaller basis. | [View](notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M03-vector-spaces-and-bases.ipynb) |
 | [M04 · Matrices and operators](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Rotate water and its occupied orbitals independently. | [View](notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M04-matrices-and-operators.ipynb) |
 | [M05 · Eigenvalues and eigenvectors](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Derive benzene's π spectrum and compare with PySCF. | [View](notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.ipynb) |
-| M06 · Orthogonalization, QR and SVD | [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Diagnose redundant functions. | Planned |
-| M07 · Nonorthogonal eigenproblems | M06 | Solve H₂⁺ in a metric. | Planned |
-| M08 · Differential and integral calculus | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) | Normalize hydrogenic orbitals. | Planned |
-| M09 · Gradients, Hessians and chain rules | M08 | Relate derivatives to molecular distortion. | Planned |
-| M10 · Tensor notation and contractions | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Transform four-index integrals. | Planned |
+| [M06 · Orthogonalization, QR and SVD](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) | [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Implement QR and Jacobi SVD on nearly dependent water functions. | [View](notebooks/01-mathematical-foundations/M06-orthogonalization-and-svd.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M06-orthogonalization-and-svd.ipynb) |
+| [M07 · Nonorthogonal eigenproblems](chapters/01-mathematical-foundations/M07-nonorthogonal-spaces.md) | [M06](chapters/01-mathematical-foundations/M06-orthogonalization-and-svd.md) | Solve H₂⁺ in three bases and scan two potential curves. | [View](notebooks/01-mathematical-foundations/M07-nonorthogonal-spaces.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M07-nonorthogonal-spaces.ipynb) |
+| [M08 · Differential and integral calculus](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | [M01](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) | Normalize H 1s and verify the gradient and Laplacian of H₂. | [View](notebooks/01-mathematical-foundations/M08-multivariable-calculus.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M08-multivariable-calculus.ipynb) |
+| [M09 · Gradients, Hessians and chain rules](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Transform the Hessian of water and test the missing curvature term. | [View](notebooks/01-mathematical-foundations/M09-gradients-and-hessians.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M09-gradients-and-hessians.ipynb) |
+| [M10 · Tensor notation and contractions](chapters/01-mathematical-foundations/M10-tensors-and-einsum.md) | [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Transform LiH integrals and verify a spin-summed MP2 energy. | [View](notebooks/01-mathematical-foundations/M10-tensors-and-einsum.ipynb) · [Colab](https://colab.research.google.com/github/Dilawars9/inside-dft/blob/main/notebooks/01-mathematical-foundations/M10-tensors-and-einsum.ipynb) |
 
 ## 02 · Quantum mechanics
 
@@ -66,10 +94,10 @@ Connect amplitudes and operators with measurements and fermionic states. M02 and
 
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
-| Q01 · Wavefunctions and probability | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) M08 | Normalize a hydrogen wavefunction. | Planned |
+| Q01 · Wavefunctions and probability | [M02](chapters/01-mathematical-foundations/M02-complex-numbers.md) [M08](chapters/01-mathematical-foundations/M08-multivariable-calculus.md) | Normalize a hydrogen wavefunction. | Planned |
 | Q02 · Hilbert spaces and bra–ket notation | Q01 [M03](chapters/01-mathematical-foundations/M03-vector-spaces-and-bases.md) | Compare orbital overlaps. | Planned |
 | Q03 · Operators and observables | Q02 [M04](chapters/01-mathematical-foundations/M04-matrices-and-operators.md) | Evaluate kinetic and potential energies. | Planned |
-| Q04 · Schrödinger equation | Q03 M09 | Solve a radial equation. | Planned |
+| Q04 · Schrödinger equation | Q03 [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) | Solve a radial equation. | Planned |
 | Q05 · Angular momentum and spin | Q03 | Resolve the hydrogen 2p manifold. | Planned |
 | Q06 · Variational principle | Q04 [M05](chapters/01-mathematical-foundations/M05-eigenvalues-and-eigenvectors.md) | Optimize atomic trial functions. | Planned |
 | Q07 · Molecular Hamiltonian | Q06 | Trace a Born–Oppenheimer curve. | Planned |
@@ -96,7 +124,7 @@ Understand what an exact density functional would have to reproduce. Read P05 an
 | Chapter | Background | Investigation | Notebook |
 |---|---|---|---|
 | T01 · From wavefunction to density | [P02](chapters/P02-electrons-and-correlation.md) Q10 | Contract an FCI density matrix. | Planned |
-| T02 · Functional derivatives | M09 [P05](chapters/P05-foundations-of-dft.md) | Verify a potential with a density perturbation. | Planned |
+| T02 · Functional derivatives | [M09](chapters/01-mathematical-foundations/M09-gradients-and-hessians.md) [P05](chapters/P05-foundations-of-dft.md) | Verify a potential with a density perturbation. | Planned |
 | T03 · Hohenberg–Kohn theorems | T01 | Compare external potentials. | Planned |
 | T04 · Levy–Lieb formulation | T03 | Set up a finite constrained search. | Planned |
 | T05 · Kohn–Sham theory | T02 T04 | Derive and solve the orbital equations. | Planned |
