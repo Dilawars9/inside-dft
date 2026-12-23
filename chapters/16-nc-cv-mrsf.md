@@ -50,14 +50,14 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 0. PySCF setup
 
-Restricted open-shell Kohn–Sham (ROKS) theory gives the triplet references a common set of spatial orbitals. PySCF returns the $M_S=+1$ reference density as two AO matrices, $D^\alpha$ and $D^\beta$. We keep these **full-reference densities** for XC integration. For the response examples we extract one closed orbital, both singly occupied molecular orbitals (SOMOs), and one virtual orbital. Within the active model the local labels are $i=0$, $O_1=1$, $O_2=2$, and $a=3$.
+Restricted open-shell Kohn–Sham (ROKS) theory gives the triplet references a common set of spatial orbitals. PySCF returns the $`M_S=+1`$ reference density as two AO matrices, $`D^\alpha`$ and $`D^\beta`$. We keep these **full-reference densities** for XC integration. For the response examples we extract one closed orbital, both singly occupied molecular orbitals (SOMOs), and one virtual orbital. Within the active model the local labels are $i=0$, $`O_1=1`$, $`O_2=2`$, and $a=3$.
 
 | Array | Meaning |
 |---|---|
-| `C[mu,p]` | Coefficient of AO $\mu$ in active MO $p$ |
-| `F_mo[spin,p,q]` | Spin-resolved MO Fock matrix $F^\sigma_{pq}$ |
-| `eri[p,q,r,s]` | Chemist's two-electron integral $(pq\vert rs)$ |
-| `phi[g,p]` | Active orbital $\phi_p$ at grid point $g$ |
+| `C[mu,p]` | Coefficient of AO $`\mu`$ in active MO $p$ |
+| `F_mo[spin,p,q]` | Spin-resolved MO Fock matrix $`F^\sigma_{pq}`$ |
+| `eri[p,q,r,s]` | Chemist's two-electron integral $`(pq\vert rs)`$ |
+| `phi[g,p]` | Active orbital $`\phi_p`$ at grid point $g$ |
 | `rho[spin,g]`, `v`, `fxc` | Reference spin densities, semilocal potentials, and XC Hessian on the grid |
 
 We use real molecular orbitals. All energies and integrals are in atomic units.
@@ -119,7 +119,7 @@ PySCF optimizes the triplet over the full AO basis. Choosing four columns of $C$
 \rho_\sigma(\mathbf r_g)=
 \sum_{\mu\nu}\chi_\mu(\mathbf r_g)D^\sigma_{\mu\nu}\chi_\nu(\mathbf r_g).
 ```
-These are different contractions. One gives an orbital amplitude and the other gives a spin density that determines the XC potential and its derivatives. Expand one of each below. The AO overlap $S$ also enters the electron count, $N_\sigma=\mathrm{Tr}(D^\sigma S)$. Here `mol.spin` is $N_\alpha-N_\beta=2$.
+These are different contractions. One gives an orbital amplitude and the other gives a spin density that determines the XC potential and its derivatives. Expand one of each below. The AO overlap $S$ also enters the electron count, $`N_\sigma=\mathrm{Tr}(D^\sigma S)`$. Here `mol.spin` is $`N_\alpha-N_\beta=2`$.
 
 The grid weights already include the molecular quadrature. Every term formed from a product of local features and a local XC derivative gets **one** factor of the grid weight.
 
@@ -150,7 +150,7 @@ One grid point g=10360: phi_a=-0.13159746, rho_alpha=0.65502473
 \tag{1}
 ```
 
-Here $x=(\mathbf r,\omega)$ includes position and spin. The two references share the same spatial orbitals. Swapping the alpha and beta density blocks gives the spin-complementary $M_S=-1$ reference. Then take the mean of the two arrays, entry by entry. The check verifies that the average has equal alpha and beta blocks and the same total density. Keep `dm_plus` for the kernel calculation at the magnetized triplet reference.
+Here $`x=(\mathbf r,\omega)`$ includes position and spin. The two references share the same spatial orbitals. Swapping the alpha and beta density blocks gives the spin-complementary $`M_S=-1`$ reference. Then take the mean of the two arrays, entry by entry. The check verifies that the average has equal alpha and beta blocks and the same total density. Keep `dm_plus` for the kernel calculation at the magnetized triplet reference.
 
 ```python
 dm_minus = dm_plus[::-1]
@@ -167,13 +167,13 @@ Eq. (1): equal spin blocks and preserved total density.
 
 ### Under the hood — Why the average has half occupations at the SOMOs
 
-| Orbital class | $M_S=+1$ occupations $(\alpha,\beta)$ | $M_S=-1$ | Equal average |
+| Orbital class | $`M_S=+1`$ occupations $`(\alpha,\beta)`$ | $`M_S=-1`$ | Equal average |
 |---|---|---|---|
 | Closed | $(1,1)$ | $(1,1)$ | $(1,1)$ |
 | SOMO | $(1,0)$ | $(0,1)$ | $(1/2,1/2)$ |
 | Virtual | $(0,0)$ | $(0,0)$ | $(0,0)$ |
 
-In a nonorthogonal AO basis, recover this table with $C^\mathsf{T} S D^\sigma S C$. The factors of $S$ differ from the transformation of a Fock matrix because the AO density is built from $C n^\sigma C^\mathsf{T}$. Multiplying by $C^\mathsf{T}S$ and $SC$ uses $C^\mathsf{T}SC=I$ to recover $n^\sigma$.
+In a nonorthogonal AO basis, recover this table with $`C^\mathsf{T} S D^\sigma S C`$. The factors of $S$ differ from the transformation of a Fock matrix because the AO density is built from $`C n^\sigma C^\mathsf{T}`$. Multiplying by $`C^\mathsf{T}S`$ and $SC$ uses $`C^\mathsf{T}SC=I`$ to recover $`n^\sigma`$.
 
 The averaged density in this cell describes the reference mixture in the ordinary alpha/beta representation. The response-space construction later works with the spin-complementary determinants and their CSFs. The multicollinear kernel is evaluated about a **magnetized** reference so that it can describe rotations of that magnetization.
 
@@ -207,11 +207,11 @@ k_{pq,rs}=\iint
 \tag{2}
 ```
 
-For this LDA example, $W_{\mathrm{SF}}$ is local. The double integral reduces to
-$\sum_g w_g\,\eta_{pq}(g) W_g\eta_{rs}(g)$, with $w_g$ the PySCF grid weight. In the paper's normalization the local kernel is $W_g=(v^\alpha_g-v^\beta_g)/m_g$, where $m_g=\rho^\alpha_g-\rho^\beta_g$. At $m=0$ use the derivative of the potential difference at fixed total density,
-$\tfrac12(f_{\alpha\alpha}-f_{\alpha\beta}-f_{\beta\alpha}+f_{\beta\beta})$.
+For this LDA example, $`W_{\mathrm{SF}}`$ is local. The double integral reduces to
+$`\sum_g w_g\,\eta_{pq}(g) W_g\eta_{rs}(g)`$, with $`w_g`$ the PySCF grid weight. In the paper's normalization the local kernel is $`W_g=(v^\alpha_g-v^\beta_g)/m_g`$, where $`m_g=\rho^\alpha_g-\rho^\beta_g`$. At $m=0$ use the derivative of the potential difference at fixed total density,
+$`\tfrac12(f_{\alpha\alpha}-f_{\alpha\beta}-f_{\beta\alpha}+f_{\beta\beta})`$.
 
-First compute $k_{ia,ia}$ with a loop. Then use `einsum` to apply the same arithmetic to every quartet. The index `g` is absent after the arrow because it is summed away. The four orbital labels remain.
+First compute $`k_{ia,ia}`$ with a loop. Then use `einsum` to apply the same arithmetic to every quartet. The index `g` is absent after the arrow because it is summed away. The four orbital labels remain.
 
 ```python
 m = rho[0] - rho[1]
@@ -237,18 +237,18 @@ Eq. (2): direct loop and full tensor give k_ia,ia = -0.0084899435 Eh.
 
 ### Under the hood — Derive the LDA kernel and trace a contraction
 
-Write the spin densities as $\rho_\alpha=(n+m)/2$ and $\rho_\beta=(n-m)/2$. The chain rule at fixed total density gives
+Write the spin densities as $`\rho_\alpha=(n+m)/2`$ and $`\rho_\beta=(n-m)/2`$. The chain rule at fixed total density gives
 ```math
 \frac{\partial E_{\rm xc}^{\rm sl}}{\partial m}
 =\frac12(v^\alpha-v^\beta),\qquad
 \frac{\partial(v^\alpha-v^\beta)}{\partial m}
 =\frac12(f_{\alpha\alpha}-f_{\alpha\beta}-f_{\beta\alpha}+f_{\beta\beta}).
 ```
-For a local spin-rotation-invariant energy depending on $|\mathbf m|$, a small transverse component changes $|\mathbf m|$ at second order. Its curvature is proportional to $(v^\alpha-v^\beta)/m$, with the factor fixed here by the paper's kernel normalization. At $m=0$, use the derivative in the formula above. Dividing numerically by an almost zero $m$ would magnify roundoff.
+For a local spin-rotation-invariant energy depending on $`|\mathbf m|`$, a small transverse component changes $`|\mathbf m|`$ at second order. Its curvature is proportional to $`(v^\alpha-v^\beta)/m`$, with the factor fixed here by the paper's kernel normalization. At $m=0$, use the derivative in the formula above. Dividing numerically by an almost zero $m$ would magnify roundoff.
 
-In the loop, one contribution to $k_{ia,ia}$ is $w_g W_g\eta_{ia}(g)^2$. In the tensor expression each pair of labels can differ, so the final two factors are $\eta_{pq}(g)\eta_{rs}(g)$. This matters for off-diagonal response couplings.
+In the loop, one contribution to $`k_{ia,ia}`$ is $`w_g W_g\eta_{ia}(g)^2`$. In the tensor expression each pair of labels can differ, so the final two factors are $`\eta_{pq}(g)\eta_{rs}(g)`$. This matters for off-diagonal response couplings.
 
-**Going from LDA to GGA.** The transition-density feature vector becomes $(\eta,\partial_x\eta,\partial_y\eta,\partial_z\eta)$, with $\nabla(\phi_p\phi_q)=\phi_q\nabla\phi_p+\phi_p\nabla\phi_q$. The contribution of grid point $g$ becomes
+**Going from LDA to GGA.** The transition-density feature vector becomes $`(\eta,\partial_x\eta,\partial_y\eta,\partial_z\eta)`$, with $`\nabla(\phi_p\phi_q)=\phi_q\nabla\phi_p+\phi_p\nabla\phi_q`$. The contribution of grid point $g$ becomes
 
 ```math
 w_g \sum_{xy}\eta^x_{pq}(g) W^{xy}_{g}\eta^y_{rs}(g).
@@ -282,7 +282,7 @@ c_{\mathrm{HF}}(pq|rs)\longrightarrow c_{\mathrm{HF}}(pq|rs)-k_{ps,rq},
 \tag{3}
 ```
 
-Compare the index lists. The output uses $p,q,r,s$, while its correction reads $p,s,r,q$, so swap axes 1 and 3 in Python. Use this replacement for exact exchange. In the response term $-c_{\mathrm{HF}}(ij|ab)$, the leading minus sign turns the correction into $+k_{ia,jb}$.
+Compare the index lists. The output uses $p,q,r,s$, while its correction reads $p,s,r,q$, so swap axes 1 and 3 in Python. Use this replacement for exact exchange. In the response term $`-c_{\mathrm{HF}}(ij|ab)`$, the leading minus sign turns the correction into $`+k_{ia,jb}`$.
 
 The first check uses a tensor containing distinct integers, so a wrong permutation cannot hide behind a symmetry of the molecular integrals. The second check uses the PySCF arrays to verify the exchange sign.
 
@@ -306,7 +306,7 @@ Eq. (3): index permutation and negative-exchange sign verified.
 
 ### Under the hood — Why the Coulomb and exchange arrays have different indices
 
-For the response element indexed by the transitions $i\to a$ and $j\to b$, the Hartree term couples the two transition densities and therefore uses $(ia|jb)$. The exact-exchange term uses $(ij|ab)$. Those are different entries of the same `eri` array. Applying the rule in Eq. (3) to the latter gives
+For the response element indexed by the transitions $`i\to a`$ and $`j\to b`$, the Hartree term couples the two transition densities and therefore uses $(ia|jb)$. The exact-exchange term uses $(ij|ab)$. Those are different entries of the same `eri` array. Applying the rule in Eq. (3) to the latter gives
 ```math
 -c_{\rm HF}(ij|ab)
 \;\longmapsto\;
@@ -335,9 +335,9 @@ Exchange contraction order (i,j,b,a) selects kernel indices (i,a,b,j).
 
 ## Build the determinant basis and the fermion operators
 
-A determinant is a list of occupied spin orbitals. Encode that list as a bit mask, with bit $2p$ for $p\alpha$ and bit $2p+1$ for $p\beta$. Four orbitals, four electrons, and $M_S=0$ mean two alpha and two beta electrons, so there are $\binom42^2=36$ determinants. The $M_S=+1$ reference bit mask is built separately by doubly occupying $i$ and putting one alpha electron in each SOMO.
+A determinant is a list of occupied spin orbitals. Encode that list as a bit mask, with bit $2p$ for $`p\alpha`$ and bit $2p+1$ for $`p\beta`$. Four orbitals, four electrons, and $`M_S=0`$ mean two alpha and two beta electrons, so there are $`\binom42^2=36`$ determinants. The $`M_S=+1`$ reference bit mask is built separately by doubly occupying $i$ and putting one alpha electron in each SOMO.
 
-An operator string acts from right to left. Its sign at bit $u$ is $(-1)$ to the power of the number of occupied bits **below** $u$. The result becomes a matrix entry with the destination determinant as the row and the input determinant as the column. To check one example, remove $i\alpha$ and then insert $a\alpha$ in the test determinant below. Count the occupied bits below each operation to predict the phase.
+An operator string acts from right to left. Its sign at bit $u$ is $(-1)$ to the power of the number of occupied bits **below** $u$. The result becomes a matrix entry with the destination determinant as the row and the input determinant as the column. To check one example, remove $`i\alpha`$ and then insert $`a\alpha`$ in the test determinant below. Count the occupied bits below each operation to predict the phase.
 
 ```python
 def mask(occupied):
@@ -440,9 +440,9 @@ First 3 M_S=0 determinants: [[0, 1, 2, 3], [0, 1, 3, 4], [1, 2, 3, 4]]
 Chosen alpha transfer has fermion phase -1.
 ```
 
-### Select occupation patterns and diagonalize $\hat S^2$
+### Select occupation patterns and diagonalize $`\hat S^2`$
 
-In the paper, $P=OO\oplus CO\oplus OV$ and $Q$ is the completed CV space.
+In the paper, $`P=OO\oplus CO\oplus OV`$ and $Q$ is the completed CV space.
 
 - $OO$ leaves $i$ doubly occupied, $a$ empty, and two electrons distributed over the SOMOs.
 - $CO$ leaves $i$ singly occupied and doubly occupies one SOMO.
@@ -525,9 +525,9 @@ Example four-open-shell singlet CSF:
 
 ### Under the hood — Why two single flips do not complete four open shells
 
-With all four active orbitals singly occupied and $M_S=0$, there are six ways to choose which two carry alpha spins. A CV spin flip on the high-spin reference produces the spin pattern $(\beta,\alpha,\alpha,\beta)$ in orbital order $(i,O_1,O_2,a)$. The complementary reference produces $(\alpha,\beta,\beta,\alpha)$. These are two of the six.
+With all four active orbitals singly occupied and $`M_S=0`$, there are six ways to choose which two carry alpha spins. A CV spin flip on the high-spin reference produces the spin pattern $`(\beta,\alpha,\alpha,\beta)`$ in orbital order $`(i,O_1,O_2,a)`$. The complementary reference produces $`(\alpha,\beta,\beta,\alpha)`$. These are two of the six.
 
-Diagonalizing $\hat S^2$ in the six-dimensional space gives **two singlets, three triplets, and one quintet** at $M_S=0$. A spin-adapted state within the full space is a vector. Its weight in a total-spin sector is $\|U_S^\mathsf{T}x\|^2$, where the columns of $U_S$ span that sector.
+Diagonalizing $`\hat S^2`$ in the six-dimensional space gives **two singlets, three triplets, and one quintet** at $`M_S=0`$. A spin-adapted state within the full space is a vector. Its weight in a total-spin sector is $`\|U_S^\mathsf{T}x\|^2`$, where the columns of $`U_S`$ span that sector.
 
 The calculation below gives the actual weights of the two combinations accessible from the original spin flips. This illustrates the contamination the paper sets out to remove. The completed $Q$ also includes the two occupation patterns in which one SOMO is doubly occupied. The two remaining unpaired electrons in each pattern contribute one additional singlet and one additional triplet.
 
@@ -573,9 +573,9 @@ a^\dagger_{p\sigma}\boldsymbol{\sigma}_{\sigma\tau}a_{q\tau},
 \tag{4}
 ```
 
-Here $\boldsymbol{\sigma}$ is the vector of Pauli matrices and $\Pi_Q$ projects onto the CV space. With $p=q$ and $r=s$, the spin product reduces to a two-spin interaction whose eigenvalues are $-3/4$ for a singlet and $+1/4$ for a triplet. The cell checks this first. With one active closed and one active virtual orbital, the $C$ and $V$ sums each have just one diagonal orbital pair.
+Here $`\boldsymbol{\sigma}`$ is the vector of Pauli matrices and $`\Pi_Q`$ projects onto the CV space. With $p=q$ and $r=s$, the spin product reduces to a two-spin interaction whose eigenvalues are $-3/4$ for a singlet and $+1/4$ for a triplet. The cell checks this first. With one active closed and one active virtual orbital, the $C$ and $V$ sums each have just one diagonal orbital pair.
 
-For the second term, build the CV–SOMO product basis with the correct fermion phases. Repeat the relative SOMO kernel across CV-spin channels and project it into each CSF sector. The first term uses the kernel computed in Eq. (2). For the SOMO term use the following explicit projection. In the two-orbital space label all four flips from the positive triplet by $F_{pq}$. The zero-projection kernel in those coordinates is $k_{pq,rs}$. Let $U$ map the flips with their fermion phases into determinant space, and $P_0=I-S^2/2$ select the SOMO singlets. Embed the singlet part as $P_0 U k U^T P_0$. The three triplet projections must share a scalar. Obtain that scalar by evaluating the normalized sum of the two diagonal flips, then subtract it from the complete space. This gives an explicit spin-scalar construction to audit the reference shift, independent of any numerical parent file.
+For the second term, build the CV–SOMO product basis with the correct fermion phases. Repeat the relative SOMO kernel across CV-spin channels and project it into each CSF sector. The first term uses the kernel computed in Eq. (2). For the SOMO term use the following explicit projection. In the two-orbital space label all four flips from the positive triplet by $`F_{pq}`$. The zero-projection kernel in those coordinates is $`k_{pq,rs}`$. Let $U$ map the flips with their fermion phases into determinant space, and $`P_0=I-S^2/2`$ select the SOMO singlets. Embed the singlet part as $`P_0 U k U^T P_0`$. The three triplet projections must share a scalar. Obtain that scalar by evaluating the normalized sum of the two diagonal flips, then subtract it from the complete space. This gives an explicit spin-scalar construction to audit the reference shift, independent of any numerical parent file.
 
 ```python
 s_dot = spin_dot([mask((0, 3)), mask((1, 2))], 0, 0, 1, 1)
@@ -643,9 +643,9 @@ For two singly occupied orbitals, the operator that swaps their spins is
 ```math
 \hat P_{\rm spin}=\tfrac12 I+2\hat{\mathbf s}_p\cdot\hat{\mathbf s}_q.
 ```
-To see the factors, insert the eigenvalues of $\mathbf s_p\cdot\mathbf s_q$ into the right-hand side. It gives $+1$ for the symmetric triplet and $-1$ for the antisymmetric singlet, exactly the eigenvalues of a swap. The parent exchange interaction between those open shells is proportional to $-c_{\rm HF}K_{pq}\hat P_{\rm spin}$. Rule R1 adds $+k_{pp,qq}\hat P_{\rm spin}$ to it. That has a spin-free piece $k_{pp,qq}/2$ and a spin-dependent piece $2k_{pp,qq}\mathbf s_p\cdot\mathbf s_q$. The parent treatment of the semilocal potential already accounts for the spin-free piece in this block. Eq. (4) adds the spin-dependent piece and lets the general transition operators handle off-diagonal terms.
+To see the factors, insert the eigenvalues of $`\mathbf s_p\cdot\mathbf s_q`$ into the right-hand side. It gives $+1$ for the symmetric triplet and $-1$ for the antisymmetric singlet, exactly the eigenvalues of a swap. The parent exchange interaction between those open shells is proportional to $`-c_{\rm HF}K_{pq}\hat P_{\rm spin}`$. Rule R1 adds $`+k_{pp,qq}\hat P_{\rm spin}`$ to it. That has a spin-free piece $`k_{pp,qq}/2`$ and a spin-dependent piece $`2k_{pp,qq}\mathbf s_p\cdot\mathbf s_q`$. The parent treatment of the semilocal potential already accounts for the spin-free piece in this block. Eq. (4) adds the spin-dependent piece and lets the general transition operators handle off-diagonal terms.
 
-For the second term, $\Delta K_{OO}^{\rm nc}$ is measured relative to the reference triplet's own $\Delta K_{g,g}^T$. The subtraction puts the embedded parent SOMO kernel on the same energy origin. In determinant space, the embedding builds actual product states. In CSF space, the left and right factors of $U$ turn that product-space matrix into matrix elements on the chosen $Q$ states.
+For the second term, $`\Delta K_{OO}^{\rm nc}`$ is measured relative to the reference triplet's own $`\Delta K_{g,g}^T`$. The subtraction puts the embedded parent SOMO kernel on the same energy origin. In determinant space, the embedding builds actual product states. In CSF space, the left and right factors of $U$ turn that product-space matrix into matrix elements on the chosen $Q$ states.
 
 ```python
 spin_swap = np.array([[0., 1.], [1., 0.]])
@@ -681,7 +681,7 @@ f_{\sigma\tau}(\mathbf r,\mathbf r')=
 \eta_{jb}(\mathbf r')\,d\mathbf r\,d\mathbf r'.
 ```
 
-For this one-pair example, set $j=i$ and $b=a$. The exchange and transverse terms act on every CV spin channel. The longitudinal kernel is contracted with the same transition densities as Eq. (2). The combined Coulomb and longitudinal term is multiplied by $P_s$, the projector onto the **singlet of the CV pair**. That pair can be singlet-coupled even when the total state is a triplet. The code projects $P_s$ into each total-spin sector and checks that its eigenvalues are 0 or 1 through the identity $P_s^2=P_s$.
+For this one-pair example, set $j=i$ and $b=a$. The exchange and transverse terms act on every CV spin channel. The longitudinal kernel is contracted with the same transition densities as Eq. (2). The combined Coulomb and longitudinal term is multiplied by $`P_s`$, the projector onto the **singlet of the CV pair**. That pair can be singlet-coupled even when the total state is a triplet. The code projects $`P_s`$ into each total-spin sector and checks that its eigenvalues are 0 or 1 through the identity $`P_s^2=P_s`$.
 
 ```python
 w_cross = fxc[0, 0, 1, 0] + fxc[1, 0, 0, 0]
@@ -707,20 +707,20 @@ Eq. (5): CV-pair singlet ranks in total S=0,1,2: [3, 1, 0]
 
 ### Under the hood — Where the singlet charge term comes from
 
-For a closed-shell excitation, use the two spin-conserving transitions $\alpha\to\alpha$ and $\beta\to\beta$ as a basis. At a spin-symmetric density, the same-spin and cross-spin matrix elements have the form
+For a closed-shell excitation, use the two spin-conserving transitions $`\alpha\to\alpha`$ and $`\beta\to\beta`$ as a basis. At a spin-symmetric density, the same-spin and cross-spin matrix elements have the form
 ```math
 D=\Delta\epsilon-c_{\rm HF}X+J+F_{\alpha\alpha},\qquad
 U=J+F_{\alpha\beta},
 ```
-where $X=(ij|ab)$, $J=(ia|jb)$, and $F_{\sigma\tau}=(ia|f_{\sigma\tau}|jb)$. The orbital gap term is diagonal in orbital-pair labels. Symmetry gives the spin block
+where $X=(ij|ab)$, $J=(ia|jb)$, and $`F_{\sigma\tau}=(ia|f_{\sigma\tau}|jb)`$. The orbital gap term is diagonal in orbital-pair labels. Symmetry gives the spin block
 
 ```math
 \begin{pmatrix}D&U\\U&D\end{pmatrix}.
 ```
 
-The symmetric spin combination has $D+U$, and the antisymmetric one has $D-U$. The Hartree term is therefore $2J$ in the singlet and zero in the triplet. At this spin-symmetric limit, the transverse response is $k=F_{\alpha\alpha}-F_{\alpha\beta}$, while the extra longitudinal contribution is $2F_{\alpha\beta}$.
+The symmetric spin combination has $D+U$, and the antisymmetric one has $D-U$. The Hartree term is therefore $2J$ in the singlet and zero in the triplet. At this spin-symmetric limit, the transverse response is $`k=F_{\alpha\alpha}-F_{\alpha\beta}`$, while the extra longitudinal contribution is $`2F_{\alpha\beta}`$.
 
-This is the reason Eq. (5) is structured as a **spin-independent base plus a charge correction times a singlet projector**. On LiH we can list the individual terms, but the simple closed-shell identity for $D\pm U$ is checked on an independent closed-shell calculation in the next section.
+This is the reason Eq. (5) is structured as a **spin-independent base plus a charge correction times a singlet projector**. On LiH we can list the individual terms, but the simple closed-shell identity for $`D\pm U`$ is checked on an independent closed-shell calculation in the next section.
 
 ```python
 for label, number in (
@@ -749,7 +749,7 @@ Singlet-pair channel: 0.012860243349614612
 \tag{6}
 ```
 
-The parent CV pair interaction already contains $2c_{\mathrm{HF}}(ia|jb)$ on a singlet-coupled pair. Subtract that contribution from $2(ia|jb)$ to get $2(1-c_{\mathrm{HF}})(ia|jb)$. Check that the **parent pair interaction plus the transverse and charge corrections recovers Eq. (5)**. We also run the same algebra with a demonstration $c_{\mathrm{HF}}=0.25$, holding the LDA tensors fixed, to exercise the subtraction.
+The parent CV pair interaction already contains $`2c_{\mathrm{HF}}(ia|jb)`$ on a singlet-coupled pair. Subtract that contribution from $2(ia|jb)$ to get $`2(1-c_{\mathrm{HF}})(ia|jb)`$. Check that the **parent pair interaction plus the transverse and charge corrections recovers Eq. (5)**. We also run the same algebra with a demonstration $`c_{\mathrm{HF}}=0.25`$, holding the LDA tensors fixed, to exercise the subtraction.
 
 ```python
 def charge_increment(P_pair, fraction):
@@ -838,9 +838,9 @@ w_{\mu\nu}&=\begin{cases}
 \tag{7}
 ```
 
-$\mathcal N$ normal-orders with respect to the $M_S=+1$ determinant. For an occupied reference orbital, $\mathcal N(a^\dagger_u a_u)=a^\dagger_u a_u-1$. The helper moves particle–hole creators to the left, records the fermion sign, and drops contractions. We check that convention on the number operator and on a four-operator product of distinct reference occupations.
+$`\mathcal N`$ normal-orders with respect to the $`M_S=+1`$ determinant. For an occupied reference orbital, $`\mathcal N(a^\dagger_u a_u)=a^\dagger_u a_u-1`$. The helper moves particle–hole creators to the left, records the fermion sign, and drops contractions. We check that convention on the number operator and on a four-operator product of distinct reference occupations.
 
-Then add the two ordered spin products for each orbital-index combination. Project with $Q^\mathsf{T}OP$, so the bra comes from $Q$ and the ket from $P$. The $OO$ weight scales the **columns**, because it depends on the ket. The check compares the weighted and unweighted columns.
+Then add the two ordered spin products for each orbital-index combination. Project with $`Q^\mathsf{T}OP`$, so the bra comes from $Q$ and the ket from $P$. The $OO$ weight scales the **columns**, because it depends on the ket. The check compares the weighted and unweighted columns.
 
 ```python
 number_word = ((2*i, True), (2*i, False))
@@ -878,11 +878,11 @@ print("Eq. (7): reference normal ordering, QP shape, and OO column weight verifi
 Eq. (7): reference normal ordering, QP shape, and OO column weight verified.
 ```
 
-### Under the hood — Why the ordering and the $1/\sqrt{2}$ appear in different places
+### Under the hood — Why the ordering and the $`1/\sqrt{2}`$ appear in different places
 
-A spin product is a sum of four-operator fermion strings. In a determinant reference, creating an electron in an empty orbital creates a particle, and annihilating an electron in an occupied orbital creates a hole. Those are both **reference creators** and go to the left during normal ordering. Moving one past a reference annihilator changes the sign. Terms generated as contractions by anticommutation are dropped in the normal-ordered product. For an occupied bit, this is the step from $a^\dagger_u a_u$ to $-a_u a^\dagger_u=a^\dagger_u a_u-1$.
+A spin product is a sum of four-operator fermion strings. In a determinant reference, creating an electron in an empty orbital creates a particle, and annihilating an electron in an occupied orbital creates a hole. Those are both **reference creators** and go to the left during normal ordering. Moving one past a reference annihilator changes the sign. Terms generated as contractions by anticommutation are dropped in the normal-ordered product. For an occupied bit, this is the step from $`a^\dagger_u a_u`$ to $`-a_u a^\dagger_u=a^\dagger_u a_u-1`$.
 
-The $1/\sqrt{2}$ is a response-basis normalization from the inherited formulation. Apply it once, after accumulating the operator and projecting, to an $OO$ column. To see one element end to end, pick a nonzero singlet $OO$ column below and reconstruct that element as a sum of separate orbital-index terms. Each line is one value of $(p,q)$ from $\mathcal F$.
+The $`1/\sqrt{2}`$ is a response-basis normalization from the inherited formulation. Apply it once, after accumulating the operator and projecting, to an $OO$ column. To see one element end to end, pick a nonzero singlet $OO$ column below and reconstruct that element as a sum of separate orbital-index terms. Each line is one value of $(p,q)$ from $`\mathcal F`$.
 
 ```python
 q_csf, p_csf = Q[0][0], P[0][0]
@@ -926,7 +926,7 @@ F^{\mathrm{nc-CV}}_{\mathrm{mix}}&=F_{ia}^\beta+\tfrac12\Sigma_{ia}.
 \tag{8}
 ```
 
-Check the scalar identity for $\Sigma$ by independently integrating the semilocal potentials in PySCF. Build $\hat E_{ai}$ by adding two transfers, one for alpha and one for beta. For each transfer the rightmost operator removes an electron at $i$, then the left operator creates an electron at $a$. The transpose gives $\hat E_{ia}$. The zero column weight outside $OO$ restricts the correction to the required couplings. In the assembly we use the response-matrix form of the correction.
+Check the scalar identity for $`\Sigma`$ by independently integrating the semilocal potentials in PySCF. Build $`\hat E_{ai}`$ by adding two transfers, one for alpha and one for beta. For each transfer the rightmost operator removes an electron at $i$, then the left operator creates an electron at $a$. The transpose gives $`\hat E_{ia}`$. The zero column weight outside $OO$ restricts the correction to the required couplings. In the assembly we use the response-matrix form of the correction.
 
 ```python
 vxc_ao = ni.nr_uks(mol, mf.grids, mf.xc, dm_plus, hermi=1)[2]
@@ -967,7 +967,7 @@ Using the LDA kernel in Eq. (2),
 &=\int\eta_{ia}(\mathbf r)(v^\alpha_{\rm xc}-v^\beta_{\rm xc})(\mathbf r)\,d\mathbf r.
 \end{aligned}
 ```
-The original mixed term uses the beta Fock element. Adding half the *semilocal* spin-potential difference sends $v^\beta_{\rm xc}$ to $(v^\alpha_{\rm xc}+v^\beta_{\rm xc})/2$. The Hartree, one-electron, and exact-exchange parts of the inherited Fock expression keep their original coefficients. This also explains why replacing the full beta Fock matrix by a spin average would be a different operation.
+The original mixed term uses the beta Fock element. Adding half the *semilocal* spin-potential difference sends $`v^\beta_{\rm xc}`$ to $`(v^\alpha_{\rm xc}+v^\beta_{\rm xc})/2`$. The Hartree, one-electron, and exact-exchange parts of the inherited Fock expression keep their original coefficients. This also explains why replacing the full beta Fock matrix by a spin average would be a different operation.
 
 ```python
 magnetization_from_somos = phi[:, o1]**2 + phi[:, o2]**2
@@ -999,7 +999,7 @@ Corrected mixed element: 8.292290465611654e-09
 \tag{9}
 ```
 
-A bar selects the other SOMO. In code this is a dictionary lookup. For a $CO$ row with $O_1$ and a column with $O_2$, the index sign is $-1$ and the kernel entry is $k_{ii,O_1O_2}$. The $OV$ expression uses the complementary labels in the order shown above. Since the loops fill only the CO–CO and OV–OV blocks, the mixed block remains zero. The separate sign for total singlets and triplets is applied in Eq. (10).
+A bar selects the other SOMO. In code this is a dictionary lookup. For a $CO$ row with $`O_1`$ and a column with $`O_2`$, the index sign is $-1$ and the kernel entry is $`k_{ii,O_1O_2}`$. The $OV$ expression uses the complementary labels in the order shown above. Since the loops fill only the CO–CO and OV–OV blocks, the mixed block remains zero. The separate sign for total singlets and triplets is applied in Eq. (10).
 
 This exercise tabulates the correction in the paper's labeled slots. Use a common phase convention for this correction, the CSFs, and all parent blocks in a numerical reproduction.
 
@@ -1028,19 +1028,19 @@ Eq. (9): off-diagonal sign, other-SOMO lookup, and zero cross block verified.
 
 ### Under the hood — Where the opposite singlet and triplet signs come from
 
-If the two reference channels have the same intra-reference response $A$ and inter-reference coupling $C_{\rm pair}$, the combined operator has the form
+If the two reference channels have the same intra-reference response $A$ and inter-reference coupling $`C_{\rm pair}`$, the combined operator has the form
 ```math
 \begin{pmatrix}A&C_{\rm pair}\\C_{\rm pair}&A\end{pmatrix}.
 ```
-Passing to equal and opposite reference combinations gives $A+C_{\rm pair}$ and $A-C_{\rm pair}$, assigned respectively to the triplet and singlet in the paper's convention. Thus adding $\Delta C_{\rm pair}$ changes their separation in opposite directions. This sign is separate from the sign $\varepsilon_{rc}$ inside Eq. (9).
+Passing to equal and opposite reference combinations gives $`A+C_{\rm pair}`$ and $`A-C_{\rm pair}`$, assigned respectively to the triplet and singlet in the paper's convention. Thus adding $`\Delta C_{\rm pair}`$ changes their separation in opposite directions. This sign is separate from the sign $`\varepsilon_{rc}`$ inside Eq. (9).
 
-One way to see the semilocal pairing contribution is to expand the spin energy at fixed total density. If $x=\phi_p^2$ and $y=\phi_q^2$, compare magnetizations $x+y$ and $x-y$. At quadratic order, with magnetization Hessian $\mathcal H_m$,
+One way to see the semilocal pairing contribution is to expand the spin energy at fixed total density. If $`x=\phi_p^2`$ and $`y=\phi_q^2`$, compare magnetizations $x+y$ and $x-y$. At quadratic order, with magnetization Hessian $`\mathcal H_m`$,
 ```math
 \tfrac12\langle x+y,\mathcal H_m(x+y)\rangle
 -\tfrac12\langle x-y,\mathcal H_m(x-y)\rangle
 =2\langle x,\mathcal H_m y\rangle.
 ```
-The self terms cancel and the cross term survives. At the unmagnetized expansion point, $W=2\mathcal H_m$ in the normalization used here. This illustrates why there is a semilocal spin-pairing term even at $c_{\mathrm{HF}}=0$. The paper's inter-reference correction is a second-order approximation to this mechanism.
+The self terms cancel and the cross term survives. At the unmagnetized expansion point, $`W=2\mathcal H_m`$ in the normalization used here. This illustrates why there is a semilocal spin-pairing term even at $`c_{\mathrm{HF}}=0`$. The paper's inter-reference correction is a second-order approximation to this mechanism.
 
 ```python
 A_scalar = F_mo[1,o1,o1]-F_mo[0,i,i]
@@ -1085,7 +1085,7 @@ A^\Gamma_{QP} & A^\Gamma_{QQ}
 A^\Gamma X_n^\Gamma=\omega_n^\Gamma X_n^\Gamma.
 ```
 
-Here $\Gamma$ selects total singlet or triplet. Check the shapes before adding: $PQ$ has $n_P$ rows and $n_Q$ columns, while Eqs. (7) and (8) constructed $QP$ matrices. Transpose those corrections. With one CV pair the transition-density term is $k_{ia,ia}$ times the identity.
+Here $`\Gamma`$ selects total singlet or triplet. Check the shapes before adding: $PQ$ has $`n_P`$ rows and $`n_Q`$ columns, while Eqs. (7) and (8) constructed $QP$ matrices. Transpose those corrections. With one CV pair the transition-density term is $`k_{ia,ia}`$ times the identity.
 
 ### An independent molecular control for the parent slots
 
@@ -1164,14 +1164,14 @@ Eq. (10), total S=1: (10, 10) matrix, block signs and eigenpair verified.
 
 ### Under the hood — Trace the response corrections through one eigenvector
 
-Write an eigenvector as $(x_P,x_Q)$. The matrix equation can be read as two coupled equations:
+Write an eigenvector as $`(x_P,x_Q)`$. The matrix equation can be read as two coupled equations:
 ```math
 A_{PP}x_P+A_{PQ}x_Q=\omega x_P,\qquad
 A_{QP}x_P+A_{QQ}x_Q=\omega x_Q.
 ```
 This makes the roles of the paper's terms visible. Eq. (9) enters $PP$. Eqs. (4)–(6) enter $QQ$. Eqs. (7) and (8) connect the two spaces through $PQ$ and $QP$. An eigenvector can feel a change in a different block when it contains components in both spaces.
 
-For a normalized eigenvector, $\omega=x^\mathsf{T}Ax$. For these real matrices,
+For a normalized eigenvector, $`\omega=x^\mathsf{T}Ax`$. For these real matrices,
 ```math
 \omega=
 x_P^\mathsf{T}A_{PP}x_P+
@@ -1199,7 +1199,7 @@ PP -0.00397318 + QQ +0.00039398 + PQ/QP -0.00078942 = -0.00436863 Eh
 
 ### View the signed corrections by matrix block
 
-The heatmap uses the control triplet from the previous cell. Here we display the **change relative to the parent blocks**. Rows and columns up through $n_P$ belong to $P$ and the rest belong to $Q$. The top-left block shows the spin-pairing change. The bottom-right shows the kernel and charge changes inside the completed CV space. The other two blocks show the transverse and mixed Fock changes, which appear as matching transposes.
+The heatmap uses the control triplet from the previous cell. Here we display the **change relative to the parent blocks**. Rows and columns up through $`n_P`$ belong to $P$ and the rest belong to $Q$. The top-left block shows the spin-pairing change. The bottom-right shows the kernel and charge changes inside the completed CV space. The other two blocks show the transverse and mixed Fock changes, which appear as matching transposes.
 
 The figure cell is optional. The printed maximum in each block gives the same scale information in environments without Matplotlib.
 

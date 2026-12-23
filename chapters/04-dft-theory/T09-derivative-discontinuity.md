@@ -54,7 +54,7 @@ E_g=I-A=E_{N-1}+E_{N+1}-2E_N .
 
 This is a vertical fundamental gap. An optical excitation keeps the particle number of one molecule fixed and involves electron–hole interactions. Its energy does not follow from these three numbers.
 
-For an electron reservoir, define an ensemble of adjacent ground states with mean particle number $N+\delta$. Minimize the energy over nonnegative sector probabilities with fixed sum one and fixed mean count. The possible energy–number pairs form the convex hull. When the adjacent integers are stable vertices of its lower boundary, the minimizing weights on the right are $1-\delta,\delta$. The same argument on the left gives
+For an electron reservoir, define an ensemble of adjacent ground states with mean particle number $`N+\delta`$. Minimize the energy over nonnegative sector probabilities with fixed sum one and fixed mean count. The possible energy–number pairs form the convex hull. When the adjacent integers are stable vertices of its lower boundary, the minimizing weights on the right are $`1-\delta,\delta`$. The same argument on the left gives
 
 ```math
 E(N+\delta)-E_N=
@@ -64,13 +64,13 @@ E(N+\delta)-E_N=
 \end{cases}
 ```
 
-Hence $\mu^-=-I$ and $\mu^+=-A$. Their difference is positive when $I\gt A$. A negative affinity can signal that an added electron is unbound. A finite Gaussian basis artificially confines it, so one must check the charged state independently before interpreting a molecular result.
+Hence $`\mu^-=-I`$ and $`\mu^+=-A`$. Their difference is positive when $`I\gt A`$. A negative affinity can signal that an added electron is unbound. A finite Gaussian basis artificially confines it, so one must check the charged state independently before interpreting a molecular result.
 
 ## 2 · Separate the orbital gap and the potential step
 
-For a stationary Kohn–Sham energy depending differentiably on an orbital occupation $f_i$, the first-order orbital relaxation term vanishes under orthonormal variations. At fixed orbitals $\partial P/\partial f_i=c_i c_i^\dagger$, so $\partial E/\partial f_i=c_i^\dagger F c_i=\epsilon_i$. Apply this on each side of the integer.
+For a stationary Kohn–Sham energy depending differentiably on an orbital occupation $`f_i`$, the first-order orbital relaxation term vanishes under orthonormal variations. At fixed orbitals $`\partial P/\partial f_i=c_i c_i^\dagger`$, so $`\partial E/\partial f_i=c_i^\dagger F c_i=\epsilon_i`$. Apply this on each side of the integer.
 
-On removal from the exact ground state the occupied frontier level has $\epsilon_H^-=-I$ in the usual energy convention. On addition the newly occupied level has $\epsilon_L^+=-A$. In ordinary multiplicative KS theory, with a common reference and limits admitting a constant shift over the system, $\epsilon_L^+=\epsilon_L^-+\Delta_{xc}$. Subtraction yields
+On removal from the exact ground state the occupied frontier level has $`\epsilon_H^-=-I`$ in the usual energy convention. On addition the newly occupied level has $`\epsilon_L^+=-A`$. In ordinary multiplicative KS theory, with a common reference and limits admitting a constant shift over the system, $`\epsilon_L^+=\epsilon_L^-+\Delta_{xc}`$. Subtraction yields
 
 ```math
 E_g=(\epsilon_L^--\epsilon_H^-)+\Delta_{xc}.
@@ -98,7 +98,7 @@ def piecewise(delta,energies):
 
 ## 3 · Solve three charge sectors of H₂ by hand
 
-Use the orthogonalized two-site space of T07. Keep the whole H₂ one-body matrix $h$ fixed, including its hopping. Local site potentials act on the diagonal. The Coulomb operator retains every transformed integral. The site noninteracting reference has the same hopping and a zero site difference by symmetry. Its eigenvalue gap is $2|h_{LR}|$.
+Use the orthogonalized two-site space of T07. Keep the whole H₂ one-body matrix $h$ fixed, including its hopping. Local site potentials act on the diagonal. The Coulomb operator retains every transformed integral. The site noninteracting reference has the same hopping and a zero site difference by symmetry. Its eigenvalue gap is $`2|h_{LR}|`$.
 
 For one electron take the lowest eigenvalue of $h$. For two electrons use the alpha–beta product matrix from T03. For three electrons choose two alpha and one beta. The alpha pair fills both orbitals, so its energy is the constant
 
@@ -150,7 +150,7 @@ R   I, A, fundamental gap, site KS gap, step / Eh
 
 ## 4 · Recover the shift as two independent constants
 
-Each adjacent ensemble shares equal left and right populations by symmetry. With fixed hopping the site difference stays zero. A common constant on the two sites is the remaining freedom. Choose it separately to reproduce each slope at the frontier. The left branch adds $c^-=-I-\epsilon_g^0$ and the right branch adds $c^+=-A-\epsilon_u^0$. The difference is the step of the **site model**. A continuous choice of Hartree potential contributes no jump.
+Each adjacent ensemble shares equal left and right populations by symmetry. With fixed hopping the site difference stays zero. A common constant on the two sites is the remaining freedom. Choose it separately to reproduce each slope at the frontier. The left branch adds $`c^-=-I-\epsilon_g^0`$ and the right branch adds $`c^+=-A-\epsilon_u^0`$. The difference is the step of the **site model**. A continuous choice of Hartree potential contributes no jump.
 
 At large $R$ hopping tends to zero. A half-filled noninteracting pair then has a vanishing gap even though adding an electron to a neutral pair of sites costs local repulsion. The missing contribution can be read off as the difference of the two constants.
 
@@ -234,7 +234,7 @@ grid change in ΔSCF gap / eV 0.00013261237890482136
 
 A smooth semilocal approximation has no explicit constant jump of this kind. Its energy between integers can be curved. Thus the PBE gap from three separate calculations minus its neutral orbital gap is a **discrepancy**. It cannot determine the exact discontinuity.
 
-Test this directly without subtracting two large total energies. Change one occupation in the frozen neutral orbitals by $d$. With $B=c_i c_i^T$, the spin-summed density change is $dB$. The linear one-body and Hartree contribution is $d\,\mathrm{Tr}[B(h+J)]$, and the quadratic Hartree term is $d^2\mathrm{Tr}[B J[B]]/2$. Add the numerical XC change from polarized PBE. Take beta out on the left and put alpha in on the right. At infinitesimal occupation change the frozen orbital slope agrees with the corresponding neutral eigenvalue.
+Test this directly without subtracting two large total energies. Change one occupation in the frozen neutral orbitals by $d$. With $`B=c_i c_i^T`$, the spin-summed density change is $dB$. The linear one-body and Hartree contribution is $`d\,\mathrm{Tr}[B(h+J)]`$, and the quadratic Hartree term is $`d^2\mathrm{Tr}[B J[B]]/2`$. Add the numerical XC change from polarized PBE. Take beta out on the left and put alpha in on the right. At infinitesimal occupation change the frozen orbital slope agrees with the corresponding neutral eigenvalue.
 
 ```python
 P = mf.make_rdm1()
@@ -272,7 +272,7 @@ np.testing.assert_allclose(slopes,frontier,atol=8e-5,rtol=0)
 
 At 4 bohr the H₂ site gap from integer energies is about 0.71123 hartree. Only 0.08941 comes from hopping in the auxiliary problem. The required common shift changes by about 0.62182 hartree. The projected Hamiltonian and the site potential convention specify exactly what this number means.
 
-For F₂ on the finer grid the three PBE energies give $I\approx15.4034$ eV and $A\approx0.6708$ eV. Their difference is about 14.7327 eV, against a neutral orbital gap of 3.5358 eV. Refining the grid changes the integer gap by roughly 0.00013 eV in the saved calculation. The roughly 11.20 eV discrepancy persists. The frozen slopes nevertheless approach the PBE levels as the step decreases. Both observations are consistent with local derivatives that differ from the full integer chords.
+For F₂ on the finer grid the three PBE energies give $`I\approx15.4034`$ eV and $`A\approx0.6708`$ eV. Their difference is about 14.7327 eV, against a neutral orbital gap of 3.5358 eV. Refining the grid changes the integer gap by roughly 0.00013 eV in the saved calculation. The roughly 11.20 eV discrepancy persists. The frozen slopes nevertheless approach the PBE levels as the step decreases. Both observations are consistent with local derivatives that differ from the full integer chords.
 
 ## 7 · Compare the slopes interactively
 
@@ -313,7 +313,7 @@ display(widgets.interactive(gap_view,
 
 ## 8 · Audit the comparison
 
-**Reverse the sign of $A$.** An anion lower than the neutral has positive affinity. Treating $E_{N+1}-E_N$ as $A$ would increase the computed gap by $2A$. Check the direction of the right-hand slope on the plot.
+**Reverse the sign of $A$.** An anion lower than the neutral has positive affinity. Treating $`E_{N+1}-E_N`$ as $A$ would increase the computed gap by $2A$. Check the direction of the right-hand slope on the plot.
 
 **Can the F₂ discrepancy be used as a transferable shift?** Changing the functional changes the orbitals, charged-state relaxation and curvature. Even at fixed functional a different geometry or spin state changes the discrepancy. T10 isolates curvature using fractional occupations.
 

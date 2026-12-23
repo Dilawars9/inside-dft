@@ -6,7 +6,7 @@
 
 **A molecule has one electron. Can its energy distribution stay fixed while the probability of finding it on the right changes with time?** We will predict that probability analytically in a two-state model and integrate a three-dimensional molecular wavefunction to check it.
 
-Start with M02's complex numbers and M08's volume element. We use atomic units, so $\hbar=m_e=e=1$. The hydrogen atom is an exact normalization check. The molecular calculation uses fixed nuclei, a finite Gaussian basis and an explicitly prepared superposition. All lengths are in bohr.
+Start with M02's complex numbers and M08's volume element. We use atomic units, so $`\hbar=m_e=e=1`$. The hydrogen atom is an exact normalization check. The molecular calculation uses fixed nuclei, a finite Gaussian basis and an explicitly prepared superposition. All lengths are in bohr.
 
 **Run the experiment.** Use Runtime → Run all on a fresh Colab CPU or the [local setup](https://github.com/Dilawars9/inside-dft#run-locally). No repository checkout is needed in Colab. The printed numbers and static plots are saved. Run the control cell to move the slider.
 
@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · From an amplitude to a probability
 
-Imagine preparing the same one-electron state many times and recording where a position detector clicks. The wavefunction $\psi(\mathbf r,t)$ is a complex amplitude. The Born rule assigns a probability to a **region** $\Omega$.
+Imagine preparing the same one-electron state many times and recording where a position detector clicks. The wavefunction $`\psi(\mathbf r,t)`$ is a complex amplitude. The Born rule assigns a probability to a **region** $`\Omega`$.
 
 ```math
 P(\Omega,t)=\int_\Omega \psi^*(\mathbf r,t)\psi(\mathbf r,t)\,d^3r,
@@ -54,7 +54,7 @@ P(\Omega,t)=\int_\Omega \psi^*(\mathbf r,t)\psi(\mathbf r,t)\,d^3r,
 
 We suppress a fixed normalized spin factor. For this one electron the probability density also equals the electron number density. In an $N$-electron problem the normalized many-electron probability lives on configuration space. The ordinary electron density integrates to $N$. This distinction matters when a later chapter uses a doubly occupied spatial orbital.
 
-Probability is dimensionless, so $\psi$ has units of length to the power $-3/2$. The density at a point can exceed one in a sufficiently small unit of volume. A finite position probability requires an integral. Given a trial amplitude $f$ of finite nonzero norm, write $\psi=A f$. Substituting above gives $|A|^2\int|f|^2=1$. The magnitude is fixed and its common phase is arbitrary.
+Probability is dimensionless, so $`\psi`$ has units of length to the power $-3/2$. The density at a point can exceed one in a sufficiently small unit of volume. A finite position probability requires an integral. Given a trial amplitude $f$ of finite nonzero norm, write $`\psi=A f`$. Substituting above gives $`|A|^2\int|f|^2=1`$. The magnitude is fixed and its common phase is arbitrary.
 
 ## 2 · Predict a detector count for atomic hydrogen
 
@@ -68,7 +68,7 @@ P(r\le b)&=4\int_0^b r^2e^{-2r}\,dr
 \end{aligned}
 ```
 
-Choose $A=1/\sqrt\pi$. Check the antiderivative by differentiating the final expression. It returns the shell distribution $4b^2e^{-2b}$. The peak of that distribution is at one bohr. It need not split the probability into equal halves.
+Choose $`A=1/\sqrt\pi`$. Check the antiderivative by differentiating the final expression. It returns the shell distribution $4b^2e^{-2b}$. The peak of that distribution is at one bohr. It need not split the probability into equal halves.
 
 ```python
 from scipy.integrate import quad
@@ -116,7 +116,7 @@ shots, empirical spread, predicted spread 10000 0.004603717104077422 0.004677450
 
 ## 3 · Prepare two states of H₂⁺
 
-Put protons at $z=-1$ and $+1$. Charge +1 leaves one electron. The stationary equation in an atomic orbital basis is $hC=SC\epsilon$, derived in M07. The nuclear repulsion adds the same $1/R$ to both energies and cancels from their difference. Solve in cc-pVDZ. Verify even and odd parity numerically before using symmetry.
+Put protons at $z=-1$ and $+1$. Charge +1 leaves one electron. The stationary equation in an atomic orbital basis is $`hC=SC\epsilon`$, derived in M07. The nuclear repulsion adds the same $1/R$ to both energies and cancels from their difference. Solve in cc-pVDZ. Verify even and odd parity numerically before using symmetry.
 
 An eigenvector may come back with either sign. Choose the two functions positive at the right proton so a positive sum will enhance density on that side. This fixes a reproducible convention for the relative phase.
 
@@ -149,9 +149,9 @@ gap / Eh 0.43567259439585904 period / atomic time units 14.421805245501819
 
 ## 4 · Solve the time dependence
 
-Insert $\psi(\mathbf r,t)=g(\mathbf r)a(t)+u(\mathbf r)b(t)$ into $i\partial_t\psi=\hat h\psi$. Multiply by $g^*$ and integrate. Orthogonality removes the $u$ term and gives $i\dot a=\epsilon_g a$. The second equation has the same form with $\epsilon_u$. Each solution has a constant magnitude and a rotating phase.
+Insert $`\psi(\mathbf r,t)=g(\mathbf r)a(t)+u(\mathbf r)b(t)`$ into $`i\partial_t\psi=\hat h\psi`$. Multiply by $`g^*`$ and integrate. Orthogonality removes the $u$ term and gives $`i\dot a=\epsilon_g a`$. The second equation has the same form with $`\epsilon_u`$. Each solution has a constant magnitude and a rotating phase.
 
-Factor out $e^{-i\epsilon_g t}$. It cancels from every position probability. Parameterize the remaining normalized pair by a mixing angle $\theta$ and an initial phase $\phi_0$.
+Factor out $`e^{-i\epsilon_g t}`$. It cancels from every position probability. Parameterize the remaining normalized pair by a mixing angle $`\theta`$ and an initial phase $`\phi_0`$.
 
 ```math
 \psi\sim\cos(\theta/2)g+
@@ -159,14 +159,14 @@ e^{i(\phi_0-\Delta E t)}\sin(\theta/2)u,\qquad
 \Delta E=\epsilon_u-\epsilon_g.
 ```
 
-For real $g,u$, multiplying by the complex conjugate gives a term $\sin\theta\cos(\phi_0-\Delta E t)gu$. It integrates to zero over all space because $g u$ is odd. It survives on either side of the midpoint plane. The two separate squared terms each put half their mass on the right. Thus
+For real $g,u$, multiplying by the complex conjugate gives a term $`\sin\theta\cos(\phi_0-\Delta E t)gu`$. It integrates to zero over all space because $g u$ is odd. It survives on either side of the midpoint plane. The two separate squared terms each put half their mass on the right. Thus
 
 ```math
 P_R(t)=\frac12+I_R\sin\theta\cos(\phi_0-\Delta E t),
 \quad I_R=\int_{z>0}g(\mathbf r)u(\mathbf r)\,d^3r.
 ```
 
-Cauchy–Schwarz on that half-space gives $|I_R|\le1/2$. This guarantees a probability between zero and one. The energy expectation $\epsilon_g\cos^2(\theta/2)+\epsilon_u\sin^2(\theta/2)$ is independent of time.
+Cauchy–Schwarz on that half-space gives $`|I_R|\le1/2`$. This guarantees a probability between zero and one. The energy expectation $`\epsilon_g\cos^2(\theta/2)+\epsilon_u\sin^2(\theta/2)`$ is independent of time.
 
 ```python
 def two_state(theta, phase):
@@ -191,9 +191,9 @@ time / period and energy probabilities
 
 ## 5 · Build a half-space detector by quadrature
 
-The two selected states have axial symmetry. Verify that assumption away from the bond before replacing the azimuthal integral by $2\pi$. Let $s=\sqrt{x^2+y^2}$. A cylindrical volume element is $s\,ds\,d\varphi\,dz$. On a finite cylinder use a product of two Gauss–Legendre rules. Map a node $x$ from $[-1,1]$ to $L(x+1)/2$ and multiply its weight by $L/2$.
+The two selected states have axial symmetry. Verify that assumption away from the bond before replacing the azimuthal integral by $`2\pi`$. Let $`s=\sqrt{x^2+y^2}`$. A cylindrical volume element is $`s\,ds\,d\varphi\,dz`$. On a finite cylinder use a product of two Gauss–Legendre rules. Map a node $x$ from $[-1,1]$ to $L(x+1)/2$ and multiply its weight by $L/2$.
 
-For columns of sampled states $F_{gi}$ and weights $w_g$, form $M_R=F^\dagger\mathrm{diag}(w)F$. Its diagonal entries are half-space probabilities of the separate states. Its off-diagonal entry is $I_R$. Increase both the integration range and the number of points to check the omitted tails.
+For columns of sampled states $`F_{gi}`$ and weights $`w_g`$, form $`M_R=F^\dagger\mathrm{diag}(w)F`$. Its diagonal entries are half-space probabilities of the separate states. Its off-diagonal entry is $`I_R`$. Increase both the integration range and the number of points to check the omitted tails.
 
 ```python
 np.testing.assert_allclose(modes([[.5,0,.7]]),modes([[0,.5,.7]]),atol=1e-11)
@@ -274,7 +274,7 @@ display(widgets.interactive(wave_view,
 
 **What happens after a quarter period?** The interference term vanishes. Position probabilities then match the mixture everywhere, but the coherent state subsequently moves to the opposite side. The mixture of stationary states remains unchanged.
 
-**Reverse the odd orbital's sign.** To preserve the prepared state, change its coefficient's sign too. Both the off-diagonal detector element and the product of amplitudes change sign. Their contribution to $P_R$ survives. Flipping only the orbital while keeping equal positive coefficients prepares the opposite packet.
+**Reverse the odd orbital's sign.** To preserve the prepared state, change its coefficient's sign too. Both the off-diagonal detector element and the product of amplitudes change sign. Their contribution to $`P_R`$ survives. Flipping only the orbital while keeping equal positive coefficients prepares the opposite packet.
 
 **Scope.** A stationary ground state does not start oscillating on its own. The initial preparation contains two energies. Nuclear motion, preparation by an actual pulse and coupling to other states are outside this calculation.
 

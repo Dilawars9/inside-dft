@@ -51,21 +51,21 @@ PySCF 2.15.0   NumPy 2.0.2
 
 ## 1 · The energy determines the operator
 
-For real spin orbitals with spatial parts expanded in AOs, let $D_s=C_{s,o} C_{s,o}^T$ for $s=\alpha,\beta$ and $D=D_\alpha+D_\beta$. Each occupied spin orbital has occupation one. The expectation of the Hamiltonian in a determinant is
+For real spin orbitals with spatial parts expanded in AOs, let $`D_s=C_{s,o} C_{s,o}^T`$ for $`s=\alpha,\beta`$ and $`D=D_\alpha+D_\beta`$. Each occupied spin orbital has occupation one. The expectation of the Hamiltonian in a determinant is
 
 ```math
 E=\mathrm{Tr}(Dh)+\tfrac12\mathrm{Tr}(D J[D])
 -\tfrac12\sum_s\mathrm{Tr}(D_s K[D_s])+E_{\rm nuc}.
 ```
 
-Coulomb couples the total density. Exchange requires matching spin. In chemists' index order $J_{\mu\nu}=\sum_{kl}(\mu\nu|kl)D_{kl}$ and $K_{\mu\nu}=\sum_{kl}(\mu k|\nu l)D_{kl}$. Both maps are linear. Permutation symmetry gives $\mathrm{Tr}(A J[B])=\mathrm{Tr}(B J[A])$ and the same identity for $K$. Thus the two terms in the product rule for each quadratic contribution are equal.
+Coulomb couples the total density. Exchange requires matching spin. In chemists' index order $`J_{\mu\nu}=\sum_{kl}(\mu\nu|kl)D_{kl}`$ and $`K_{\mu\nu}=\sum_{kl}(\mu k|\nu l)D_{kl}`$. Both maps are linear. Permutation symmetry gives $`\mathrm{Tr}(A J[B])=\mathrm{Tr}(B J[A])`$ and the same identity for $K$. Thus the two terms in the product rule for each quadratic contribution are equal.
 
 ```math
 \delta E=\sum_s\mathrm{Tr}(F_s\,\delta D_s),\qquad
 F_s=h+J[D]-K[D_s].
 ```
 
-If alpha and beta share the same occupied orbitals, $D_s=D/2$ and $F=h+J[D]-K[D]/2$. The half follows from storing both spins in $D$. We will store two blocks even for a closed shell.
+If alpha and beta share the same occupied orbitals, $`D_s=D/2`$ and $F=h+J[D]-K[D]/2$. The half follows from storing both spins in $D$. We will store two blocks even for a closed shell.
 
 ```python
 water = 'O 0 0 0; H 0 -.757 .587; H 0 .757 .587'
@@ -103,13 +103,13 @@ Water electrons by spin (5, 5)   AO dimension 24
 
 ## 2 · Stationarity under orbital rotations
 
-Impose $C_{s,o}^T S C_{s,o}=I$ with a matrix of multipliers. The variation of the density is $\delta C_o C_o^T+C_o\delta C_o^T$. Substituting into the energy gives the coefficient gradient $2F_s C_{s,o}$ before constraints. Subtract the constraint gradient $2S C_{s,o}\Lambda_s$ and set the result to zero. A rotation inside the occupied subspace diagonalizes $\Lambda_s$ without changing its projector.
+Impose $`C_{s,o}^T S C_{s,o}=I`$ with a matrix of multipliers. The variation of the density is $`\delta C_o C_o^T+C_o\delta C_o^T`$. Substituting into the energy gives the coefficient gradient $`2F_s C_{s,o}`$ before constraints. Subtract the constraint gradient $`2S C_{s,o}\Lambda_s`$ and set the result to zero. A rotation inside the occupied subspace diagonalizes $`\Lambda_s`$ without changing its projector.
 
 ```math
 F_s C_{s,o}=S C_{s,o}\varepsilon_{s,o},\qquad C_{s,v}^T F_s C_{s,o}=0 .
 ```
 
-Only occupied–virtual rotations change the determinant to first order. The second equation is the orbital stationarity condition behind Brillouin's theorem. Multiplying by $C_{s,o}^T S$ and subtracting the transpose gives the AO residual $F_sD_sS-SD_sF_s$. Measure it after transformation by $X=S^{-1/2}$ to reduce its dependence on the AO metric.
+Only occupied–virtual rotations change the determinant to first order. The second equation is the orbital stationarity condition behind Brillouin's theorem. Multiplying by $`C_{s,o}^T S`$ and subtracting the transpose gives the AO residual $`F_sD_sS-SD_sF_s`$. Measure it after transformation by $X=S^{-1/2}$ to reduce its dependence on the AO metric.
 
 ```python
 def fill(data,F):
@@ -143,7 +143,7 @@ Core guess energy (Eh) -68.87389000686495
 Initial residual 4.391626826134218
 ```
 
-**Test the derivative before iterating.** Select the largest occupied–virtual element of the initial alpha Fock matrix in the core eigenbasis. Replace one occupied orbital by $c_i\cos\theta+c_a\sin\theta$. Differentiating the projector gives $c_i c_a^T+c_a c_i^T$ at zero, so the slope is $2F_{ai}$ for one spin. Moving both spins identically would double it.
+**Test the derivative before iterating.** Select the largest occupied–virtual element of the initial alpha Fock matrix in the core eigenbasis. Replace one occupied orbital by $`c_i\cos\theta+c_a\sin\theta`$. Differentiating the projector gives $`c_i c_a^T+c_a c_i^T`$ at zero, so the slope is $`2F_{ai}`$ for one spin. Moving both spins identically would double it.
 
 ```python
 _,C0 = eigh(w.h,w.S)
@@ -166,13 +166,13 @@ Rotation i,a 1 6   numerical and analytical slopes -1.8613363103270328 -1.861336
 
 ## 3 · Why simple iteration can oscillate
 
-Diagonalize $F[D_k]$, fill the lowest states and call the resulting density $G(D_k)$. If an eigenvalue of the linearized map is negative, the corresponding error changes sign. When its magnitude exceeds one, that mode grows.
+Diagonalize $`F[D_k]`$, fill the lowest states and call the resulting density $`G(D_k)`$. If an eigenvalue of the linearized map is negative, the corresponding error changes sign. When its magnitude exceeds one, that mode grows.
 
-Density damping sets $D_{k+1}=(1-\lambda)G(D_k)+\lambda D_k$. An eigenvalue $q$ becomes $(1-\lambda)q+\lambda$. For $q=-1.5$ and $\lambda=0.5$ the new factor is $-0.25$. Positive slow modes can become even slower. Mixed densities preserve electron number but need not be idempotent before convergence.
+Density damping sets $`D_{k+1}=(1-\lambda)G(D_k)+\lambda D_k`$. An eigenvalue $q$ becomes $`(1-\lambda)q+\lambda`$. For $q=-1.5$ and $`\lambda=0.5`$ the new factor is $-0.25$. Positive slow modes can become even slower. Mixed densities preserve electron number but need not be idempotent before convergence.
 
 ### Direct inversion in the iterative subspace
 
-Pulay DIIS approximates the residual of a linear combination of recent Fock matrices by the same linear combination of their residuals. With one flattened residual $r_i$ containing both spin blocks, minimize $\|\sum_i c_i r_i\|^2$ subject to $\sum_i c_i=1$. The constraint prevents the trivial zero vector. Differentiating the quadratic form gives
+Pulay DIIS approximates the residual of a linear combination of recent Fock matrices by the same linear combination of their residuals. With one flattened residual $`r_i`$ containing both spin blocks, minimize $`\|\sum_i c_i r_i\|^2`$ subject to $`\sum_i c_i=1`$. The constraint prevents the trivial zero vector. Differentiating the quadratic form gives
 
 ```math
 \begin{pmatrix}B&-\mathbf1\\-\mathbf1^T&0\end{pmatrix}
@@ -284,14 +284,14 @@ show(fig)
 
 ## 5 · Triplet oxygen and the meaning of spin
 
-Neutral O₂ has 16 electrons. For $M_S=1$ the occupations are nine alpha and seven beta. PySCF uses `spin = N_alpha - N_beta`. Start the manual UHF iteration from a superposition of atomic densities to avoid imposing a poor core orbital ordering. At convergence, for $N_\alpha\ge N_\beta$,
+Neutral O₂ has 16 electrons. For $`M_S=1`$ the occupations are nine alpha and seven beta. PySCF uses `spin = N_alpha - N_beta`. Start the manual UHF iteration from a superposition of atomic densities to avoid imposing a poor core orbital ordering. At convergence, for $`N_\alpha\ge N_\beta`$,
 
 ```math
 \langle S^2\rangle = M_S(M_S+1)+N_\beta-
 \sum_{ij}|\langle\psi_{i\alpha}|\psi_{j\beta}\rangle|^2 .
 ```
 
-The last sum measures occupied subspace overlap. Its AO expression is $\mathrm{Tr}(D_\alpha S D_\beta S)$. All beta orbitals belonging to the occupied alpha span would give exactly the nominal high-spin value two.
+The last sum measures occupied subspace overlap. Its AO expression is $`\mathrm{Tr}(D_\alpha S D_\beta S)`$. All beta orbitals belonging to the occupied alpha span would give exactly the nominal high-spin value two.
 
 ```python
 o = Integrals(molecule('O 0 0 -.60375; O 0 0 .60375',spin=2,basis='6-31g'))
@@ -326,7 +326,7 @@ ROHF constrains the paired electrons to a common spatial orbital set while retai
 
 ## 6 · Deliberately converge an unstable solution
 
-For H₂ take restricted bonding and antibonding orbitals $g,u$. Apply equal and opposite rotations $\phi_\alpha=g\cos\theta+u\sin\theta$ and $\phi_\beta=g\cos\theta-u\sin\theta$. At zero angle the density is restricted. Reversing the angle swaps spins, so the energy is even. The first derivative vanishes by symmetry. A negative second derivative exhibits a downhill direction **outside** the restricted manifold.
+For H₂ take restricted bonding and antibonding orbitals $g,u$. Apply equal and opposite rotations $`\phi_\alpha=g\cos\theta+u\sin\theta`$ and $`\phi_\beta=g\cos\theta-u\sin\theta`$. At zero angle the density is restricted. Reversing the angle swaps spins, so the energy is even. The first derivative vanishes by symmetry. A negative second derivative exhibits a downhill direction **outside** the restricted manifold.
 
 Evaluate a central curvature at two bond lengths, then release the restriction by starting our own solver at a finite angle. The explicit direction is a sufficient test for an instability when the curvature is negative. A positive value along one direction cannot prove full stability.
 

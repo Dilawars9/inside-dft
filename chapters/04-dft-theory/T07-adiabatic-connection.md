@@ -45,14 +45,14 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Differentiate the constrained minimum
 
-In atomic units let $\hat W=\sum_{i\lt j}r_{ij}^{-1}$. For a prescribed density $n$ define
+In atomic units let $`\hat W=\sum_{i\lt j}r_{ij}^{-1}`$. For a prescribed density $n$ define
 
 ```math
 F_\lambda[n]=\min_{\Psi\mapsto n}\langle\Psi|\hat T+\lambda\hat W|\Psi\rangle,\qquad
 F_0=T_s,\quad F_1=F .
 ```
 
-Use ensembles if the minimizing class requires them. Suppose an auxiliary potential $v_\lambda$ produces this density at every coupling. Let $\mathcal E_\lambda$ denote the ground energy **including** that potential. Subtract its contribution before differentiating,
+Use ensembles if the minimizing class requires them. Suppose an auxiliary potential $`v_\lambda`$ produces this density at every coupling. Let $`\mathcal E_\lambda`$ denote the ground energy **including** that potential. Subtract its contribution before differentiating,
 
 ```math
 F_\lambda=\mathcal E_\lambda-\int v_\lambda n,\qquad
@@ -60,11 +60,11 @@ F_\lambda=\mathcal E_\lambda-\int v_\lambda n,\qquad
 =\langle W\rangle_\lambda+\int n\,\partial_\lambda v_\lambda .
 ```
 
-The state derivatives cancel by stationarity and normalization. The potential derivative cancels when computing $F_\lambda'$. The density derivative vanishes by construction. Thus $F_\lambda'=\langle W\rangle_\lambda$ on smooth branches. Equivalently, each admissible state contributes an affine line in $\lambda$ and their lower envelope is concave. At a kink the slopes can differ on the two sides. The integral uses the derivative almost everywhere.
+The state derivatives cancel by stationarity and normalization. The potential derivative cancels when computing $`F_\lambda'`$. The density derivative vanishes by construction. Thus $`F_\lambda'=\langle W\rangle_\lambda`$ on smooth branches. Equivalently, each admissible state contributes an affine line in $`\lambda`$ and their lower envelope is concave. At a kink the slopes can differ on the two sides. The integral uses the derivative almost everywhere.
 
 ## 2 · Connect the hole and the energy
 
-Subtract the classical Hartree energy $E_H[n]$, constant along the path. Integrating the derivative gives
+Subtract the classical Hartree energy $`E_H[n]`$, constant along the path. Integrating the derivative gives
 
 ```math
 \begin{aligned}
@@ -76,15 +76,15 @@ W_\lambda[n]&=\frac12\iint
 \end{aligned}
 ```
 
-For a nondegenerate determinant reference $W_0=E_x$. Consequently $E_c=\int_0^1(\langle W\rangle_\lambda-\langle W\rangle_0)d\lambda$. The Hartree convention cancels in this last difference. The endpoint difference $U_c=\langle W\rangle_1-\langle W\rangle_0$ gives only interaction correlation. The remaining $T_c=E_c-U_c$ measures the kinetic cost of correlation. Concavity implies $U_c\le E_c\le0$ and $T_c\ge0$.
+For a nondegenerate determinant reference $`W_0=E_x`$. Consequently $`E_c=\int_0^1(\langle W\rangle_\lambda-\langle W\rangle_0)d\lambda`$. The Hartree convention cancels in this last difference. The endpoint difference $`U_c=\langle W\rangle_1-\langle W\rangle_0`$ gives only interaction correlation. The remaining $`T_c=E_c-U_c`$ measures the kinetic cost of correlation. Concavity implies $`U_c\le E_c\le0`$ and $`T_c\ge0`$.
 
-An ordinary scan that multiplies the two-electron integrals by $\lambda$ while keeping the external field unchanged generally changes the density. The next experiment quantifies the error.
+An ordinary scan that multiplies the two-electron integrals by $`\lambda`$ while keeping the external field unchanged generally changes the density. The next experiment quantifies the error.
 
 ## 3 · Define a molecular two-site problem precisely
 
-Use H₂ at 2.6 bohr. Symmetrically orthogonalize the two STO-3G orbitals to obtain left and right sites. Retain **all** transformed repulsion integrals, including exchange and pair transfer. The only variable external field couples to the site difference $\hat Q=(\hat n_R-\hat n_L)/2$. At fixed particle number the scalar $q=\langle Q\rangle$ fixes $(n_L,n_R)=(1-q,1+q)$.
+Use H₂ at 2.6 bohr. Symmetrically orthogonalize the two STO-3G orbitals to obtain left and right sites. Retain **all** transformed repulsion integrals, including exchange and pair transfer. The only variable external field couples to the site difference $`\hat Q=(\hat n_R-\hat n_L)/2`$. At fixed particle number the scalar $`q=\langle Q\rangle`$ fixes $`(n_L,n_R)=(1-q,1+q)`$.
 
-Take the fixed one-body operator $K$ to include kinetic energy and the H₂ nuclear attraction. Its off-diagonal element supplies hopping. The constrained functional in this model minimizes $K+\lambda W$ at fixed $q$. Its one-body cost replaces the continuum kinetic cost. A site operator projected back onto real space need not be multiplicative. We therefore denote the model correlation by $E_c^{\rm site}$.
+Take the fixed one-body operator $K$ to include kinetic energy and the H₂ nuclear attraction. Its off-diagonal element supplies hopping. The constrained functional in this model minimizes $`K+\lambda W`$ at fixed $q$. Its one-body cost replaces the continuum kinetic cost. A site operator projected back onto real space need not be multiplicative. We therefore denote the model correlation by $`E_c^{\rm site}`$.
 
 The alpha–beta product basis in T03 has order LL, LR, RL, RR. In that order $Q$ has diagonal $(-1,0,0,1)$. Positive bias favours the left centre. We omit the common nuclear constant from every energy.
 
@@ -131,7 +131,7 @@ bias, E, site occupations 0.12 -1.4098169105970944 [np.float64(1.087698901997598
 
 Choose the target from the fully interacting state with a bias of 0.12 hartree. This deliberately polarizes H₂. A symmetric ground state at zero bias would have one electron on each site for every coupling. A successful inversion there would hardly test the code.
 
-For a trial bias $b$, the lowest eigenvalue $e_\lambda(b)$ gives the bound $e_\lambda(b)-bq_{\rm target}$. Its derivative with respect to bias is $q(b)-q_{\rm target}$. Since a ground energy is concave in the bias, $q(b)$ decreases as bias increases. If the calculated $q$ is too large, move the lower bracket up. Stop on the **density residual**. A narrow bracket alone cannot diagnose a jump across an unreachable target.
+For a trial bias $b$, the lowest eigenvalue $`e_\lambda(b)`$ gives the bound $`e_\lambda(b)-bq_{\rm target}`$. Its derivative with respect to bias is $`q(b)-q_{\rm target}`$. Since a ground energy is concave in the bias, $q(b)$ decreases as bias increases. If the calculated $q$ is too large, move the lower bracket up. Stop on the **density residual**. A narrow bracket alone cannot diagnose a jump across an unreachable target.
 
 ```python
 def constrained_ground(H, Q, target, bracket=(-10.,10.), tol=1e-12):
@@ -178,7 +178,7 @@ np.testing.assert_allclose(constrained(1.,target)[0],external,atol=1e-10)
 
 ## 5 · Integrate the area and verify the endpoint identity
 
-Let $w_\lambda=y_\lambda^TWy_\lambda$. Compute the area of $w_\lambda-w_0$ using Gauss–Legendre nodes. Mapping $x\in[-1,1]$ to $\lambda=(1+x)/2$ divides the weights by two. The independent reference comes from two endpoint solutions,
+Let $`w_\lambda=y_\lambda^TWy_\lambda`$. Compute the area of $`w_\lambda-w_0`$ using Gauss–Legendre nodes. Mapping $`x\in[-1,1]`$ to $`\lambda=(1+x)/2`$ divides the weights by two. The independent reference comes from two endpoint solutions,
 
 ```math
 E_c^{\rm site}=F_1(q)-F_0(q)-w_0,\quad
@@ -220,13 +220,13 @@ Ec, Uc and one-body cost -0.06849126589023402 -0.11998200491809985 0.05149073902
 
 ### Diagnose an endpoint approximation
 
-With a final bias of 0.12 hartree the noninteracting starting bias has to fall to about 0.02593 hartree to maintain $q=-0.08770$. Leaving the field unchanged would instead give $q\approx-0.37733$. The two paths would already start from very different densities.
+With a final bias of 0.12 hartree the noninteracting starting bias has to fall to about 0.02593 hartree to maintain $q=-0.08770$. Leaving the field unchanged would instead give $`q\approx-0.37733`$. The two paths would already start from very different densities.
 
 Using only the final interaction change would give about $-0.11998$ hartree. The area is $-0.06849$ hartree. Adding the independently computed one-body cost of $+0.05149$ hartree reconciles them. A straight line between the endpoint integrands would give about $-0.05999$ hartree. The roughly 0.00850 hartree discrepancy is the area missed by that linear interpolation.
 
 ## 6 · Check what the constraint leaves free
 
-Trace out the other electron to recover the spatial one-particle matrix $D=CC^T+C^TC$ with $C$ the reshaped eigenvector. The site constraint fixes its diagonal. In the orbital basis $L,R$ the real-space density also contains $2D_{LR}\phi_L\phi_R$. Since the orbitals overlap pointwise even though their integral overlap vanishes, changing $D_{LR}$ changes the bond density.
+Trace out the other electron to recover the spatial one-particle matrix $D=CC^T+C^TC$ with $C$ the reshaped eigenvector. The site constraint fixes its diagonal. In the orbital basis $L,R$ the real-space density also contains $`2D_{LR}\phi_L\phi_R`$. Since the orbitals overlap pointwise even though their integral overlap vanishes, changing $`D_{LR}`$ changes the bond density.
 
 ```python
 def one_body(y):

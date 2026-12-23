@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Reorder the variational problem
 
-Group all normalized antisymmetric finite-kinetic-energy states by their densities. Write $\Psi\mapsto n$ for this constraint. The external energy is constant in each group.
+Group all normalized antisymmetric finite-kinetic-energy states by their densities. Write $`\Psi\mapsto n`$ for this constraint. The external energy is constant in each group.
 
 ```math
 \begin{aligned}
@@ -54,9 +54,9 @@ E[v]&=\inf_n\left\{F_{\rm LL}[n]+\int vn\right\}.
 \end{aligned}
 ```
 
-The outer domain includes densities obtainable from admissible states, whether or not some local potential has them as ground densities. These are the distinct notions of $N$-representability and ground-state $v$-representability. Empty groups cost $+\infty$. In the usual continuum setting a nonnegative density with integral $N$ and $\sqrt n$ of finite Sobolev $H^1$ norm belongs to the ordinary finite-kinetic-energy domain. A fixed finite basis imposes additional shape constraints.
+The outer domain includes densities obtainable from admissible states, whether or not some local potential has them as ground densities. These are the distinct notions of $N$-representability and ground-state $v$-representability. Empty groups cost $`+\infty`$. In the usual continuum setting a nonnegative density with integral $N$ and $`\sqrt n`$ of finite Sobolev $H^1$ norm belongs to the ordinary finite-kinetic-energy domain. A fixed finite basis imposes additional shape constraints.
 
-Allowing statistical mixtures $\Gamma$ produces the ensemble search over positive unit-trace density operators. Mixing two feasible ensembles mixes both their densities and internal energies linearly, so the ensemble minimum is convex. A complementary construction is
+Allowing statistical mixtures $`\Gamma`$ produces the ensemble search over positive unit-trace density operators. Mixing two feasible ensembles mixes both their densities and internal energies linearly, so the ensemble minimum is convex. A complementary construction is
 
 ```math
 F_{\rm Lieb}[n]=\sup_v\left\{E[v]-\int vn\right\}.
@@ -66,7 +66,7 @@ Each term is a lower bound to any feasible internal energy by the variational pr
 
 ## 2 · Construct all three singlet configurations
 
-Let $a,b$ be normalized hydrogen AOs with positive overlap $s$. Form $g=(a+b)/\sqrt{2(1+s)}$ and $u=(a-b)/\sqrt{2(1-s)}$. The singlet spin function is antisymmetric. Its spatial partner is symmetric, so an orthonormal basis is
+Let $a,b$ be normalized hydrogen AOs with positive overlap $s$. Form $`g=(a+b)/\sqrt{2(1+s)}`$ and $`u=(a-b)/\sqrt{2(1-s)}`$. The singlet spin function is antisymmetric. Its spatial partner is symmetric, so an orthonormal basis is
 
 ```math
 |G\rangle=g(1)g(2),\qquad
@@ -74,7 +74,7 @@ Let $a,b$ be normalized hydrogen AOs with positive overlap $s$. Form $g=(a+b)/\s
 |O\rangle=[g(1)u(2)+u(1)g(2)]/\sqrt2 .
 ```
 
-The first two are even under simultaneous inversion and the last is odd. Split off nuclear attraction $v$ entirely when computing the internal matrix. Write $t_{ij}$ for kinetic integrals and $(ij|kl)$ for chemists' repulsion integrals.
+The first two are even under simultaneous inversion and the last is odd. Split off nuclear attraction $v$ entirely when computing the internal matrix. Write $`t_{ij}`$ for kinetic integrals and $(ij|kl)$ for chemists' repulsion integrals.
 
 ```math
 \begin{aligned}
@@ -129,13 +129,13 @@ n_p(\mathbf r)=2(1-p)g^2(\mathbf r)+2p\,u^2(\mathbf r),\qquad 0\le p\le1.
 
 Here $p$ is half the $u$ occupation. The squares have different values at the midpoint where $u$ vanishes. Thus the full density fixes $p$, even though the two orbitals are both normalized. The parity-odd $gu$ term vanishes for an inversion-even density.
 
-For any phase $\theta$ the pure state $\sqrt{1-p}|G\rangle+e^{i\theta}\sqrt p|U\rangle$ has precisely this density. A one-electron operator cannot connect a double substitution. The internal energy does retain the coherence,
+For any phase $`\theta`$ the pure state $`\sqrt{1-p}|G\rangle+e^{i\theta}\sqrt p|U\rangle`$ has precisely this density. A one-electron operator cannot connect a double substitution. The internal energy does retain the coherence,
 
 ```math
 L(p,\theta)=(1-p)A+pB+2K\sqrt{p(1-p)}\cos\theta.
 ```
 
-As a Coulomb self-energy of the transition distribution, $K$ is nonnegative. The lowest phase is $\pi$. Verify the density by tracing the two-electron coefficient matrix directly. In the printed rows the kinetic term stays fixed while the repulsion changes.
+As a Coulomb self-energy of the transition distribution, $K$ is nonnegative. The lowest phase is $`\pi`$. Verify the density by tracing the two-electron coefficient matrix directly. In the printed rows the kinetic term stays fixed while the repulsion changes.
 
 ```python
 p0 = .2
@@ -163,7 +163,7 @@ p recovered at midpoint 0.19999999999999996
 
 ## 4 · Could the omitted odd configuration win?
 
-A phase scan alone gives only an upper bound. Take **any** singlet density operator with the target density and average it with its inversion. This preserves the density and internal energy, and removes even–odd coherences. Let $w$ be the weight on $O$. Its one-electron occupations are $(1,1)$. Hence the diagonal weights of $G,U$ must be $a=1-p-w/2$ and $b=p-w/2$. Positivity requires $0\le w\le2\min(p,1-p)$ and $|\Gamma_{GU}|^2\le ab$ from the two-by-two principal minor.
+A phase scan alone gives only an upper bound. Take **any** singlet density operator with the target density and average it with its inversion. This preserves the density and internal energy, and removes even–odd coherences. Let $w$ be the weight on $O$. Its one-electron occupations are $(1,1)$. Hence the diagonal weights of $G,U$ must be $a=1-p-w/2$ and $b=p-w/2$. Positivity requires $`0\le w\le2\min(p,1-p)`$ and $`|\Gamma_{GU}|^2\le ab`$ from the two-by-two principal minor.
 
 ```math
 \begin{aligned}
@@ -173,7 +173,7 @@ A phase scan alone gives only an upper bound. Take **any** singlet density opera
 \end{aligned}
 ```
 
-For the geometries below $C_o\ge(A+B)/2$. Increasing $w$ then adds a nonnegative cost and can only decrease $\sqrt{ab}$. The best value is attained at $w=0$ with negative maximal coherence. The pure state at phase $\pi$ attains the ensemble lower bound. This closes the search over the **entire singlet space** for these densities.
+For the geometries below $`C_o\ge(A+B)/2`$. Increasing $w$ then adds a nonnegative cost and can only decrease $`\sqrt{ab}`$. The best value is attained at $w=0$ with negative maximal coherence. The pure state at phase $`\pi`$ attains the ensemble lower bound. This closes the search over the **entire singlet space** for these densities.
 
 ```python
 def singlet_search(p, A, B, K, odd):
@@ -202,14 +202,14 @@ best internal energy at fixed p 2.1097720884049567
 
 ## 5 · Release the constraint and recover the ground state
 
-The even nuclear potential contributes $2v_{gg}+2p(v_{uu}-v_{gg})$. Put $\Delta=B-A+2(v_{uu}-v_{gg})$. Differentiate the square root in the minimizing functional to obtain the interior stationarity equation,
+The even nuclear potential contributes $`2v_{gg}+2p(v_{uu}-v_{gg})`$. Put $`\Delta=B-A+2(v_{uu}-v_{gg})`$. Differentiate the square root in the minimizing functional to obtain the interior stationarity equation,
 
 ```math
 0=\Delta-K\frac{1-2p}{\sqrt{p(1-p)}},\qquad
 p_*=\frac12\left(1-\frac{\Delta}{\sqrt{\Delta^2+4K^2}}\right).
 ```
 
-To see the sign choice set $x=1-2p$, so $\Delta=2Kx/\sqrt{1-x^2}$ and $x$ has the sign of $\Delta$. The second derivative is $K/[2(p(1-p))^{3/2}]$ for $K\gt0$. The minimum is unique. Inversion averaging makes the even-density restriction sufficient for the ensemble ground energy in this symmetric potential. The pure minimizer attains it.
+To see the sign choice set $x=1-2p$, so $`\Delta=2Kx/\sqrt{1-x^2}`$ and $x$ has the sign of $`\Delta`$. The second derivative is $K/[2(p(1-p))^{3/2}]$ for $`K\gt0`$. The minimum is unique. Inversion averaging makes the even-density restriction sufficient for the ensemble ground energy in this symmetric potential. The pure minimizer attains it.
 
 Compare with PySCF FCI, including nuclear repulsion once in each result. Rebuild the orbitals at each geometry. The basis changes with $R$, so each row defines its own projected search.
 
@@ -238,7 +238,7 @@ R 6.0  odd cost 0.303942  p 0.4735237  total -0.9334021770
 
 ## 6 · Invert the search with a local potential
 
-Let $E_c=\min_q[F(q)+cq]$ where $F$ denotes our singlet internal energy. Then $E_c-cp\le F(p)$. Choose $c=-F'(p)$ to attain equality. In the singlet basis the additional operator has diagonal $(0,c,c/2)$. It can be realized by a local scalar potential here. Scale the even nuclear attraction by $c/[2(v_{uu}-v_{gg})]$ and subtract its scaled $gg$ expectation as a constant per electron. This works when the diagonal difference is nonzero. The potential is defined only up to the chosen constant.
+Let $`E_c=\min_q[F(q)+cq]`$ where $F$ denotes our singlet internal energy. Then $`E_c-cp\le F(p)`$. Choose $c=-F'(p)$ to attain equality. In the singlet basis the additional operator has diagonal $(0,c,c/2)$. It can be realized by a local scalar potential here. Scale the even nuclear attraction by $`c/[2(v_{uu}-v_{gg})]`$ and subtract its scaled $gg$ expectation as a constant per electron. This works when the diagonal difference is nonzero. The potential is defined only up to the chosen constant.
 
 ```python
 def supporting(p,par):
@@ -261,7 +261,7 @@ slope coefficient, recovered p, dual value -1.6236373142392742 0.200000000000000
 
 ## 7 · Explore the inner and outer searches
 
-Move $p$ while keeping $R$ fixed. The tangent is a lower bound. The dotted vertical mark identifies the physical minimizing density after nuclear attraction is restored. On the right every phase corresponds to the same selected density. Its energy range has width $4K\sqrt{p(1-p)}$.
+Move $p$ while keeping $R$ fixed. The tangent is a lower bound. The dotted vertical mark identifies the physical minimizing density after nuclear attraction is restored. On the right every phase corresponds to the same selected density. Its energy range has width $`4K\sqrt{p(1-p)}`$.
 
 ```python
 def search_view(distance,p):
@@ -295,9 +295,9 @@ display(widgets.interactive(search_view,
 
 ### Reconcile the two minima
 
-At 1.4 bohr and $p=0.2$, the kinetic energy is fixed at about 1.57560 hartree. The phase scan changes the repulsion from about 0.82418 to 0.53417 hartree. Their difference equals $4(0.181258)\sqrt{0.2(0.8)}$. Even a perfect density measurement cannot resolve this phase directly. The constrained search selects the lower value at that density.
+At 1.4 bohr and $p=0.2$, the kinetic energy is fixed at about 1.57560 hartree. The phase scan changes the repulsion from about 0.82418 to 0.53417 hartree. Their difference equals $`4(0.181258)\sqrt{0.2(0.8)}`$. Even a perfect density measurement cannot resolve this phase directly. The constrained search selects the lower value at that density.
 
-The physical density is a separate optimization. The external potential contributes a coefficient $2(v_{uu}-v_{gg})\approx-0.31823$ hartree at 1.4 bohr. Selecting $p=0.2$ requires a much stronger coefficient near $-1.62364$ hartree. Under the physical attraction the minimizing $p$ is only 0.01270. At 6 bohr it reaches 0.47352, giving occupations near 1.053 and 0.947. These approach the two singly occupied natural orbitals expected for separated H atoms.
+The physical density is a separate optimization. The external potential contributes a coefficient $`2(v_{uu}-v_{gg})\approx-0.31823`$ hartree at 1.4 bohr. Selecting $p=0.2$ requires a much stronger coefficient near $-1.62364$ hartree. Under the physical attraction the minimizing $p$ is only 0.01270. At 6 bohr it reaches 0.47352, giving occupations near 1.053 and 0.947. These approach the two singly occupied natural orbitals expected for separated H atoms.
 
 ## 8 · Where does the argument stop?
 

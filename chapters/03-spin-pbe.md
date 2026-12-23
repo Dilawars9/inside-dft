@@ -47,7 +47,7 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Specify a spin sector
 
-With collinear spin we choose a common axis and two real sets of spatial coefficients. PySCF's `spin` fixes $N_\alpha-N_\beta=2M_S$. The highest-weight component of a triplet has $M_S=1$. The nuclear charges sum to 16, so we occupy nine alpha and seven beta orbitals. A single unrestricted determinant need not be an eigenfunction of total spin.
+With collinear spin we choose a common axis and two real sets of spatial coefficients. PySCF's `spin` fixes $`N_\alpha-N_\beta=2M_S`$. The highest-weight component of a triplet has $`M_S=1`$. The nuclear charges sum to 16, so we occupy nine alpha and seven beta orbitals. A single unrestricted determinant need not be an eigenfunction of total spin.
 
 Use an molecular grid without density screening throughout so a change of occupation cannot silently change the numerical integral. The angular grids still use the default radial-shell pruning.
 
@@ -76,7 +76,7 @@ ID, weight ((101, 1), (130, 1))
 
 ## 2 · Two projectors in a nonorthogonal basis
 
-For spin $s$, write $\psi_{is}=\sum_\mu C^s_{\mu i}\chi_\mu$. Multiplying each occupied function by its conjugate and summing gives
+For spin $s$, write $`\psi_{is}=\sum_\mu C^s_{\mu i}\chi_\mu`$. Multiplying each occupied function by its conjugate and summing gives
 
 ```math
 D^s=C^s f^s C^{sT},\qquad
@@ -103,7 +103,7 @@ D axes spin, AO, AO (2, 28, 28) [9. 7.]
 
 ## 3 · Differentiate both AO factors
 
-At grid point $g$ call the row of basis values $A_g$ and its derivative $B_{kg}$. Since $D$ is real symmetric, the derivative on the second factor equals the derivative on the first after interchanging dummy indices.
+At grid point $g$ call the row of basis values $`A_g`$ and its derivative $`B_{kg}`$. Since $D$ is real symmetric, the derivative on the second factor equals the derivative on the first after interchanging dummy indices.
 
 ```math
 n_{sg}=A_gD^s A_g^T,\qquad
@@ -165,7 +165,7 @@ per electron, density partials, sigma partials (22416,) (22416, 2) (22416, 3)
 
 ## 5 · Implement exchange by spin scaling
 
-Exchange connects like spins. The unpolarized functional has two identical channels, so evaluating it at twice a single spin density and dividing by two reproduces that channel. The gradient doubles too. Define $p=|\nabla n|^2/[4(3\pi^2)^{2/3}n^{8/3}]$.
+Exchange connects like spins. The unpolarized functional has two identical channels, so evaluating it at twice a single spin density and dividing by two reproduces that channel. The gradient doubles too. Define $`p=|\nabla n|^2/[4(3\pi^2)^{2/3}n^{8/3}]`$.
 
 ```math
 e_x[n_a,n_b]=\tfrac12\sum_s e_x^{(0)}(2n_s,4\sigma_{ss}),\quad
@@ -209,7 +209,7 @@ largest exchange density partial error 5.329070518200751e-15
 
 ## 6 · Correlation couples the spin gradients
 
-PBE correlation starts with the polarized uniform gas, then adds a gradient correction. Write $\zeta=(n_a-n_b)/n$, $\phi=[(1+\zeta)^{2/3}+(1-\zeta)^{2/3}]/2$, $k_s^2=4(3\pi^2n)^{1/3}/\pi$ and $u=|\nabla n|^2/(2\phi k_s n)^2$. With $\epsilon_c^0$ the PW92 local correlation per electron, the gradient correction is
+PBE correlation starts with the polarized uniform gas, then adds a gradient correction. Write $`\zeta=(n_a-n_b)/n`$, $`\phi=[(1+\zeta)^{2/3}+(1-\zeta)^{2/3}]/2`$, $`k_s^2=4(3\pi^2n)^{1/3}/\pi`$ and $`u=|\nabla n|^2/(2\phi k_s n)^2`$. With $`\epsilon_c^0`$ the PW92 local correlation per electron, the gradient correction is
 
 ```math
 A_c=\frac{\beta/\gamma}{\exp[-\epsilon_c^0/(\gamma\phi^3)]-1},\qquad
@@ -217,7 +217,7 @@ H=\gamma\phi^3\ln\left[1+\frac{\beta}{\gamma}u
 \frac{1+A_c u}{1+A_c u+(A_c u)^2}\right].
 ```
 
-At fixed densities all three gradient derivatives flow through the same $u$. Their ratio is $1:2:1$. For the density derivative $\partial\zeta/\partial n_a=(1-\zeta)/n$ and $\partial\zeta/\partial n_b=-(1+\zeta)/n$, so equality of the two density derivatives is generally lost. Use the modified PW92 constants that PBE uses.
+At fixed densities all three gradient derivatives flow through the same $u$. Their ratio is $1:2:1$. For the density derivative $`\partial\zeta/\partial n_a=(1-\zeta)/n`$ and $`\partial\zeta/\partial n_b=-(1+\zeta)/n`$, so equality of the two density derivatives is generally lost. Use the modified PW92 constants that PBE uses.
 
 ```python
 def correlation(r):
@@ -245,14 +245,14 @@ correlation max error 6.938893903907228e-17
 
 ## 7 · Vary one spin at a time
 
-Hold $D^b$ fixed. Differentiating the mixed dot product gives $\mathbf q_b\cdot\delta\mathbf q_a$, while differentiating the square gives $2\mathbf q_a\cdot\delta\mathbf q_a$. Thus the gradient coefficients are
+Hold $D^b$ fixed. Differentiating the mixed dot product gives $`\mathbf q_b\cdot\delta\mathbf q_a`$, while differentiating the square gives $`2\mathbf q_a\cdot\delta\mathbf q_a`$. Thus the gradient coefficients are
 
 ```math
 \mathbf t_a=2e_{aa}\mathbf q_a+e_{ab}\mathbf q_b,\qquad
 \mathbf t_b=2e_{bb}\mathbf q_b+e_{ab}\mathbf q_a .
 ```
 
-Here $e_{ab}$ means the **first** derivative of $e=n\epsilon_{xc}$ with respect to the mixed invariant. Varying the basis products now gives the weak form
+Here $`e_{ab}`$ means the **first** derivative of $`e=n\epsilon_{xc}`$ with respect to the mixed invariant. Varying the basis products now gives the weak form
 
 ```math
 V^s_{\mu\nu}=\sum_g w_g\left[e_{n_s}A_{g\mu}A_{g\nu}
@@ -311,7 +311,7 @@ energy and stationarity residual -150.19328099846913 1.5492241378645133e-09
 
 ## 9 · A test that preserves the electron count
 
-Rotate occupied $i$ toward virtual $a$ in the alpha space by angle $\theta$. Its replacement is $u\cos\theta+v\sin\theta$. The derivative of its projector at zero is $uv^T+vu^T$, so the XC slope is $2u^TV^a v$. Choose the pair with the largest omitted mixed contribution. A symmetry-forbidden pair could make even a broken implementation look correct.
+Rotate occupied $i$ toward virtual $a$ in the alpha space by angle $`\theta`$. Its replacement is $`u\cos\theta+v\sin\theta`$. The derivative of its projector at zero is $uv^T+vu^T$, so the XC slope is $2u^TV^a v$. Choose the pair with the largest omitted mixed contribution. A symmetry-forbidden pair could make even a broken implementation look correct.
 
 ```python
 O, U = C[0][:,occ[0]>0], C[0][:,occ[0]==0]
@@ -367,7 +367,7 @@ show(fig)
 
 ## 11 · Transfer the spin diagnostic to hydroxyl
 
-The single-determinant spin diagnostic uses $M=C_{a,o}^T S C_{b,o}$. For $N_a\ge N_b$,
+The single-determinant spin diagnostic uses $`M=C_{a,o}^T S C_{b,o}`$. For $`N_a\ge N_b`$,
 
 ```math
 \langle S^2\rangle=M_S(M_S+1)+N_b-\sum_{ij}|M_{ij}|^2 .
@@ -393,13 +393,13 @@ OH energy -75.64490647002735 spin excess 0.0014786881732997692
 
 ## 12 · Vary the mixed invariant in isolation
 
-Changing just one Cartesian component usually changes two invariants. Design a cleaner test. At a real point of O₂ take $A=|\mathbf q_a|$, $B=|\mathbf q_b|$ and choose coordinates where the first gradient points along $x$. Keep both lengths fixed and rotate the other gradient,
+Changing just one Cartesian component usually changes two invariants. Design a cleaner test. At a real point of O₂ take $`A=|\mathbf q_a|`$, $`B=|\mathbf q_b|`$ and choose coordinates where the first gradient points along $x$. Keep both lengths fixed and rotate the other gradient,
 
 ```math
 \mathbf q_a=(A,0,0),\qquad \mathbf q_b=B(\cos\theta,\sin\theta,0).
 ```
 
-Only $\sigma_{ab}$ changes. Its derivative is $-AB\sin\theta$, so the predicted slope of the **volume** energy is $-AB\sin\theta\,e_{ab}$. This construction covers negative mixed invariants even if the sampled molecular gradients nearly align. The rotated configurations probe a local function and need not be a self-consistent molecular field.
+Only $`\sigma_{ab}`$ changes. Its derivative is $`-AB\sin\theta`$, so the predicted slope of the **volume** energy is $`-AB\sin\theta\,e_{ab}`$. This construction covers negative mixed invariants even if the sampled molecular gradients nearly align. The rotated configurations probe a local function and need not be a self-consistent molecular field.
 
 ```python
 ix=np.argmin(abs(rho[:,0].sum(0)-.25))
@@ -430,7 +430,7 @@ The exchange row is invariant. The correlation row supplies the entire angular s
 
 ## 13 · Reduce UKS to the restricted limit
 
-At zero magnetization choose $D^a=D^b=D_{\rm tot}/2$. This is a diagnostic ensemble, not a triplet oxygen determinant. The exchange spin scaling and the unpolarized limit of the correlation formula must yield the scalar PBE energy on the same grid. A variation of the total density corresponds to half the variation in each spin. Therefore
+At zero magnetization choose $`D^a=D^b=D_{\rm tot}/2`$. This is a diagnostic ensemble, not a triplet oxygen determinant. The exchange spin scaling and the unpolarized limit of the correlation formula must yield the scalar PBE energy on the same grid. A variation of the total density corresponds to half the variation in each spin. Therefore
 
 ```math
 V_{\rm restricted}=\tfrac12(V^\alpha+V^\beta),\qquad

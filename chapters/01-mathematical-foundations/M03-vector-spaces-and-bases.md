@@ -45,11 +45,11 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · What does a basis actually span?
 
-A vector space is closed under addition and multiplication by scalars. Square-integrable functions have these properties. A list of functions $\chi_1,\ldots,\chi_m$ generates all combinations $\sum_i a_i\chi_i$. The resulting set is the **span**. A normalized wavefunction has norm one. The normalized functions alone do not form a vector space because, for example, adding a state to its negative gives zero.
+A vector space is closed under addition and multiplication by scalars. Square-integrable functions have these properties. A list of functions $`\chi_1,\ldots,\chi_m`$ generates all combinations $`\sum_i a_i\chi_i`$. The resulting set is the **span**. A normalized wavefunction has norm one. The normalized functions alone do not form a vector space because, for example, adding a state to its negative gives zero.
 
-A basis is an independent spanning list for the space under discussion. Independence means that $\sum_i a_i\chi_i=0$ forces every coefficient to vanish. Two independent functions can have considerable overlap. Think of two axes crossing at a small angle.
+A basis is an independent spanning list for the space under discussion. Independence means that $`\sum_i a_i\chi_i=0`$ forces every coefficient to vanish. Two independent functions can have considerable overlap. Think of two axes crossing at a small angle.
 
-For two unit functions with real overlap $s$, the combinations $\chi_A+\chi_B$ and $\chi_A-\chi_B$ have squared lengths $2(1+s)$ and $2(1-s)$. Their mutual overlap is $1-s+s-1=0$. Even before we talk about eigenvalues we can see that recovering the difference will be sensitive to errors as $s$ approaches one.
+For two unit functions with real overlap $s$, the combinations $`\chi_A+\chi_B`$ and $`\chi_A-\chi_B`$ have squared lengths $2(1+s)$ and $2(1-s)$. Their mutual overlap is $1-s+s-1=0$. Even before we talk about eigenvalues we can see that recovering the difference will be sensitive to errors as $s$ approaches one.
 
 ```python
 def hydrogen(distance, basis):
@@ -85,7 +85,7 @@ Each AO label identifies a centre and a function. The large set includes radial 
 
 ## 2 · Compute the inner products you actually need
 
-Arrange the small functions in a row $X$ and the large ones in a row $Y$. Then $Xa$ and $Yc$ are functions. The notation $X^\dagger Y$ below means integrate all pair products over space. Use $i,j$ for the small functions and $\mu,\nu$ for the target.
+Arrange the small functions in a row $X$ and the large ones in a row $Y$. Then $Xa$ and $Yc$ are functions. The notation $`X^\dagger Y`$ below means integrate all pair products over space. Use $i,j$ for the small functions and $`\mu,\nu`$ for the target.
 
 ```math
 S_{ij}=\langle\chi_i|\chi_j\rangle,\quad
@@ -93,7 +93,7 @@ T_{\mu\nu}=\langle\eta_\mu|\eta_\nu\rangle,\quad
 B_{i\mu}=\langle\chi_i|\eta_\mu\rangle.
 ```
 
-The square matrices $S$ and $T$ are **Gram matrices**. Their diagonal entries are squared norms. For any nonzero coefficients in an independent list, $a^\dagger S a=\|Xa\|^2\gt0$. This guarantees a unique solution to the equations below. $B$ is rectangular. Multiplication by $c$ returns the two overlaps of the target with the small functions.
+The square matrices $S$ and $T$ are **Gram matrices**. Their diagonal entries are squared norms. For any nonzero coefficients in an independent list, $`a^\dagger S a=\|Xa\|^2\gt0`$. This guarantees a unique solution to the equations below. $B$ is rectangular. Multiplication by $c$ returns the two overlaps of the target with the small functions.
 
 ```python
 mf = scf.RHF(large).run(conv_tol=1e-12)
@@ -119,7 +119,7 @@ overlaps with small AOs [0.9097941 0.9097941]
 
 ## 3 · From one perpendicular to a system of equations
 
-The residual is $r=Yc-Xa$. If it contains a component along some $\chi_i$, moving along that function can still reduce the error. Demand that each overlap vanish.
+The residual is $r=Yc-Xa$. If it contains a component along some $`\chi_i`$, moving along that function can still reduce the error. Demand that each overlap vanish.
 
 ```math
 0=\langle\chi_i|r\rangle
@@ -127,7 +127,7 @@ The residual is $r=Yc-Xa$. If it contains a component along some $\chi_i$, movin
 \qquad Sa=Bc.
 ```
 
-Why does this give the global minimum? For a candidate solution $a_*$ and any displacement $d$, expand the squared error.
+Why does this give the global minimum? For a candidate solution $`a_*`$ and any displacement $d$, expand the squared error.
 
 ```math
 \|r_*-Xd\|^2=\|r_*\|^2
@@ -136,7 +136,7 @@ Why does this give the global minimum? For a candidate solution $a_*$ and any di
 
 The middle term vanishes by construction. The last term is positive for any nonzero displacement. This also works with complex coefficients. The common error $a=Bc$ silently assumes $S=I$.
 
-For our two functions, subtract $s$ times row one from row two. The coefficient of $a_2$ is $1-s^2$. Back substitution gives the companion expression for $a_1$.
+For our two functions, subtract $s$ times row one from row two. The coefficient of $`a_2`$ is $1-s^2$. Back substitution gives the companion expression for $`a_1`$.
 
 ```math
 a_1=\frac{b_1-sb_2}{1-s^2},\qquad
@@ -174,7 +174,7 @@ q&=a_*^\dagger Sa_*,\qquad L(a_*)=1-q.
 \end{aligned}
 ```
 
-The residual **length** is $\sqrt{1-q}$. If we want an orbital carrying one electron we must renormalize $a_*$ by $\sqrt q$ when $q$ is positive. That unit vector has target overlap $\sqrt q$, giving squared distance $2-2\sqrt q$. The projection and the nearest unit vector solve different minimization problems.
+The residual **length** is $`\sqrt{1-q}`$. If we want an orbital carrying one electron we must renormalize $`a_*`$ by $`\sqrt q`$ when $q$ is positive. That unit vector has target overlap $`\sqrt q`$, giving squared distance $`2-2\sqrt q`$. The projection and the nearest unit vector solve different minimization problems.
 
 ```python
 def loss(x):
@@ -199,14 +199,14 @@ residual length 0.05161721775566932
 
 ## 5 · Change the coordinates without changing the space
 
-Replace the second AO by $\chi_1+\lambda\chi_2$. The new basis is $X'=XU$ with columns giving each new function in the old basis. At $\lambda=0$ the second column duplicates the first. For any nonzero $\lambda$ the spans coincide.
+Replace the second AO by $`\chi_1+\lambda\chi_2`$. The new basis is $X'=XU$ with columns giving each new function in the old basis. At $`\lambda=0`$ the second column duplicates the first. For any nonzero $`\lambda`$ the spans coincide.
 
 ```math
 U=\begin{pmatrix}1&1\\0&\lambda\end{pmatrix},\qquad
 S'=U^\dagger S U,\quad B'=U^\dagger B,\quad Ua'=a.
 ```
 
-To see the last equality, substitute into the new normal equations and cancel the invertible factor $U^\dagger$. Small $\lambda$ requires large compensating coefficients. A condition number measures the potential amplification of numerical errors by the solve. For this experiment we compare the reconstructed coefficients in the original well-behaved frame.
+To see the last equality, substitute into the new normal equations and cancel the invertible factor $`U^\dagger`$. Small $`\lambda`$ requires large compensating coefficients. A condition number measures the potential amplification of numerical errors by the solve. For this experiment we compare the reconstructed coefficients in the original well-behaved frame.
 
 ```python
 for lam in [1.,0.1,1e-3,1e-5,1e-7]:
@@ -316,7 +316,7 @@ np.testing.assert_allclose(grid.weights @ abs(diff)**2,1-q,atol=2e-6)
 direct grid, algebra 0.0026643367426726445 0.002664337168836184
 ```
 
-**Extension.** Replace the large target by a complex combination of two orthonormal columns with coefficients $1/\sqrt{2},i/\sqrt{2}$. Linearity gives the same combination of the two projections. Recheck $B c-Sa=0$ with complex arrays. Agreement with the occupied STO-3G orbital is no longer required.
+**Extension.** Replace the large target by a complex combination of two orthonormal columns with coefficients $`1/\sqrt{2},i/\sqrt{2}`$. Linearity gives the same combination of the two projections. Recheck $B c-Sa=0$ with complex arrays. Agreement with the occupied STO-3G orbital is no longer required.
 
 For the underlying projection theorem see [MIT 18.06, lecture 16](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/). Inspect [PySCF's projection routine](https://pyscf.org/_modules/pyscf/scf/addons.html#project_mo_nr2nr) and identify the destination basis in its solve. Look up the hydrogen contractions in the [Basis Set Exchange](https://www.basissetexchange.org/) and its [methods paper](https://doi.org/10.1021/acs.jcim.9b00725).
 

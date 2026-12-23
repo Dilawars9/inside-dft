@@ -45,14 +45,14 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Read a matrix by columns
 
-A linear map $A$ respects addition and multiplication by scalars. If the coordinate unit vectors are $e_j$, linearity forces $Ax=\sum_j x_j A e_j$. Column $j$ is the image of $e_j$. Row $i$ tells us how to assemble output component $i$.
+A linear map $A$ respects addition and multiplication by scalars. If the coordinate unit vectors are $`e_j`$, linearity forces $`Ax=\sum_j x_j A e_j`$. Column $j$ is the image of $`e_j`$. Row $i$ tells us how to assemble output component $i$.
 
 ```math
 (Ax)_i=\sum_j A_{ij}x_j,\qquad
 (AB)_{ik}=\sum_j A_{ij}B_{jk}.
 ```
 
-For a counterclockwise active rotation about z, the unit x vector moves to $(\cos t,\sin t,0)^T$. The unit y vector stays perpendicular and moves to $(-\sin t,\cos t,0)^T$. Stack these images as columns.
+For a counterclockwise active rotation about z, the unit x vector moves to $`(\cos t,\sin t,0)^T`$. The unit y vector stays perpendicular and moves to $`(-\sin t,\cos t,0)^T`$. Stack these images as columns.
 
 ```math
 R_z(t)=\begin{pmatrix}
@@ -108,7 +108,7 @@ commutator
 
 ## 2 · How an operator becomes an integral matrix
 
-A position operator acts on a function by multiplication, for example $(\hat x\psi)(\mathbf r)=x\psi(\mathbf r)$. In an AO basis define $X_{\mu\nu}=\int\chi_\mu^* x\chi_\nu\,d^3r$. The integral of a real coordinate makes $X$ Hermitian, meaning $X^\dagger=X$. An expectation value is real because taking its complex conjugate returns the same scalar.
+A position operator acts on a function by multiplication, for example $`(\hat x\psi)(\mathbf r)=x\psi(\mathbf r)`$. In an AO basis define $`X_{\mu\nu}=\int\chi_\mu^* x\chi_\nu\,d^3r`$. The integral of a real coordinate makes $X$ Hermitian, meaning $`X^\dagger=X`$. An expectation value is real because taking its complex conjugate returns the same scalar.
 
 ```math
 \langle\psi_i|\hat x|\psi_j\rangle
@@ -146,14 +146,14 @@ first five diagonal elements of C†XC (bohr) [ 0.000245   0.3228915  0.4231366 
 
 ## 3 · From occupied columns to an observable
 
-Let $n_i$ be the electron count in orbital $i$. The five occupied spatial orbitals of neutral water each carry two electrons. Collect the counts in the diagonal matrix $N$. Each outer product contributes a matrix with two AO indices.
+Let $`n_i`$ be the electron count in orbital $i$. The five occupied spatial orbitals of neutral water each carry two electrons. Collect the counts in the diagonal matrix $N$. Each outer product contributes a matrix with two AO indices.
 
 ```math
 D_{\mu\nu}=\sum_i n_i C_{\mu i} C_{\nu i}^*,
 \qquad D=CNC^\dagger.
 ```
 
-Sum the expectation values and reorder the finite sums. The trace is the sum of diagonal entries. Notice the reversed pair $\nu\mu$ in the final contraction.
+Sum the expectation values and reorder the finite sums. The trace is the sum of diagonal entries. Notice the reversed pair $`\nu\mu`$ in the final contraction.
 
 ```math
 \sum_i n_i (C^\dagger X C)_{ii}
@@ -161,7 +161,7 @@ Sum the expectation values and reorder the finite sums. The trace is the sum of 
 =\mathrm{Tr}(DX).
 ```
 
-As a first check, replacing $X$ by $S$ counts the electrons. Multiplying out $DSD$ inserts $C^\dagger S C=I$ in the middle. Here $N^2=2N$, giving $DSD=2D$. The factor two belongs to this occupation convention.
+As a first check, replacing $X$ by $S$ counts the electrons. Multiplying out $DSD$ inserts $`C^\dagger S C=I`$ in the middle. Here $N^2=2N$, giving $DSD=2D$. The factor two belongs to this occupation convention.
 
 ```python
 D = np.zeros_like(S)
@@ -209,7 +209,7 @@ magnitude (Debye) 2.0574122472209146
 
 ### Move the origin
 
-If the new origin is at $d$ in the old frame, each coordinate becomes $r_k-d_k$. The integral matrix becomes $X_k-d_k S$. Replacing $S$ by an ordinary identity here would give the wrong electron count. The full dipole changes by $-(\sum Z_A-N_e)d$. Neutral water is invariant. An ion requires a reported origin.
+If the new origin is at $d$ in the old frame, each coordinate becomes $`r_k-d_k`$. The integral matrix becomes $`X_k-d_k S`$. Replacing $S$ by an ordinary identity here would give the wrong electron count. The full dipole changes by $`-(\sum Z_A-N_e)d`$. Neutral water is invariant. An ion requires a reported origin.
 
 ```python
 shift = np.array([1.,2.,-.4])  # bohr
@@ -229,7 +229,7 @@ rotated prediction [0.6464541 0.4871381 0.       ]  fresh SCF [0.6464541 0.48713
 
 ## 5 · Rotate in orbital space instead
 
-Now leave every nucleus fixed. Mix two columns with a unitary matrix $U$ satisfying $U^\dagger U=I$. The orbital list becomes $CU$, still orthonormal in the AO metric. Keep the occupation numbers in their original slots.
+Now leave every nucleus fixed. Mix two columns with a unitary matrix $U$ satisfying $`U^\dagger U=I`$. The orbital list becomes $CU$, still orthonormal in the AO metric. Keep the occupation numbers in their original slots.
 
 ```math
 D'=(CU)N(CU)^\dagger=C(UNU^\dagger)C^\dagger.
@@ -267,7 +267,7 @@ pair 1 5 occupations [2. 0.] ΔD norm 2.626623793701546 electron count 10.000000
 
 ## 6 · Two independent controls
 
-The left control turns the nuclear frame and its dipole together. The right control mixes orbitals 1 and 3 using zero-based indexing in the original frame. Each curve is the electronic x contribution $-2\langle i|\hat x|i\rangle$ for one mixed orbital. Their sum is horizontal. The nuclear term and the other three occupied orbitals have been left out of that panel. Individual curves can be reflected by arbitrary signs of the original orbitals.
+The left control turns the nuclear frame and its dipole together. The right control mixes orbitals 1 and 3 using zero-based indexing in the original frame. Each curve is the electronic x contribution $`-2\langle i|\hat x|i\rangle`$ for one mixed orbital. Their sum is horizontal. The nuclear term and the other three occupied orbitals have been left out of that panel. Individual curves can be reflected by arbitrary signs of the original orbitals.
 
 ```python
 def contributions(angle):
@@ -311,7 +311,7 @@ The gold arrow encodes direction only. Its graphical length uses a fixed arbitra
 
 ## 7 · Worked diagnostic
 
-**Is every column rotation harmless if we transform occupations too?** Represent the same one-body density in new orbital coordinates with $N'=U^\dagger N U$. Substitution gives $CU N' U^\dagger C^\dagger=CNC^\dagger$. In general $N'$ has off-diagonal elements. Keeping only its diagonal would discard information.
+**Is every column rotation harmless if we transform occupations too?** Represent the same one-body density in new orbital coordinates with $`N'=U^\dagger N U`$. Substitution gives $`CU N' U^\dagger C^\dagger=CNC^\dagger`$. In general $N'$ has off-diagonal elements. Keeping only its diagonal would discard information.
 
 ```python
 U = turn(1,5,35)

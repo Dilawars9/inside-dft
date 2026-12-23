@@ -48,9 +48,9 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · The excitation that lowers spin
 
-Starting from $|\Phi_{+1}\rangle$, use $|ia\rangle=a^\dagger_{a\beta}a_{i\alpha}|\Phi_{+1}\rangle$. Both labels may denote the same spatial orbital. The particle can land in either singly occupied orbital or a true virtual. The hole can originate in the closed shell. Every state in this expansion has $M_S=0$, which alone says nothing about total spin.
+Starting from $`|\Phi_{+1}\rangle`$, use $`|ia\rangle=a^\dagger_{a\beta}a_{i\alpha}|\Phi_{+1}\rangle`$. Both labels may denote the same spatial orbital. The particle can land in either singly occupied orbital or a true virtual. The hole can originate in the closed shell. Every state in this expansion has $`M_S=0`$, which alone says nothing about total spin.
 
-For a triplet reference with $n_c$ pairs and $n_v$ virtuals the dimension is $(n_c+2)(n_v+2)$. A closed-shell configuration can appear as one flip, even when another important closed-shell configuration differs from it by two substitutions.
+For a triplet reference with $`n_c`$ pairs and $`n_v`$ virtuals the dimension is $`(n_c+2)(n_v+2)`$. A closed-shell configuration can appear as one flip, even when another important closed-shell configuration differs from it by two substitutions.
 
 ## 2 · Establish the energy zero and interface
 
@@ -123,7 +123,7 @@ def run(text):
 
 Use LiH to check the HF limit, where the xc kernel cannot obscure an index error. Then switch on BHHLYP for water. The PySCF and OpenQP AO labels and normalizations must match. We deliberately use Cartesian bases with only s and p shells for cross-program integral reconstruction. Additional shells require explicit ordering and normalization checks.
 
-OpenQP enumerates $k=i+N_\alpha(a-N_\beta)$ with zero-based indices. In this release the raw buffer stores a whole root at a time. Verify the metric and state orthonormality instead of trusting the Python shape.
+OpenQP enumerates $`k=i+N_\alpha(a-N_\beta)`$ with zero-based indices. In this release the raw buffer stores a whole root at a time. Verify the metric and state orthonormality instead of trusting the Python shape.
 
 ```python
 from pyscf import ao2mo
@@ -195,14 +195,14 @@ First six (hole,particle) labels [(0, 1), (1, 1), (2, 1), (0, 2), (1, 2), (2, 2)
 
 ## 4 · Derive the collinear matrix
 
-The spin trace of $|\beta\rangle\langle\alpha|$ vanishes. Its first-order charge density is zero, so the Hartree response vanishes. A strictly collinear semilocal approximation here discards the transverse derivative. The **ground-state** xc potentials remain in both spin Focks. For global exchange fraction $c_x$, antisymmetrization leaves a negative exchange contraction. Acting on the excited particle adds $F^\beta$ and acting on the missing electron subtracts $F^\alpha$.
+The spin trace of $`|\beta\rangle\langle\alpha|`$ vanishes. Its first-order charge density is zero, so the Hartree response vanishes. A strictly collinear semilocal approximation here discards the transverse derivative. The **ground-state** xc potentials remain in both spin Focks. For global exchange fraction $`c_x`$, antisymmetrization leaves a negative exchange contraction. Acting on the excited particle adds $`F^\beta`$ and acting on the missing electron subtracts $`F^\alpha`$.
 
 ```math
 A_{ia,jb}=\delta_{ij}F^\beta_{ab}-\delta_{ab}F^\alpha_{ij}
 -c_x(ij|ab),\qquad AX=\omega X.
 ```
 
-To see the permutation, write the exchange integral as $\iint\phi_i(1)\phi_j(1)r_{12}^{-1}\phi_a(2)\phi_b(2)\,d1\,d2$. Spin is conserved on each coordinate. The usual optical Coulomb term would pair $i\alpha$ with $a\beta$ at one point and is zero. In canonical UHF the first two terms reduce to an orbital gap. Replacing both with a common ROHF eigenvalue list generally fails.
+To see the permutation, write the exchange integral as $`\iint\phi_i(1)\phi_j(1)r_{12}^{-1}\phi_a(2)\phi_b(2)\,d1\,d2`$. Spin is conserved on each coordinate. The usual optical Coulomb term would pair $`i\alpha`$ with $`a\beta`$ at one point and is zero. In canonical UHF the first two terms reduce to an orbital gap. Replacing both with a common ROHF eigenvalue list generally fails.
 
 ```python
 A = sf_matrix(data,1.)
@@ -224,14 +224,14 @@ Response eV [-2.2996419 -0.0003398  0.8258986  1.6494821] relative to lowest tar
 
 ## 5 · Replace the dense matrix by a product
 
-Reshape $x_k$ to $X_{ia}$. With $o$ and $p$ denoting the hole and particle slices,
+Reshape $`x_k`$ to $`X_{ia}`$. With $o$ and $p$ denoting the hole and particle slices,
 
 ```math
 Y=XF^\beta_{pp}-(F^\alpha_{oo})^T X-c_x K,\qquad
 K_{ia}=\sum_{jb}(ij|ab)X_{jb}.
 ```
 
-The same expression in AO space starts with $T=C_o X C_p^T$, contracts $K_{\mu\nu}=\sum_{\lambda\kappa}(\mu\lambda|\nu\kappa)T_{\lambda\kappa}$ and returns $C_o^T K C_p$. The transition matrix is generally asymmetric. Symmetrizing it changes the problem. Here we keep MO integrals for transparency and avoid forming the response matrix inside the solver.
+The same expression in AO space starts with $`T=C_o X C_p^T`$, contracts $`K_{\mu\nu}=\sum_{\lambda\kappa}(\mu\lambda|\nu\kappa)T_{\lambda\kappa}`$ and returns $`C_o^T K C_p`$. The transition matrix is generally asymmetric. Symmetrizing it changes the problem. Here we keep MO integrals for transparency and avoid forming the response matrix inside the solver.
 
 ```python
 def operator(data,cx):
@@ -251,7 +251,7 @@ check(apply(np.eye(len(A))),A,atol=1e-12)
 
 ## 6 · Davidson from the residual equation
 
-For orthonormal trial columns $V$, solve $V^TAVy=\theta y$, lift $x=Vy$ and form $r=Ax-\theta x$. Linearizing the eigenproblem gives $(A-\theta I)t\approx-r$ in the orthogonal complement. Replace $A$ by its diagonal only in this correction equation. Clip tiny denominators and remove the old space twice. An SVD discards duplicate corrections. The implementation caches products but has no restart or locking.
+For orthonormal trial columns $V$, solve $`V^TAVy=\theta y`$, lift $x=Vy$ and form $`r=Ax-\theta x`$. Linearizing the eigenproblem gives $`(A-\theta I)t\approx-r`$ in the orthogonal complement. Replace $A$ by its diagonal only in this correction equation. Clip tiny denominators and remove the old space twice. An SVD discards duplicate corrections. The implementation caches products but has no restart or locking.
 
 A small residual certifies proximity to **an** eigenvalue. Poor seeds can miss a lower root in another symmetry sector. Compare against the dense spectrum on this system.
 
@@ -321,7 +321,7 @@ Native column residual norms [0.0000001 0.0000009 0.0000008 0.0000034 0.       ]
 
 ## 8 · Measure spin independently of the root labels
 
-For a shared spatial basis, construct each determinant **with the phase of the excitation operator**. The raising operator applied to the expansion has norm squared $\langle S^2\rangle$ at zero projection. A value of one might reflect a singlet–triplet mixture or contributions of higher spin. This expectation alone cannot resolve the probabilities in a four-open-shell space.
+For a shared spatial basis, construct each determinant **with the phase of the excitation operator**. The raising operator applied to the expansion has norm squared $`\langle S^2\rangle`$ at zero projection. A value of one might reflect a singlet–triplet mixture or contributions of higher spin. This expectation alone cannot resolve the probabilities in a four-open-shell space.
 
 ```python
 from itertools import combinations, product

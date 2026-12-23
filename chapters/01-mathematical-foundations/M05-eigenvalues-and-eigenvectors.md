@@ -49,25 +49,25 @@ For a square matrix $H$, a nonzero vector $v$ is an eigenvector if $Hv=Ev$. Mult
 
 Rearranging gives $(H-EI)v=0$. If the matrix were invertible, multiplying by its inverse would give only $v=0$. Thus the determinant must vanish. For a two-by-two matrix the determinant $ad-bc$ is zero precisely when the two columns fail to span a plane.
 
-A Hermitian Hamiltonian has real eigenvalues. Multiply on the left by $v^\dagger$ to get $E=v^\dagger Hv/(v^\dagger v)$. The numerator equals its own conjugate. For two eigenvectors compare the two ways of evaluating the same scalar.
+A Hermitian Hamiltonian has real eigenvalues. Multiply on the left by $`v^\dagger`$ to get $`E=v^\dagger Hv/(v^\dagger v)`$. The numerator equals its own conjugate. For two eigenvectors compare the two ways of evaluating the same scalar.
 
 ```math
 \langle u|Hv\rangle=E_v\langle u|v\rangle,\qquad
 \langle Hu|v\rangle=E_u\langle u|v\rangle.
 ```
 
-Their equality implies $(E_v-E_u)\langle u|v\rangle=0$. Distinct energies force orthogonality. Equal energies allow a choice of orthonormal basis within their shared subspace.
+Their equality implies $`(E_v-E_u)\langle u|v\rangle=0`$. Distinct energies force orthogonality. Equal energies allow a choice of orthonormal basis within their shared subspace.
 
 ## 2 · Ethylene without a solver
 
-Retain one perpendicular p orbital on each carbon, neglect overlap between distinct sites, and assign the same on-site energy $\alpha$ and a negative hopping integral $\beta$. These approximations define the model. The two π electrons occupy the lower spatial orbital.
+Retain one perpendicular p orbital on each carbon, neglect overlap between distinct sites, and assign the same on-site energy $`\alpha`$ and a negative hopping integral $`\beta`$. These approximations define the model. The two π electrons occupy the lower spatial orbital.
 
 ```math
 H=\begin{pmatrix}\alpha&\beta\\\beta&\alpha\end{pmatrix},
 \qquad \det(H-EI)=(\alpha-E)^2-\beta^2=0.
 ```
 
-The first row gives $(\alpha-E)c_1+\beta c_2=0$. At $E=\alpha+\beta$ the coefficients have equal signs. At $\alpha-\beta$ they have opposite signs. With unit overlap metric the normalization is $1/\sqrt{2}$. The gap is $2|\beta|$. Use $\alpha=0$ as energy origin and $|\beta|=1$ as energy unit.
+The first row gives $`(\alpha-E)c_1+\beta c_2=0`$. At $`E=\alpha+\beta`$ the coefficients have equal signs. At $`\alpha-\beta`$ they have opposite signs. With unit overlap metric the normalization is $`1/\sqrt{2}`$. The gap is $`2|\beta|`$. Use $`\alpha=0`$ as energy origin and $`|\beta|=1`$ as energy unit.
 
 ```python
 def huckel(n, ring=False, beta=-1.0, alpha=0.0, closing=1.0):
@@ -101,7 +101,7 @@ transformed H
 
 ## 3 · Close a ring and derive the allowed phases
 
-Number the carbon sites $j=0,\ldots,5$ cyclically. The Hamiltonian at one site sees two neighbours. A shift by one site should multiply a travelling wave by the same phase everywhere. Try $v_j=A e^{ikj}$. Inserting this into the row equation gives
+Number the carbon sites $`j=0,\ldots,5`$ cyclically. The Hamiltonian at one site sees two neighbours. A shift by one site should multiply a travelling wave by the same phase everywhere. Try $`v_j=A e^{ikj}`$. Inserting this into the row equation gives
 
 ```math
 \begin{aligned}
@@ -111,7 +111,7 @@ E(k)&=\alpha+2\beta\cos k.
 \end{aligned}
 ```
 
-Single-valuedness requires $v_{j+6}=v_j$, hence $e^{6ik}=1$ and $k_m=2\pi m/6$. Six equal squared magnitudes give $A=1/\sqrt6$. Distinct waves are orthogonal since the sum of six powers of a nontrivial sixth root of unity vanishes. Pairing $m$ with $6-m$ leaves the cosine unchanged. The modes 0 and 3 are their own partners.
+Single-valuedness requires $`v_{j+6}=v_j`$, hence $e^{6ik}=1$ and $`k_m=2\pi m/6`$. Six equal squared magnitudes give $`A=1/\sqrt6`$. Distinct waves are orthogonal since the sum of six powers of a nontrivial sixth root of unity vanishes. Pairing $m$ with $6-m$ leaves the cosine unchanged. The modes 0 and 3 are their own partners.
 
 ```python
 nsite = 6
@@ -145,7 +145,7 @@ m=5   k/π= 1.667   E/|β|=-1.00
 
 ## 4 · Diagonalization is a basis change
 
-Stack orthonormal eigenvectors as columns of $V$. The relation $HV=V\Lambda$ implies $V^\dagger HV=\Lambda$ and $H=V\Lambda V^\dagger$. Multiplying a two-dimensional array by a final-axis vector in NumPy scales its columns. This implements the product $V\Lambda$ without constructing the diagonal matrix.
+Stack orthonormal eigenvectors as columns of $V$. The relation $`HV=V\Lambda`$ implies $`V^\dagger HV=\Lambda`$ and $`H=V\Lambda V^\dagger`$. Multiplying a two-dimensional array by a final-axis vector in NumPy scales its columns. This implements the product $`V\Lambda`$ without constructing the diagonal matrix.
 
 Use `eigh` for the real symmetric matrix. It sorts energies in ascending order. Sorting the independently derived levels gives an energy test. A residual checks the accompanying vectors. A trace check alone is weak because many different spectra sum to zero.
 
@@ -166,7 +166,7 @@ largest residual 5.551115123125783e-16
 
 ### Why matching columns fails
 
-The real solver returns standing waves. Our constructed columns are complex travelling waves. If $W$ holds an orthonormal pair with the same eigenvalue, $WU$ is another valid pair for every two-dimensional unitary $U$. A basis-independent comparison uses the projector $P=WW^\dagger$. Rotating the pair cancels $U U^\dagger$ and $P^2=P$.
+The real solver returns standing waves. Our constructed columns are complex travelling waves. If $W$ holds an orthonormal pair with the same eigenvalue, $WU$ is another valid pair for every two-dimensional unitary $U$. A basis-independent comparison uses the projector $`P=WW^\dagger`$. Rotating the pair cancels $`U U^\dagger`$ and $P^2=P$.
 
 Compare the pair at $E=-1$ using modes 1 and 5. The entries of the overlap matrix can vary across machines. Its columns must still be orthonormal.
 
@@ -221,7 +221,7 @@ density
 
 ## 6 · Weaken one link
 
-Let the edge between sites 5 and 0 have coupling $\lambda\beta$. At zero the **graph** is an open six-site chain. The displayed hexagon keeps site labels fixed. This parameter is a change of the electronic model, not a molecular reaction coordinate. At one, the two degenerate pairs return. Watch how the eigenvectors rearrange and how their occupied sum restores the uniform bond orders.
+Let the edge between sites 5 and 0 have coupling $`\lambda\beta`$. At zero the **graph** is an open six-site chain. The displayed hexagon keeps site labels fixed. This parameter is a change of the electronic model, not a molecular reaction coordinate. At one, the two degenerate pairs return. Watch how the eigenvectors rearrange and how their occupied sum restores the uniform bond orders.
 
 The first panel offsets coincident levels horizontally for visibility. In the middle panel the sign is encoded by colour and the area by the squared coefficient. A solver can reverse all signs. Moving the orbital selector within a degenerate pair can show different patterns with identical energy.
 
@@ -266,7 +266,7 @@ display(widgets.interactive(ring_view,
 
 ## 7 · Check the symmetry prediction against an all-electron calculation
 
-Construct a planar regular hexagon with C–C = 1.397 Å and outward C–H = 1.080 Å. These are chosen model lengths. For a regular hexagon the radius equals the side because the angle at the centre is 60°. In STO-3G the six carbon $2p_z$ functions span the entire space odd under reflection through the plane. The other functions are even. The product of an even and odd function integrates to zero. The closed-shell Fock operator preserves the reflection symmetry for the symmetric solution.
+Construct a planar regular hexagon with C–C = 1.397 Å and outward C–H = 1.080 Å. These are chosen model lengths. For a regular hexagon the radius equals the side because the angle at the centre is 60°. In STO-3G the six carbon $`2p_z`$ functions span the entire space odd under reflection through the plane. The other functions are even. The product of an even and odd function integrates to zero. The closed-shell Fock operator preserves the reflection symmetry for the symmetric solution.
 
 Solve the full 42-electron RHF problem first. Then select the odd block by AO labels. In a larger basis higher angular momenta or multiple radial functions would expand this block. Hard-coding six indices would silently break the test.
 
@@ -292,7 +292,7 @@ max odd-even coupling 6.402529657962837e-16
 max odd-even coupling 0.0
 ```
 
-Here the basis has nonzero overlap. Projecting the orbital equation onto each bra gives $F_\pi C_\pi=S_\pi C_\pi\epsilon$. Solve the generalized problem with SciPy and compare with the Fourier basis. Planar cyclic symmetry makes both Fock and overlap matrices invariant under a common shift of the site labels. The same travelling waves diagonalize both. The energy of a wave is now a ratio of two expectation values.
+Here the basis has nonzero overlap. Projecting the orbital equation onto each bra gives $`F_\pi C_\pi=S_\pi C_\pi\epsilon`$. Solve the generalized problem with SciPy and compare with the Fourier basis. Planar cyclic symmetry makes both Fock and overlap matrices invariant under a common shift of the site labels. The same travelling waves diagonalize both. The energy of a wave is now a ratio of two expectation values.
 
 ```python
 from scipy.linalg import eigh
@@ -325,7 +325,7 @@ Two pairs remain degenerate within numerical precision. The nonzero spacings nee
 
 ## 8 · Worked extensions and sources
 
-**How sensitive is one bond?** At a nondegenerate occupied–empty boundary, the derivative of the sum of doubly occupied eigenvalues is $\mathrm{Tr}(D\,dH/d\lambda)$. Differentiate $Hv=Ev$, left-multiply by $v^\dagger$ and cancel $v^\dagger H\,dv=E v^\dagger dv$. Inside a fully occupied degenerate pair take the trace over the pair. Both symmetric matrix entries vary, giving $2\beta D_{05}$.
+**How sensitive is one bond?** At a nondegenerate occupied–empty boundary, the derivative of the sum of doubly occupied eigenvalues is $`\mathrm{Tr}(D\,dH/d\lambda)`$. Differentiate $Hv=Ev$, left-multiply by $`v^\dagger`$ and cancel $`v^\dagger H\,dv=E v^\dagger dv`$. Inside a fully occupied degenerate pair take the trace over the pair. Both symmetric matrix entries vary, giving $`2\beta D_{05}`$.
 
 ```python
 def occupied_energy(lam):

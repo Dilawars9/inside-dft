@@ -48,7 +48,7 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Differentiate the right energy
 
-Write $E_I=E_{\rm ref}+\omega_I$ with $A X_I=\omega_I X_I$ and $X_I^T X_I=1$. Differentiate the eigenproblem and left-multiply by $X_I^T$. For an isolated root of a real symmetric TDA matrix, $X_I^T A X'_I=\omega_I X_I^T X'_I$ cancels, giving
+Write $`E_I=E_{\rm ref}+\omega_I`$ with $`A X_I=\omega_I X_I`$ and $`X_I^T X_I=1`$. Differentiate the eigenproblem and left-multiply by $`X_I^T`$. For an isolated root of a real symmetric TDA matrix, $`X_I^T A X'_I=\omega_I X_I^T X'_I`$ cancels, giving
 
 ```math
 \frac{d\omega_I}{dR}=X_I^T\left(\frac{\partial A}{\partial R}+
@@ -59,17 +59,17 @@ The amplitudes disappeared, but the reference orbitals in $A$ did not. The SCF c
 
 ## 2 · Eliminate the unknown orbital derivatives
 
-Let $g(\kappa,R)=0$ be the independent SCF conditions. Set $H=g_\kappa$, $b_R=g_R$ and $y=\partial E_I/\partial\kappa$. Linearization gives $H\kappa_R=-b_R$. For a molecule with many nuclei a separate solve for each coordinate is expensive. Introduce $\mathcal L=E_I+z^Tg$. Choose the adjoint by imposing $\mathcal L_\kappa=0$.
+Let $`g(\kappa,R)=0`$ be the independent SCF conditions. Set $`H=g_\kappa`$, $`b_R=g_R`$ and $`y=\partial E_I/\partial\kappa`$. Linearization gives $`H\kappa_R=-b_R`$. For a molecule with many nuclei a separate solve for each coordinate is expensive. Introduce $`\mathcal L=E_I+z^Tg`$. Choose the adjoint by imposing $`\mathcal L_\kappa=0`$.
 
 ```math
 H^T z=-y,\qquad \frac{dE_I}{dR}=E_{I,R}+z^T b_R .
 ```
 
-The sign changes if one defines the Lagrangian with a minus. A reliable check is $y^T\kappa_R=z^Tb_R$. The Hessian has redundant rotations if equivalent occupied spaces are included indiscriminately.
+The sign changes if one defines the Lagrangian with a minus. A reliable check is $`y^T\kappa_R=z^Tb_R`$. The Hessian has redundant rotations if equivalent occupied spaces are included indiscriminately.
 
 ## 3 · Build an actual orbital Jacobian
 
-Start with RHF LiH and perturb the Hamiltonian by $\lambda r_z$ in a fixed basis. As a nonstationary observable choose the electronic extent $P=\mathrm{Tr}(D r^2)$ about the coordinate origin. An occupied–virtual rotation $t$ gives $\delta C_o=C_v t$,
+Start with RHF LiH and perturb the Hamiltonian by $`\lambda r_z`$ in a fixed basis. As a nonstationary observable choose the electronic extent $`P=\mathrm{Tr}(D r^2)`$ about the coordinate origin. An occupied–virtual rotation $t$ gives $`\delta C_o=C_v t`$,
 
 ```math
 \delta D=2(C_vt C_o^T+C_o t^T C_v^T),\quad
@@ -77,7 +77,7 @@ Start with RHF LiH and perturb the Hamiltonian by $\lambda r_z$ in a fixed basis
 [C_v^T(J[\delta D]-K[\delta D]/2)C_o]_{ai}.
 ```
 
-Here $g=C_v^T F C_o$. Contracting the density variation with the extent operator gives
+Here $`g=C_v^T F C_o`$. Contracting the density variation with the extent operator gives
 
 ```math
 \delta P=4\sum_{ai}(C_v^T r^2 C_o)_{ai}t_{ai}.
@@ -259,7 +259,7 @@ Torque about O [[-0.         0.        -0.0000058]
 
 ## 7 · Finite differences with root checks
 
-For a smooth energy, $[E(R+h)-E(R-h)]/(2h)=E'(R)+h^2 E'''(R)/6+O(h^4)$. Energy noise enters as roughly $\delta E/h$. Monitor separation from nearby roots on both sides. A gap test is a guard for this short displacement, not a general state assignment. The next chapter treats changes in character.
+For a smooth energy, $[E(R+h)-E(R-h)]/(2h)=E'(R)+h^2 E'''(R)/6+O(h^4)$. Energy noise enters as roughly $`\delta E/h`$. Monitor separation from nearby roots on both sides. A gap test is a guard for this short displacement, not a general state assignment. The next chapter treats changes in character.
 
 ```python
 steps = np.array([.02,.01,.005,.0025,.00125])

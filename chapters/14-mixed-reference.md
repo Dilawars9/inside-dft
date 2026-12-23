@@ -48,14 +48,14 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Average the references, then examine the occupations
 
-Take a shared set of spatial orbitals, closed projector $D_c$ and open projector $D_o$. The $M_S=+1$ determinant has $(D^\alpha,D^\beta)=(D_c+D_o,D_c)$ and the negative partner interchanges the two. With equal classical weights,
+Take a shared set of spatial orbitals, closed projector $`D_c`$ and open projector $`D_o`$. The $`M_S=+1`$ determinant has $`(D^\alpha,D^\beta)=(D_c+D_o,D_c)`$ and the negative partner interchanges the two. With equal classical weights,
 
 ```math
 \hat\Gamma_0=\tfrac12\left(|+\rangle\langle+|+|-\rangle\langle-|\right),
 \qquad D_0^\alpha=D_0^\beta=D_c+\tfrac12D_o .
 ```
 
-Linearity of the trace gives the average for every one-body observable. Each component has $S=1$ and hence $\mathrm{Tr}(\hat\Gamma_0 S^2)=2$, even though the local magnetization vanishes. Squaring the **one-body** density in the AO metric produces $D_c+D_o/4$. The fractionally occupied object cannot be a single determinant. Nor does evaluating a nonlinear functional on this density give the average energy automatically.
+Linearity of the trace gives the average for every one-body observable. Each component has $S=1$ and hence $`\mathrm{Tr}(\hat\Gamma_0 S^2)=2`$, even though the local magnetization vanishes. Squaring the **one-body** density in the AO metric produces $`D_c+D_o/4`$. The fractionally occupied object cannot be a single determinant. Nor does evaluating a nonlinear functional on this density give the average energy automatically.
 
 ```python
 m = gto.M(atom='Li 0 0 0;H 0 0 1.6',basis='6-31g',spin=2,verbose=0)
@@ -87,7 +87,7 @@ Semilocal energy at high spin and at average -1.1103537495232905 -1.099384914630
 
 ## 2 · Excite both components
 
-Call the open orbitals $u,v$. A flip $u\alpha\to v\beta$ leaves $u$ empty and $v$ paired. The reverse transfer pairs $u$. The two same-orbital flips retain one electron per open orbital. Acting on the opposite reference produces partners. Deduplicate by determinant rather than counting excitation labels.
+Call the open orbitals $u,v$. A flip $`u\alpha\to v\beta`$ leaves $u$ empty and $v$ paired. The reverse transfer pairs $u$. The two same-orbital flips retain one electron per open orbital. Acting on the opposite reference produces partners. Deduplicate by determinant rather than counting excitation labels.
 
 | Block | Hole and particle | Occupation change | Spin issue |
 |---|---|---|---|
@@ -160,7 +160,7 @@ CV one, both, leakage before/after 1 2 2.0 2.8284271247461903
 
 ## 3 · Derive the coherent combinations
 
-For the two diagonal flips of the positive reference, $S_-|\Phi_+\rangle$ is their sum because filled pairs cannot be lowered. Its norm is $\sqrt{S(S+1)-M(M-1)}=\sqrt2$. The orthogonal difference is the singlet. Let the two determinant columns already carry their fermionic signs.
+For the two diagonal flips of the positive reference, $`S_-|\Phi_+\rangle`$ is their sum because filled pairs cannot be lowered. Its norm is $`\sqrt{S(S+1)-M(M-1)}=\sqrt2`$. The orthogonal difference is the singlet. Let the two determinant columns already carry their fermionic signs.
 
 ```math
 |T_0\rangle=(|uu\rangle+|vv\rangle)/\sqrt2,\qquad
@@ -191,7 +191,7 @@ for pair in [(u,v),(v,u)]:check(S2@col(pair),0)
 
 ## 4 · Count the missing states exactly
 
-Four distinct spin halves at zero projection give $\binom42=6$ arrangements. There are four at projection one and one at projection two. Each spin multiplet contributes one state to every allowed projection. Subtraction yields two singlet, three triplet and one quintet directions. Inspect the actual spectral weights of each accessible linear combination. The expectation value alone can conceal contributions from more than one spin.
+Four distinct spin halves at zero projection give $`\binom42=6`$ arrangements. There are four at projection one and one at projection two. Each spin multiplet contributes one state to every allowed projection. Subtraction yields two singlet, three triplet and one quintet directions. Inspect the actual spectral weights of each accessible linear combination. The expectation value alone can conceal contributions from more than one spin.
 
 ```python
 def occupations(d):

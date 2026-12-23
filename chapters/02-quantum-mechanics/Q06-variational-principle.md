@@ -45,13 +45,13 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · An upper bound and its assumptions
 
-Let $\hat H$ be self-adjoint and bounded below with ground energy $E_0$. For a nonzero trial vector in its energy form domain define the Rayleigh quotient
+Let $`\hat H`$ be self-adjoint and bounded below with ground energy $`E_0`$. For a nonzero trial vector in its energy form domain define the Rayleigh quotient
 
 ```math
 \mathcal E[\psi]=\frac{\langle\psi|\hat H|\psi\rangle}{\langle\psi|\psi\rangle}.
 ```
 
-The energy numerator can also be defined by the quadratic form, for instance the integrated squared gradient for the kinetic energy. Suppose first that the eigenstates form a discrete orthonormal basis. Expand a normalized trial vector as $\sum_n a_n|n\rangle$. Insert this sum on both sides of $\hat H$. The eigenvalue equation and orthogonality remove the cross terms.
+The energy numerator can also be defined by the quadratic form, for instance the integrated squared gradient for the kinetic energy. Suppose first that the eigenstates form a discrete orthonormal basis. Expand a normalized trial vector as $`\sum_n a_n|n\rangle`$. Insert this sum on both sides of $`\hat H`$. The eigenvalue equation and orthogonality remove the cross terms.
 
 ```math
 \mathcal E-E_0=\sum_{n>0}|a_n|^2(E_n-E_0)\ge0.
@@ -59,7 +59,7 @@ The energy numerator can also be defined by the quadratic form, for instance the
 
 The same argument integrates the spectral weight over a continuum. Equality requires all weight to lie in the ground eigenspace. For electrons we must use the correct antisymmetric space. If we restrict the symmetry further, the minimum targets the lowest energy allowed by that restriction.
 
-Consider a mixture $\cos t\,|1s\rangle+\sin t\,|2s\rangle$ of hydrogen eigenstates. The excited amplitude changes linearly near zero, but the excess energy is $3\sin^2 t/8$. The first-order error vanishes. A general observable with a nonzero off-diagonal element can still have a first-order error.
+Consider a mixture $`\cos t\,|1s\rangle+\sin t\,|2s\rangle`$ of hydrogen eigenstates. The excited amplitude changes linearly near zero, but the excess energy is $`3\sin^2 t/8`$. The first-order error vanishes. A general observable with a nonzero off-diagonal element can still have a first-order error.
 
 ```python
 for t in [.2,.1,.05,.025]:
@@ -78,9 +78,9 @@ angle 0.025   excited amplitude 0.024997   ΔE 0.00023433
 
 ## 2 · A single Gaussian, all integrals by hand
 
-Choose $\phi_a=N_a e^{-ar^2}$ with $a>0$. The one-dimensional Gaussian integral is $\sqrt{\pi/p}$, so the three-dimensional integral is $(\pi/p)^{3/2}$. Set $p=2a$ to get $N_a=(2a/\pi)^{3/4}$. Differentiating the integral with respect to $p$ supplies the second moment $\langle r^2\rangle=3/(4a)$.
+Choose $`\phi_a=N_a e^{-ar^2}`$ with $`a>0`$. The one-dimensional Gaussian integral is $`\sqrt{\pi/p}`$, so the three-dimensional integral is $`(\pi/p)^{3/2}`$. Set $p=2a$ to get $`N_a=(2a/\pi)^{3/4}`$. Differentiating the integral with respect to $p$ supplies the second moment $`\langle r^2\rangle=3/(4a)`$.
 
-For kinetic energy use $\nabla\phi_a=-2a\mathbf r\phi_a$ and integration by parts. For attraction to a nucleus of charge $Z$, integrate the angular directions first.
+For kinetic energy use $`\nabla\phi_a=-2a\mathbf r\phi_a`$ and integration by parts. For attraction to a nucleus of charge $Z$, integrate the angular directions first.
 
 ```math
 \begin{aligned}
@@ -91,7 +91,7 @@ E'(a)&=\tfrac32-Z\sqrt{2/\pi}\,a^{-1/2}.
 \end{aligned}
 ```
 
-The positive stationary exponent is $a_*=8Z^2/(9\pi)$. Its second derivative is positive. Increasing $a$ contracts the orbital, which improves attraction but increases the kinetic penalty. The optimized energy is $-4Z^2/(3\pi)$. At the optimum the scale derivative gives $2T+V=0$, even though the Gaussian is approximate.
+The positive stationary exponent is $`a_*=8Z^2/(9\pi)`$. Its second derivative is positive. Increasing $a$ contracts the orbital, which improves attraction but increases the kinetic penalty. The optimized energy is $`-4Z^2/(3\pi)`$. At the optimum the scale derivative gives $2T+V=0$, even though the Gaussian is approximate.
 
 ```python
 from scipy.integrate import quad
@@ -113,11 +113,11 @@ exponent, T, V, E, 2T+V 0.2829421210522584 0.4244131815783873 -0.848826363156775
 density at proton, Gaussian and exact 0.07644808161943585 0.3183098861837907
 ```
 
-A smooth radial Gaussian has zero slope at the origin. The exact $e^{-r}/\sqrt\pi$ has logarithmic radial derivative $-1$ there. Even satisfying the virial relation cannot establish that the nuclear cusp is correct.
+A smooth radial Gaussian has zero slope at the origin. The exact $`e^{-r}/\sqrt\pi`$ has logarithmic radial derivative $-1$ there. Even satisfying the virial relation cannot establish that the nuclear cusp is correct.
 
 ## 3 · Optimize the shape by expanding the linear space
 
-Combine normalized Gaussians with fixed exponents $a_i$. For a pair set $p=a_i+a_j$. The product has radial factor $e^{-pr^2}$. The same Gaussian integral and its derivative yield
+Combine normalized Gaussians with fixed exponents $`a_i`$. For a pair set $`p=a_i+a_j`$. The product has radial factor $e^{-pr^2}$. The same Gaussian integral and its derivative yield
 
 ```math
 S_{ij}=\left(\frac{2\sqrt{a_i a_j}}{p}\right)^{3/2},\quad
@@ -125,7 +125,7 @@ T_{ij}=S_{ij}\frac{3a_i a_j}{p},\quad
 V_{ij}=-2ZS_{ij}\sqrt{\frac p\pi}.
 ```
 
-The Rayleigh quotient is now $c^\dagger Hc/(c^\dagger Sc)$. Vary $c^*$ with the normalization enforced by a multiplier $E$. The coefficient of every independent variation must vanish, giving $Hc=ESc$. Diagonalize the positive overlap and build $X=U\,\mathrm{diag}(s^{-1/2})$ so $X^\dagger S X=I$. The normalized Ritz vectors are $X$ times the eigenvectors of the transformed Hamiltonian.
+The Rayleigh quotient is now $`c^\dagger Hc/(c^\dagger Sc)`$. Vary $`c^*`$ with the normalization enforced by a multiplier $E$. The coefficient of every independent variation must vanish, giving $Hc=ESc$. Diagonalize the positive overlap and build $`X=U\,\mathrm{diag}(s^{-1/2})`$ so $`X^\dagger S X=I`$. The normalized Ritz vectors are $X$ times the eigenvectors of the transformed Hamiltonian.
 
 ```python
 def gaussian_hydrogen(exponents, charge=1.):
@@ -192,16 +192,16 @@ largest Gaussian energy error against PySCF / Eh 1.7763568394002505e-15
 
 ## 4 · How helium changes the optimum
 
-For helium use a normalized spatial product of two $1s$ Slater functions with the same exponent $\zeta$, paired with the normalized antisymmetric singlet spin function from Q05. Each spatial factor is $\phi_\zeta=(\zeta^3/\pi)^{1/2}e^{-\zeta r}$. Each contributes $\zeta^2/2-Z\zeta$.
+For helium use a normalized spatial product of two $1s$ Slater functions with the same exponent $`\zeta`$, paired with the normalized antisymmetric singlet spin function from Q05. Each spatial factor is $`\phi_\zeta=(\zeta^3/\pi)^{1/2}e^{-\zeta r}`$. Each contributes $`\zeta^2/2-Z\zeta`$.
 
-The missing integral is the mutual repulsion. Average $1/r_{12}$ over the direction of electron 2 at fixed lengths. Put $x=\cos\theta$ and integrate the inverse square root.
+The missing integral is the mutual repulsion. Average $`1/r_{12}`$ over the direction of electron 2 at fixed lengths. Put $`x=\cos\theta`$ and integrate the inverse square root.
 
 ```math
 \frac12\int_{-1}^{1}\frac{dx}{\sqrt{r^2+s^2-2rsx}}
 =\frac{r+s-|r-s|}{2rs}=\frac1{\max(r,s)}.
 ```
 
-For the radial distribution $p(r)=4\zeta^3r^2 e^{-2\zeta r}$, split the square of positive radii into two equal triangles. In the triangle $s\le r$ the angular average is $1/r$. Substitute $x=2\zeta r$ and use the enclosed mass from Q01.
+For the radial distribution $`p(r)=4\zeta^3r^2 e^{-2\zeta r}`$, split the square of positive radii into two equal triangles. In the triangle $`s\le r`$ the angular average is $1/r$. Substitute $`x=2\zeta r`$ and use the enclosed mass from Q01.
 
 ```math
 \begin{aligned}
@@ -211,7 +211,7 @@ J&=2\int_0^\infty\frac{p(r)}r\int_0^r p(s)\,ds\,dr\\
 \end{aligned}
 ```
 
-Thus $E_{\rm He}=\zeta^2-2Z\zeta+5\zeta/8$. Completing the square gives $\zeta_*=Z-5/16$. Electron repulsion favours a more diffuse orbital. The product cannot adjust its shape to the instantaneous position of the other electron.
+Thus $`E_{\rm He}=\zeta^2-2Z\zeta+5\zeta/8`$. Completing the square gives $`\zeta_*=Z-5/16`$. Electron repulsion favours a more diffuse orbital. The product cannot adjust its shape to the instantaneous position of the other electron.
 
 ```python
 def helium(zeta):

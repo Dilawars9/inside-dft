@@ -52,24 +52,24 @@ P(\mathbf r,\mathbf r')=N(N-1)\sum_{\sigma\sigma'}\int
 |\Psi(\mathbf r\sigma,\mathbf r'\sigma',x_3,\ldots,x_N)|^2\,dx_3\cdots dx_N .
 ```
 
-The first electron can be chosen in $N$ ways and the second in $N-1$ ways. Integrating over the second position returns $(N-1)n(\mathbf r)$. At an anchor $\mathbf r$ with positive density define
+The first electron can be chosen in $N$ ways and the second in $N-1$ ways. Integrating over the second position returns $`(N-1)n(\mathbf r)`$. At an anchor $`\mathbf r`$ with positive density define
 
 ```math
 n_{\rm cond}(\mathbf r'|\mathbf r)=P(\mathbf r,\mathbf r')/n(\mathbf r),\qquad
 h_{xc}(\mathbf r,\mathbf r')=n_{\rm cond}(\mathbf r'|\mathbf r)-n(\mathbf r').
 ```
 
-For two electrons the conditional density integrates to one. In general it integrates to $N-1$. Subtracting the unconditioned density leaves $-1$ at **each** anchor. The pair density is symmetric in its arguments. The conditional density generally is not, because its denominator singles out one position. The symmetry to test is $n(\mathbf r)h_{xc}(\mathbf r,\mathbf r')=n(\mathbf r')h_{xc}(\mathbf r',\mathbf r)$.
+For two electrons the conditional density integrates to one. In general it integrates to $N-1$. Subtracting the unconditioned density leaves $-1$ at **each** anchor. The pair density is symmetric in its arguments. The conditional density generally is not, because its denominator singles out one position. The symmetry to test is $`n(\mathbf r)h_{xc}(\mathbf r,\mathbf r')=n(\mathbf r')h_{xc}(\mathbf r',\mathbf r)`$.
 
 ## 2 · Build the singlet from molecular integrals
 
-Choose real orthonormal molecular orbitals $\phi_p$. In the one-alpha, one-beta sector use the CI table $C_{pq}$. Its symmetric part describes the singlet. For a normalized singlet $C=C^T$ and $\sum|C_{pq}|^2=1$. Factoring off the normalized singlet spin function leaves a spatial amplitude
+Choose real orthonormal molecular orbitals $`\phi_p`$. In the one-alpha, one-beta sector use the CI table $`C_{pq}`$. Its symmetric part describes the singlet. For a normalized singlet $C=C^T$ and $`\sum|C_{pq}|^2=1`$. Factoring off the normalized singlet spin function leaves a spatial amplitude
 
 ```math
 \Phi(\mathbf r,\mathbf r')=\sum_{pq}\phi_p(\mathbf r)C_{pq}\phi_q(\mathbf r').
 ```
 
-In this chapter $C$ contains CI amplitudes and $U$ contains AO-to-MO coefficients. Use RHF only to choose the orbital frame. The FCI solver diagonalizes the interacting Hamiltonian in the complete finite orbital space. Compare the contraction $D=2CC^\dagger$ from tracing one coordinate with PySCF's spin-summed one-particle matrix.
+In this chapter $C$ contains CI amplitudes and $U$ contains AO-to-MO coefficients. Use RHF only to choose the orbital frame. The FCI solver diagonalizes the interacting Hamiltonian in the complete finite orbital space. Compare the contraction $`D=2CC^\dagger`$ from tracing one coordinate with PySCF's spin-summed one-particle matrix.
 
 ```python
 from pyscf import ao2mo, dft, fci
@@ -104,7 +104,7 @@ He CI shape (5, 5) total energy -2.8875948310909356 trace 1.9999999999999998
 
 ## 3 · Condition first, then evaluate the partner
 
-At a fixed anchor set $b_q=\sum_p\phi_p(\mathbf r)C_{pq}$. Orthonormality removes the second orbital sum on integration. Thus
+At a fixed anchor set $`b_q=\sum_p\phi_p(\mathbf r)C_{pq}`$. Orthonormality removes the second orbital sum on integration. Thus
 
 ```math
 P=2|\Phi|^2,\qquad n(\mathbf r)=2\sum_q |b_q|^2,\qquad
@@ -114,7 +114,7 @@ n_{\rm cond}(\mathbf r'|\mathbf r)=
 
 A full grid-pair array would grow quadratically with grid size. Conditioning first leaves a single orbital vector for each selected anchor. At a density node the quotient is undefined. Do not stabilize it by adding arbitrary charge to the denominator.
 
-For any two-electron singlet density, a spin-restricted reference can use $\varphi=\sqrt{n/2}$. This real-space orbital need not belong to the Gaussian basis. The partner density in its doubly occupied determinant is $|\varphi|^2=n/2$. The exchange and physical correlation holes therefore satisfy
+For any two-electron singlet density, a spin-restricted reference can use $`\varphi=\sqrt{n/2}`$. This real-space orbital need not belong to the Gaussian basis. The partner density in its doubly occupied determinant is $`|\varphi|^2=n/2`$. The exchange and physical correlation holes therefore satisfy
 
 ```math
 h_x=-n(\mathbf r')/2,\qquad h_c=n_{\rm cond}-n(\mathbf r')/2,
@@ -167,7 +167,7 @@ conditional density, anchor rows and partner columns
 
 Integrate over the partner position on atom-centred quadrature grids. The grid weights have units of volume. The distribution along a line through the nuclei has units of inverse volume and cannot be integrated as a radial probability without additional geometry. For an off-centre anchor even the helium conditional density can depend on angle.
 
-Check the normalization in two ways. In the continuous AO metric the partner norm is exactly $b^\dagger b$ before normalization. The grid approximation replaces the identity in the MO frame by $X^\dagger\mathrm{diag}(w)X$. An error there can survive an exact algebraic normalization.
+Check the normalization in two ways. In the continuous AO metric the partner norm is exactly $`b^\dagger b`$ before normalization. The grid approximation replaces the identity in the MO frame by $`X^\dagger\mathrm{diag}(w)X`$. An error there can survive an exact algebraic normalization.
 
 ```python
 def counts(system,anchors,level):
@@ -217,7 +217,7 @@ Coulomb repulsion counts unordered pairs. Replacing $P$ by its conditional form 
 \frac12\int n(\mathbf r)\int\frac{h_x+h_c}{|\mathbf r-\mathbf r'|}\,d^3r'\,d^3r .
 ```
 
-The exchange part integrates to $-E_H/2$. The remaining interaction correlation $U_c=\langle W\rangle-E_H/2$ can be negative because the Coulomb kernel weights nearby deficits more than distant surpluses. It excludes kinetic correlation. T07 derives the coupling integral needed to obtain the energy functional.
+The exchange part integrates to $`-E_H/2`$. The remaining interaction correlation $`U_c=\langle W\rangle-E_H/2`$ can be negative because the Coulomb kernel weights nearby deficits more than distant surpluses. It excludes kinetic correlation. T07 derives the coupling integral needed to obtain the energy functional.
 
 Compute the same quantity directly from orbital integrals. With real coefficients the bra pair indices are $p,q$ and the ket pair $r,s$. The integral pairs $p,r$ on the first electron and $q,s$ on the second. Test this permutation against the eigenvalue minus the one-electron energy.
 
@@ -245,7 +245,7 @@ He [ 0.9612496  2.0482759 -1.0241379 -0.0628883]
 
 ### Read the normalization and energy checks together
 
-For helium the saved calculation gives $\langle W\rangle=0.96125$ and $E_H/2=1.02414$ hartree. Their difference is about $-0.06289$ hartree, although the correlation hole integrates to zero. In H₂ at 6 bohr the corresponding difference grows in magnitude to about $-0.22778$ hartree. The interacting repulsion is then close to $1/6$ hartree, as expected for one electron near each centre.
+For helium the saved calculation gives $`\langle W\rangle=0.96125`$ and $`E_H/2=1.02414`$ hartree. Their difference is about $-0.06289$ hartree, although the correlation hole integrates to zero. In H₂ at 6 bohr the corresponding difference grows in magnitude to about $-0.22778$ hartree. The interacting repulsion is then close to $1/6$ hartree, as expected for one electron near each centre.
 
 The coarse grid misses the partner normalization by about $10^{-3}$ in He. In H₂ the last grid refinement does not decrease every error monotonically. The atom-centred angular and radial rules change together. Check a sequence of grids against the known sum before interpreting the last decimal place.
 
@@ -287,7 +287,7 @@ display(widgets.interactive(hole_view,
 
 ## 7 · Work through dissociation
 
-**Pin the first electron on the left at 6 bohr.** In the separated-fragment limit $n\approx n_L+n_R$ with one electron per atom. The partner approaches $n_R$. Subtract the determinant partner $(n_L+n_R)/2$ to get $h_c\approx(n_R-n_L)/2$. Adding $h_x$ leaves $h_{xc}\approx-n_L$. The missing electron is localized even though the exchange hole alone spans both centres. The integral of the correlation part is still zero.
+**Pin the first electron on the left at 6 bohr.** In the separated-fragment limit $`n\approx n_L+n_R`$ with one electron per atom. The partner approaches $`n_R`$. Subtract the determinant partner $`(n_L+n_R)/2`$ to get $`h_c\approx(n_R-n_L)/2`$. Adding $`h_x`$ leaves $`h_{xc}\approx-n_L`$. The missing electron is localized even though the exchange hole alone spans both centres. The integral of the correlation part is still zero.
 
 **Move to the midpoint.** Inversion symmetry restores equal left and right conditional probabilities. The event becomes rare as the bond length increases. The normalized curve alone hides this small probability. Evaluate the anchor density before interpreting it.
 

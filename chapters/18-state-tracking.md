@@ -128,7 +128,7 @@ def run(text):
 
 ## 3 · A controlled approach to the seam
 
-For $\Delta=E_1-E_0$ and $G=\nabla\Delta$, minimize $\|s\|^2$ subject to $\Delta+G^Ts=0$. A multiplier gives $s=-\Delta G/(G^TG)$. Damping and a displacement cap reduce failures of the local linear model. The gradients are in hartree per bohr and the positions in Å. Track the third state to detect interference from a larger manifold. Re-sort by energy for the **gap** even if a character-tracking permutation changes.
+For $`\Delta=E_1-E_0`$ and $`G=\nabla\Delta`$, minimize $`\|s\|^2`$ subject to $`\Delta+G^Ts=0`$. A multiplier gives $`s=-\Delta G/(G^TG)`$. Damping and a displacement cap reduce failures of the local linear model. The gradients are in hartree per bohr and the positions in Å. Track the third state to detect interference from a larger manifold. Re-sort by energy for the **gap** even if a character-tracking permutation changes.
 
 ```python
 start = np.array([[-1.66993513,.15372492,-1.54598035],[-1.80794153,-.03860757,-.16020698],
@@ -243,7 +243,7 @@ check(overlap(frames[0],frames[0]),np.eye(4),atol=1e-5)
 
 ## 5 · Match isolated states and diagnose subspaces
 
-Maximize $\sum_I |O_{I,\pi(I)}|^2$ under a one-to-one assignment. Choose phases to make the matched diagonal positive. At a degeneracy, only the span has an unambiguous meaning. Singular values of the two-state overlap quantify that span even if individual diagonal entries collapse. Always record when matching swaps energy order.
+Maximize $`\sum_I |O_{I,\pi(I)}|^2`$ under a one-to-one assignment. Choose phases to make the matched diagonal positive. At a degeneracy, only the span has an unambiguous meaning. Singular values of the two-state overlap quantify that span even if individual diagonal entries collapse. Always record when matching swaps energy order.
 
 ```python
 def match(O):
@@ -283,14 +283,14 @@ show(fig)
 
 ## 6 · Derive the coupling and inspect the native convention
 
-Differentiate $H|j\rangle=E_j|j\rangle$ and project on a distinct eigenstate. Orthogonality eliminates the derivative of the energy and gives
+Differentiate $`H|j\rangle=E_j|j\rangle`$ and project on a distinct eigenstate. Orthogonality eliminates the derivative of the energy and gives
 
 ```math
 d_{ij}=\langle i|\nabla j\rangle,\qquad
 \langle i|\nabla H|j\rangle=(E_j-E_i)d_{ij}.
 ```
 
-For real orthonormal states $d_{ij}=-d_{ji}$. The gap-scaled vector is symmetric. Both change sign if one state changes phase. The derivative coupling can grow as the gap closes. A finite difference of aligned state overlaps estimates $d_{ij}$ away from degeneracy.
+For real orthonormal states $`d_{ij}=-d_{ji}`$. The gap-scaled vector is symmetric. Both change sign if one state changes phase. The derivative coupling can grow as the gap closes. A finite difference of aligned state overlaps estimates $`d_{ij}`$ away from degeneracy.
 
 Inspect `NAC.numerical_nac` in `pyoqp/oqp/library/single_point.py`. In release 1.2.1 the array uses row energy **minus** column energy for the multiplier. The `nac` result contains the gap-scaled quantity. Recover its printed derivative vector using that convention. The worker needs an absolute log path and the OpenQP executable for its displaced jobs. Use a small, separated water pair to test numerical differentiation before attempting a near-degenerate system.
 

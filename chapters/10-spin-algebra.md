@@ -48,14 +48,14 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Fix a convention before touching an integral
 
-Order spin orbitals as $0\alpha,0\beta,1\alpha,1\beta,\ldots$. A determinant is the ordered product of creation operators acting on the vacuum. Its integer label is $d=\sum_p n_p2^p$. Moving an annihilator past every occupied lower index incurs one minus sign per crossing. Hence
+Order spin orbitals as $`0\alpha,0\beta,1\alpha,1\beta,\ldots`$. A determinant is the ordered product of creation operators acting on the vacuum. Its integer label is $`d=\sum_p n_p2^p`$. Moving an annihilator past every occupied lower index incurs one minus sign per crossing. Hence
 
 ```math
 a_p|d\rangle=n_p(-1)^{\sum_{q\lt p}n_q}|d-2^p\rangle,\qquad
 a_p^\dagger|d\rangle=(1-n_p)(-1)^{\sum_{q\lt p}n_q}|d+2^p\rangle .
 ```
 
-The invalid ket is never built when the prefactor vanishes. For fixed $N_\alpha,N_\beta$ there are $\binom{n}{N_\alpha}\binom{n}{N_\beta}$ determinants. A spin raise maps into a **different** sector. A square matrix constructed by discarding those destinations would erase the physics.
+The invalid ket is never built when the prefactor vanishes. For fixed $`N_\alpha,N_\beta`$ there are $`\binom{n}{N_\alpha}\binom{n}{N_\beta}`$ determinants. A spin raise maps into a **different** sector. A square matrix constructed by discarding those destinations would erase the physics.
 
 ```python
 from itertools import combinations, product
@@ -89,7 +89,7 @@ def raising(dets,n):
 
 ## 2 · Check the algebra and the phase
 
-Test $\{a_p,a_q^\dagger\}=\delta_{pq}$ on all occupations of four spin orbitals. Then flip the electron in the first spatial orbital of the high-spin determinant. Removing the second electron would have crossed the first occupied index.
+Test $`\{a_p,a_q^\dagger\}=\delta_{pq}`$ on all occupations of four spin orbitals. Then flip the electron in the first spatial orbital of the high-spin determinant. Removing the second electron would have crossed the first occupied index.
 
 ```python
 for d,p,q in product(range(16),range(4),range(4)):
@@ -111,7 +111,7 @@ for p in range(2):
 
 ## 3 · Spin adaptation is an eigenproblem
 
-With $\hbar=1$, the ladder identities imply
+With $`\hbar=1`$, the ladder identities imply
 
 ```math
 S_+=\sum_p a^\dagger_{p\alpha}a_{p\beta},\qquad
@@ -119,7 +119,7 @@ S^2=S_-S_++S_z(S_z+1),\qquad
 [S_+,S_-]=2S_z.
 ```
 
-In a fixed projection sector $M=(N_\alpha-N_\beta)/2$, form $R^\dagger R+M(M+1)I$ with $R$ the rectangular raising matrix. At zero projection, the singlets are precisely the null space of $R$. Diagonalizing within one spatial occupation gives configuration state functions (CSFs). Their signs depend on orbital order. Their projectors do not.
+In a fixed projection sector $`M=(N_\alpha-N_\beta)/2`$, form $`R^\dagger R+M(M+1)I`$ with $R$ the rectangular raising matrix. At zero projection, the singlets are precisely the null space of $R$. Diagonalizing within one spatial occupation gives configuration state functions (CSFs). Their signs depend on orbital order. Their projectors do not.
 
 ```python
 D = sector(2,1,1)
@@ -146,7 +146,7 @@ S² on singly occupied determinants
 
 ## 4 · Lift a molecular integral to determinant space
 
-For orthonormal MOs formed from AO columns $C$, $h=C^T(T+V_{\rm nuc})C$ and $g_{pqrs}=\sum_{\mu\nu\lambda\kappa} C_{\mu p} C_{\nu q} C_{\lambda r} C_{\kappa s}(\mu\nu|\lambda\kappa)$. Insert the orbital field expansion into the kinetic, nuclear attraction and pair repulsion operators. Integrating the two spin coordinates conserves each electron's spin and gives
+For orthonormal MOs formed from AO columns $C$, $`h=C^T(T+V_{\rm nuc})C`$ and $`g_{pqrs}=\sum_{\mu\nu\lambda\kappa} C_{\mu p} C_{\nu q} C_{\lambda r} C_{\kappa s}(\mu\nu|\lambda\kappa)`$. Insert the orbital field expansion into the kinetic, nuclear attraction and pair repulsion operators. Integrating the two spin coordinates conserves each electron's spin and gives
 
 ```math
 H_{\rm el}=\sum_{pq\sigma}h_{pq}a^\dagger_{p\sigma}a_{q\sigma}
@@ -154,7 +154,7 @@ H_{\rm el}=\sum_{pq\sigma}h_{pq}a^\dagger_{p\sigma}a_{q\sigma}
 a^\dagger_{p\sigma}a^\dagger_{r\tau}a_{s\tau}a_{q\sigma}.
 ```
 
-The half removes duplicated ordered pairs. Interchanging the two annihilators reverses the sign. For an occupied list $I$, the diagonal reduces to $\sum_{i\in I}h_{ii}+\tfrac12\sum_{ij\in I}[(ii|jj)-\delta_{\sigma_i\sigma_j}(ij|ji)]$. A single substitution retains the common spectator sum. A double leaves only the antisymmetrized pair integral. Three substitutions cannot connect through a two-body operator. These are the Slater–Condon rules in operator form.
+The half removes duplicated ordered pairs. Interchanging the two annihilators reverses the sign. For an occupied list $I$, the diagonal reduces to $`\sum_{i\in I}h_{ii}+\tfrac12\sum_{ij\in I}[(ii|jj)-\delta_{\sigma_i\sigma_j}(ij|ji)]`$. A single substitution retains the common spectator sum. A double leaves only the antisymmetrized pair integral. Three substitutions cannot connect through a two-body operator. These are the Slater–Condon rules in operator form.
 
 Generate only allowed annihilations. This makes the literal implementation feasible without storing a dense spin-orbital tensor.
 
@@ -182,7 +182,7 @@ def hamiltonian(D,h,g):
 
 ## 5 · Resolve spin before sorting roots
 
-Because $[H,S^2]=0$, each eigenspace $U_S$ of spin is invariant. Solve $U_S^THU_S c=Ec$. A direct energy diagonalization at degeneracy may return arbitrary mixtures. Check the commutator, Hermiticity, the restricted determinant energy and an independent PySCF FCI solver. Add nuclear repulsion exactly once.
+Because $[H,S^2]=0$, each eigenspace $`U_S`$ of spin is invariant. Solve $`U_S^THU_S c=Ec`$. A direct energy diagonalization at degeneracy may return arbitrary mixtures. Check the commutator, Hermiticity, the restricted determinant energy and an independent PySCF FCI solver. Add nuclear repulsion exactly once.
 
 ```python
 def spectrum(atom):
@@ -223,7 +223,7 @@ Lowest by spin {0: array([-7.882324, -7.749415, -7.697193]), 1: array([-7.766669
 
 ## 6 · How good is a single spin flip?
 
-From a closed core and two parallel open electrons, apply every allowed $a^\dagger_{a\beta}a_{i\alpha}$. There are $N_\alpha(n-N_\beta)$ such directions. Spin completion requires $S^2$ to map their span back into itself. For an orthonormal embedding $P$ the missing component is $(I-PP^T)S^2P$. Test that criterion independently of energies. Use the first three RHF orbitals as a chosen high-spin occupation in LiH. This is a space test at fixed orbitals.
+From a closed core and two parallel open electrons, apply every allowed $`a^\dagger_{a\beta}a_{i\alpha}`$. There are $`N_\alpha(n-N_\beta)`$ such directions. Spin completion requires $S^2$ to map their span back into itself. For an orthonormal embedding $P$ the missing component is $(I-PP^T)S^2P$. Test that criterion independently of energies. Use the first three RHF orbitals as a chosen high-spin occupation in LiH. This is a space test at fixed orbitals.
 
 ```python
 def flip_test(n,na,nb,H,S2,D):
@@ -309,7 +309,7 @@ cc-pvdz 24 MOs, 112911876 M=0 determinants, 105 single flips, 1.02e+08 GB dense 
 
 The dimension estimate alone cannot tell us which roots a flip ansatz should describe. Resolve the six lowest zero-projection methylene states by PySCF FCI and measure the fraction of each that lies in the one-flip space of a **specific** triplet reference. This is possible without constructing the full Hamiltonian.
 
-In the common orbitals, fix the alpha reference string $I_\alpha$ and beta string $I_\beta$. A determinant belongs to the span precisely if the final alpha string is obtained by deleting one occupied bit and its beta string by adding one empty bit. For normalized coefficients $C_{IJ}$ the summed weight is
+In the common orbitals, fix the alpha reference string $`I_\alpha`$ and beta string $`I_\beta`$. A determinant belongs to the span precisely if the final alpha string is obtained by deleting one occupied bit and its beta string by adding one empty bit. For normalized coefficients $`C_{IJ}`$ the summed weight is
 
 ```math
 w_{\rm SF}=\sum_{I\subset I_\alpha,\,J\supset I_\beta}|C_{IJ}|^2,\qquad

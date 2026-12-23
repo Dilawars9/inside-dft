@@ -47,15 +47,15 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Decode the three numbers before running SCF
 
-Use $\omega$ in inverse bohr and the error function partition
+Use $`\omega`$ in inverse bohr and the error function partition
 
 ```math
 \frac1r=\frac{\mathrm{erfc}(\omega r)}r+\frac{\mathrm{erf}(\omega r)}r .
 ```
 
-Write $a_S$ and $a_L$ for the exact exchange fractions at the two limits. Multiplication by the corresponding kernels gives a weight $a_S+(a_L-a_S)\mathrm{erf}(\omega r)$. The complementary coefficients in front of the model exchange must be $1-a_S$ and $1-a_L$. Correlation is a separate choice.
+Write $`a_S`$ and $`a_L`$ for the exact exchange fractions at the two limits. Multiplication by the corresponding kernels gives a weight $`a_S+(a_L-a_S)\mathrm{erf}(\omega r)`$. The complementary coefficients in front of the model exchange must be $`1-a_S`$ and $`1-a_L`$. Correlation is a separate choice.
 
-The Libxc wrapper returns $(\omega,\alpha,\beta)$ in a convention with $a_L=\alpha$ and $a_S=\alpha+\beta$. The NumInt helper instead supplies the already combined short-range fraction as its third entry.
+The Libxc wrapper returns $`(\omega,\alpha,\beta)`$ in a convention with $`a_L=\alpha`$ and $`a_S=\alpha+\beta`$. The NumInt helper instead supplies the already combined short-range fraction as its third entry.
 
 ```python
 from scipy.special import erf
@@ -77,7 +77,7 @@ weight at 0, 1, 2, 10 bohr [0.19      0.3552682 0.4887133 0.6499986]
 
 ## 2 · The molecular density
 
-Use a polar molecule with compact fluorine core orbitals and more extended valence orbitals. The closed-shell density is spin summed, $D=2C_oC_o^T$. Keep the orbital basis and grid fixed in all parameter experiments.
+Use a polar molecule with compact fluorine core orbitals and more extended valence orbitals. The closed-shell density is spin summed, $`D=2C_oC_o^T`$. Keep the orbital basis and grid fixed in all parameter experiments.
 
 ```python
 mol=gto.M(atom='F 0 0 0; H 0 0 .917',basis='cc-pvdz',verbose=0)
@@ -106,14 +106,14 @@ AO basis size 19 trace 10.0 grid 9.99999927866153
 
 ## 3 · Derive the semilocal mixture
 
-Write $E_B$ for full B88 exchange and $E_S$ for its short-range ITYH model. Algebraically the remaining long-range piece is $E_B-E_S$. Distributing the two complement coefficients yields
+Write $`E_B`$ for full B88 exchange and $`E_S`$ for its short-range ITYH model. Algebraically the remaining long-range piece is $`E_B-E_S`$. Distributing the two complement coefficients yields
 
 ```math
 E_x^{\rm sl}=(1-a_S)E_S+(1-a_L)(E_B-E_S)
 =0.35E_B+0.46E_S.
 ```
 
-Libxc ID 433 adds $0.19E_c^{\rm VWN}+0.81E_c^{\rm LYP}$. Check the actual VWN variant in its initialization routine. Using the local ingredient from the ID 402 example in chapter 02 without checking would change this definition.
+Libxc ID 433 adds $`0.19E_c^{\rm VWN}+0.81E_c^{\rm LYP}`$. Check the actual VWN variant in its initialization routine. Using the local ingredient from the ID 402 example in chapter 02 without checking would change this definition.
 
 ```python
 mix='0.35*GGA_X_B88+0.46*GGA_X_ITYH,0.19*LDA_C_VWN+0.81*GGA_C_LYP'
@@ -128,9 +128,9 @@ exact exchange metadata for components only (0.2, 0.0, 0.0)
 
 ## 4 · Resolve the short-range exchange model
 
-ITYH assigns an effective wave vector to the local B88 enhancement. Let $\epsilon_B$ be the unpolarized B88 exchange per electron. Equating its exchange strength with an effective Fermi scale gives $k^2=-9\pi n/(4\epsilon_B)$. When $\epsilon_B=-3k_F/(4\pi)$ and $n=k_F^3/(3\pi^2)$ this reduces to $k^2=k_F^2$.
+ITYH assigns an effective wave vector to the local B88 enhancement. Let $`\epsilon_B`$ be the unpolarized B88 exchange per electron. Equating its exchange strength with an effective Fermi scale gives $`k^2=-9\pi n/(4\epsilon_B)`$. When $`\epsilon_B=-3k_F/(4\pi)`$ and $`n=k_F^3/(3\pi^2)`$ this reduces to $`k^2=k_F^2`$.
 
-Define $a=\omega/(2k)$, $b=\exp[-1/(4a^2)]-1$ and $c=2a^2b+1/2$. The spherical exchange-hole attenuation integral for this model gives
+Define $`a=\omega/(2k)`$, $`b=\exp[-1/(4a^2)]-1`$ and $c=2a^2b+1/2$. The spherical exchange-hole attenuation integral for this model gives
 
 ```math
 \epsilon_S=\epsilon_B\left[1-\frac{8a}{3}
@@ -163,7 +163,7 @@ for omega in [.1,om,.7]:
 
 ## 5 · Check energy and first derivatives
 
-The energy weights apply also to derivatives at fixed $\omega$. Supply the same screening parameter to the standalone ITYH component. Its default need not equal the one inside CAM-B3LYP. Compare $e_n$ and $e_\sigma$, which determine the AO variation, as well as the integrated semilocal energy.
+The energy weights apply also to derivatives at fixed $`\omega`$. Supply the same screening parameter to the standalone ITYH component. Its default need not equal the one inside CAM-B3LYP. Compare $`e_n`$ and $`e_\sigma`$, which determine the AO variation, as well as the integrated semilocal energy.
 
 ```python
 def rows(code,r,omega):
@@ -203,7 +203,7 @@ K^u_{\mu\nu}=\sum_{\lambda\eta}D_{\lambda\eta}(\mu\lambda|\nu\eta)_u,\quad
 J_{\mu\nu}=\sum_{\lambda\eta}D_{\lambda\eta}(\mu\nu|\lambda\eta)_{1/r}.
 ```
 
-The molecular context uses a positive value for erf and a negative value for erfc. Zero selects the ordinary Coulomb integral. The context restores the original operator on exit. Explicit four-index storage costs $8N_{\rm AO}^4$ bytes in double precision. Use direct builds for larger molecules.
+The molecular context uses a positive value for erf and a negative value for erfc. Zero selects the ordinary Coulomb integral. The context restores the original operator on exit. Explicit four-index storage costs $`8N_{\rm AO}^4`$ bytes in double precision. Use direct builds for larger molecules.
 
 ```python
 def eri(omega):
@@ -264,7 +264,7 @@ orbital     short contribution      long contribution
 
 ## 8 · An independent check of the nonlocal derivative
 
-For $D(\theta)=D+2[zz^T-uu^T]$ and $z=u\cos\theta+v\sin\theta$, the derivative of the weighted exchange is $-2u^TK_m v$. Vary both occurrences of the density. Holding $K_m$ fixed would lose half this answer.
+For $`D(\theta)=D+2[zz^T-uu^T]`$ and $`z=u\cos\theta+v\sin\theta`$, the derivative of the weighted exchange is $`-2u^TK_m v`$. Vary both occurrences of the density. Holding $`K_m`$ fixed would lose half this answer.
 
 ```python
 P=O.T@Km@U
@@ -311,7 +311,7 @@ SCF energy difference 2.842170943040401e-14
 
 ## 10 · Vary the range and isolate the two mechanisms
 
-At fixed density, increasing $\omega$ shifts more of the exact exchange to the long-range weight. It also reduces the ITYH complement. The total changes by the sum. For each new model compute the energy on the original $D$ before relaxing the orbitals. Values at $\omega\ne0.33$ describe a deliberate modification of CAM-B3LYP.
+At fixed density, increasing $`\omega`$ shifts more of the exact exchange to the long-range weight. It also reduces the ITYH complement. The total changes by the sum. For each new model compute the energy on the original $D$ before relaxing the orbitals. Values at $`\omega\ne0.33`$ describe a deliberate modification of CAM-B3LYP.
 
 ```python
 scan=np.array([.12,.22,.33,.45,.6])
@@ -362,7 +362,7 @@ show(fig)
 
 ## 12 · Where does a screened two-electron integral come from?
 
-Trace one actual Gaussian contribution before contraction. For primitives with exponents $a,b$ and centers $A,B$, completing the square gives a pair exponent $p=a+b$, product center $P=(aA+bB)/p$ and prefactor $K_{ab}=\exp[-ab|A-B|^2/p]$. Use $q,Q,K_{cd}$ for the second pair. Normalization constants are omitted here because we compare a ratio for the same quartet.
+Trace one actual Gaussian contribution before contraction. For primitives with exponents $a,b$ and centers $A,B$, completing the square gives a pair exponent $p=a+b$, product center $P=(aA+bB)/p$ and prefactor $`K_{ab}=\exp[-ab|A-B|^2/p]`$. Use $`q,Q,K_{cd}`$ for the second pair. Normalization constants are omitted here because we compare a ratio for the same quartet.
 
 Write the error-function kernel as a truncated integral of Gaussians,
 
@@ -370,14 +370,14 @@ Write the error-function kernel as a truncated integral of Gaussians,
 \frac{\mathrm{erf}(\omega r)}{r}=\frac2{\sqrt\pi}\int_0^\omega \exp(-t^2r^2)\,dt .
 ```
 
-Combining both primitive pairs and integrating the two Cartesian coordinates in each direction yields a determinant $pq+(p+q)t^2$ and exponential $\exp[-pq t^2 |P-Q|^2/(pq+(p+q)t^2)]$. With $\rho=pq/(p+q)$, change variables to $u=t/\sqrt{\rho+t^2}$. The Jacobian cancels the determinant's varying power. For $\xi=\omega/\sqrt{\rho+\omega^2}$ and $T=\rho |P-Q|^2$ the unnormalized quartet is
+Combining both primitive pairs and integrating the two Cartesian coordinates in each direction yields a determinant $pq+(p+q)t^2$ and exponential $`\exp[-pq t^2 |P-Q|^2/(pq+(p+q)t^2)]`$. With $`\rho=pq/(p+q)`$, change variables to $`u=t/\sqrt{\rho+t^2}`$. The Jacobian cancels the determinant's varying power. For $`\xi=\omega/\sqrt{\rho+\omega^2}`$ and $`T=\rho |P-Q|^2`$ the unnormalized quartet is
 
 ```math
 (ss|ss)_{\rm LR}=\frac{2\pi^{5/2}K_{ab}K_{cd}}{pq\sqrt{p+q}}
 \,\xi F_0(\xi^2 T),\qquad F_0(T)=\int_0^1 e^{-Tu^2}du.
 ```
 
-Full Coulomb corresponds to $\xi=1$. A compact primitive has a large $\rho$ and therefore a small long-range fraction at coincident centers. Use exponents from the actual fluorine and hydrogen basis to make an auxiliary molecule with exactly one primitive on each center. Its normalized integral ratio cancels the common constants.
+Full Coulomb corresponds to $`\xi=1`$. A compact primitive has a large $`\rho`$ and therefore a small long-range fraction at coincident centers. Use exponents from the actual fluorine and hydrogen basis to make an auxiliary molecule with exactly one primitive on each center. Its normalized integral ratio cancels the common constants.
 
 ```python
 from scipy.special import hyp1f1
@@ -416,7 +416,7 @@ The auxiliary basis is used only for evaluating integrals. Its two functions can
 
 ## 13 · Differentiate the screening parameter
 
-In section 8 the kernel was fixed and the orbitals changed. Now the density stays fixed and the operator changes. Differentiating the upper integration limit above gives $\partial_\omega u_{\rm LR}=2\exp(-\omega^2r^2)/\sqrt\pi$. This is positive. With $a_L\gt a_S$ it makes the weighted exact exchange more negative as the range parameter increases.
+In section 8 the kernel was fixed and the orbitals changed. Now the density stays fixed and the operator changes. Differentiating the upper integration limit above gives $`\partial_\omega u_{\rm LR}=2\exp(-\omega^2r^2)/\sqrt\pi`$. This is positive. With $`a_L\gt a_S`$ it makes the weighted exact exchange more negative as the range parameter increases.
 
 The complement changes simultaneously. Differentiate the two fixed-density pieces separately by centered differences, then compare their sum with two fully relaxed energies. A stationary orbital solution removes the first-order relaxation term. The two large partial slopes almost cancel, making this a sensitive check of consistent parameter propagation.
 
@@ -448,7 +448,7 @@ step, HF, semilocal, relaxed, sum error 0.0003 [-2.2266653  2.2391676  0.0125023
 
 ## 14 · Compare two routes to vertical ionization
 
-Probe a consequence of the exchange model on a different molecule. At fixed neutral geometry the electronic vertical ionization energy is $E_{N-1}-E_N$. Removing the highest occupied electron with frozen orbital energies instead suggests $-\epsilon_{\rm HOMO}$. With approximate generalized Kohn–Sham functionals these numbers need not coincide. The difference includes curvature of the fractional-number energy and relaxation effects. It is an internal consistency check, with no experimental data used.
+Probe a consequence of the exchange model on a different molecule. At fixed neutral geometry the electronic vertical ionization energy is $`E_{N-1}-E_N`$. Removing the highest occupied electron with frozen orbital energies instead suggests $`-\epsilon_{\rm HOMO}`$. With approximate generalized Kohn–Sham functionals these numbers need not coincide. The difference includes curvature of the fractional-number energy and relaxation effects. It is an internal consistency check, with no experimental data used.
 
 Choose ammonia. Removing an electron from its nondegenerate lone-pair orbital leaves a doublet. The cation must be described by separate spin channels, so use the native functionals for both charge states.
 
@@ -507,7 +507,7 @@ print(xc.xc_reference(name))
 ['T. Yanai, D. P. Tew, and N. C. Handy,  Chem. Phys. Lett. 393, 51 (2004)']
 ```
 
-**Worked extension.** If $a_S=a_L=a$, the screened correction vanishes. The remaining semilocal exchange is $(1-a)E_B$ and the nonlocal matrix is $-aK/2$. Any residual dependence on $\omega$ would reveal a mismatch between the semilocal and exchange parameters.
+**Worked extension.** If $`a_S=a_L=a`$, the screened correction vanishes. The remaining semilocal exchange is $`(1-a)E_B`$ and the nonlocal matrix is $-aK/2$. Any residual dependence on $`\omega`$ would reveal a mismatch between the semilocal and exchange parameters.
 
 [Iikura et al. (2001)](https://doi.org/10.1063/1.1383587) introduces the short-range exchange construction. [Yanai, Tew and Handy (2004)](https://doi.org/10.1016/j.cplett.2004.06.011) defines CAM-B3LYP. The [PySCF guide](https://pyscf.org/user/dft.html) describes hybrid expressions.
 

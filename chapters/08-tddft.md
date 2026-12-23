@@ -81,7 +81,7 @@ orbital gap (eV) 6.488601151587587
 
 ## 2 · From a time-dependent projector to two amplitudes
 
-In an orthonormal MO basis the one-spin projector $P$ obeys $i\dot P=[F[P],P]$. Expand around $P_0$ and retain first order. Idempotency requires $P_0\delta P+\delta P P_0=\delta P$, so the occupied–occupied and virtual–virtual blocks vanish. The virtual–occupied component of the linearized equation is
+In an orthonormal MO basis the one-spin projector $P$ obeys $`i\dot P=[F[P],P]`$. Expand around $`P_0`$ and retain first order. Idempotency requires $`P_0\delta P+\delta P P_0=\delta P`$, so the occupied–occupied and virtual–virtual blocks vanish. The virtual–occupied component of the linearized equation is
 
 ```math
 i\dot{\delta P}_{ai}=(\epsilon_a-\epsilon_i)\delta P_{ai}+\delta F_{ai}.
@@ -99,7 +99,7 @@ Here $A$ multiplies the forward amplitude and $B$ couples the two sectors. In a 
 
 ## 3 · Build the local and gradient pieces
 
-Define $T_{ia}=(\psi_i\psi_a,\nabla(\psi_i\psi_a))$. Chapter 07 derived the four-dimensional Hessian $H$ of the semilocal volume energy with respect to density and its three gradient components. For PBE0, $H=0.75H_x^{\rm PBE}+H_c^{\rm PBE}$. The exact exchange derivative will be constructed from integrals separately.
+Define $`T_{ia}=(\psi_i\psi_a,\nabla(\psi_i\psi_a))`$. Chapter 07 derived the four-dimensional Hessian $H$ of the semilocal volume energy with respect to density and its three gradient components. For PBE0, $`H=0.75H_x^{\rm PBE}+H_c^{\rm PBE}`$. The exact exchange derivative will be constructed from integrals separately.
 
 ```math
 L_{ia,jb}=\sum_g w_g T_{ia,g}^T H_g T_{jb,g},\qquad
@@ -139,7 +139,7 @@ kernel norm 0.24680316827638948
 
 ## 4 · Work through the exchange permutations
 
-For a perturbation on one spin, $\delta K_{ai}=\sum_{pq}(ap|iq)\delta P_{pq}$. Take $p=b,q=j$ in the forward block to get $(ab|ij)$. Taking $p=j,q=b$ gives $(aj|ib)$ for the backward block. The Coulomb and semilocal responses are identical for the two directions because the spatial transition products commute. With chemists' integrals,
+For a perturbation on one spin, $`\delta K_{ai}=\sum_{pq}(ap|iq)\delta P_{pq}`$. Take $p=b,q=j$ in the forward block to get $(ab|ij)$. Taking $p=j,q=b$ gives $(aj|ib)$ for the backward block. The Coulomb and semilocal responses are identical for the two directions because the spatial transition products commute. With chemists' integrals,
 
 ```math
 A_{ia,jb}=\Delta_{ia}\delta_{ij}\delta_{ab}+2(ia|jb)+2L_{ia,jb}-a_x(ij|ab),
@@ -149,7 +149,7 @@ A_{ia,jb}=\Delta_{ia}\delta_{ij}\delta_{ab}+2(ia|jb)+2L_{ia,jb}-a_x(ij|ab),
 B_{ia,jb}=2(ia|jb)+2L_{ia,jb}-a_x(ib|ja).
 ```
 
-The symbol $a_x$ is the hybrid fraction. The repeated orbital label $a$ denotes a virtual index. Use uncompressed integrals so that reshape does not assume the wrong symmetry packing.
+The symbol $`a_x`$ is the hybrid fraction. The repeated orbital label $a$ denotes a virtual index. Use uncompressed integrals so that reshape does not assume the wrong symmetry packing.
 
 ```python
 J=ao2mo.general(mol,[O,U,O,U],compact=False).reshape(no,nv,no,nv)
@@ -192,7 +192,7 @@ gap, Hartree, semilocal, exchange, sum (eV)
 
 ## 6 · Solve TDA and inspect a natural transition pair
 
-TDA sets the backward coupling to zero. Diagonalize $A$ and normalize the spin-adapted amplitudes to one. Reshape the lowest eigenvector into an occupied by virtual matrix $X$. A singular value decomposition $X=U_h s U_e^T$ constructs optimal paired hole and particle orbitals. The squared singular values sum to one. This is independent of sign choices for the input orbitals.
+TDA sets the backward coupling to zero. Diagonalize $A$ and normalize the spin-adapted amplitudes to one. Reshape the lowest eigenvector into an occupied by virtual matrix $X$. A singular value decomposition $`X=U_h s U_e^T`$ constructs optimal paired hole and particle orbitals. The squared singular values sum to one. This is independent of sign choices for the input orbitals.
 
 ```python
 et,xt=eigh(A)
@@ -211,7 +211,7 @@ TDA roots (eV) [4.019007  7.1761035 7.8980102 8.1683217 8.6192399 9.2166857] lea
 
 ## 7 · Solve the full equation using positive square roots
 
-With $P=X+Y$, $Q=X-Y$, addition and subtraction give $(A+B)P=\Omega Q$ and $(A-B)Q=\Omega P$. Let $R=(A-B)^{1/2}$. Substituting $P=Rz/\sqrt{\Omega}$ yields a real symmetric eigenproblem,
+With $P=X+Y$, $Q=X-Y$, addition and subtraction give $`(A+B)P=\Omega Q`$ and $`(A-B)Q=\Omega P`$. Let $R=(A-B)^{1/2}$. Substituting $`P=Rz/\sqrt{\Omega}`$ yields a real symmetric eigenproblem,
 
 ```math
 R(A+B)Rz=\Omega^2 z,\qquad
@@ -244,7 +244,7 @@ TDDFT roots (eV) [3.9934702 7.1703261 7.8924424 8.1574112 8.6187542 9.1384391] b
 
 ## 8 · Transition dipoles and oscillator strengths
 
-For a singlet the normalized alpha and beta channels add with the factor $\sqrt2$. A real, symmetric electric dipole operator couples to $X+Y$. In the length gauge, up to a common sign for electron charge,
+For a singlet the normalized alpha and beta channels add with the factor $`\sqrt2`$. A real, symmetric electric dipole operator couples to $X+Y$. In the length gauge, up to a common sign for electron charge,
 
 ```math
 d_{xk}=\sqrt2\sum_{ia}\langle i|r_x|a\rangle P_{ia,k},\qquad
@@ -312,7 +312,7 @@ TDDFT max errors in Eh and f 1.228739332503892e-13 9.812289869515212e-14
 
 ## 10 · Close the loop to static response
 
-By completeness of the $z$ vectors, $P\Omega^{-1}P^T=(A+B)^{-1}$ with $\Omega$ now a diagonal matrix of excitation energies. Consequently the sum over all roots and the static linear solve must agree in this basis.
+By completeness of the $z$ vectors, $`P\Omega^{-1}P^T=(A+B)^{-1}`$ with $`\Omega`$ now a diagonal matrix of excitation energies. Consequently the sum over all roots and the static linear solve must agree in this basis.
 
 ```math
 \alpha_{xy}(0)=2\sum_k\frac{d_{xk}d_{yk}}{\Omega_k}
@@ -436,14 +436,14 @@ initial dimension 16 projections [0.9978837 0.9980964 0.9957502 0.9973602 0.9978
 
 ## 14 · Build the spin-triplet channel from a polarized kernel
 
-For the spin-conserving triplet fluctuation, the alpha and beta first-order densities have opposite signs. The total charge perturbation vanishes, eliminating the direct Coulomb response. The same-spin exchange variation remains. At the unpolarized reference define the spin-resolved Cartesian Hessian $H_{st}$ by differentiating with respect to $R_s=(n_s,\nabla n_s)$. The alpha potential responds as
+For the spin-conserving triplet fluctuation, the alpha and beta first-order densities have opposite signs. The total charge perturbation vanishes, eliminating the direct Coulomb response. The same-spin exchange variation remains. At the unpolarized reference define the spin-resolved Cartesian Hessian $`H_{st}`$ by differentiating with respect to $`R_s=(n_s,\nabla n_s)`$. The alpha potential responds as
 
 ```math
 \delta V_a^{S}\propto (H_{aa}+H_{ab})\delta R_a,\qquad
 \delta V_a^{T}\propto (H_{aa}-H_{ab})\delta R_a .
 ```
 
-For a common variation of total density $\delta R_a=\delta R/2$. Thus $H_{aa}+H_{ab}=2H$ for the unpolarized $H$ used earlier. Verify that relation after projection. It fixes the triplet normalization without introducing another factor of two.
+For a common variation of total density $`\delta R_a=\delta R/2`$. Thus $`H_{aa}+H_{ab}=2H`$ for the unpolarized $H$ used earlier. Verify that relation after projection. It fixes the triplet normalization without introducing another factor of two.
 
 ```python
 spin_sum=np.zeros_like(L)
@@ -472,7 +472,7 @@ polarized tensor axes (2, 4, 2, 4, 136) charge kernel error 1.0408340855860843e-
 
 ## 15 · Distinguish two causes of darkness
 
-The triplet blocks in this convention are $A_T=\Delta+L_T-a_xK_A$ and $B_T=L_T-a_xK_B$. Form both. For a spin-independent electric operator the two opposite spin amplitudes cancel. This selection rule is distinct from the spatial symmetry of the lowest singlet. Real spin–orbit coupling can mix spin states, which the present nonrelativistic calculation excludes.
+The triplet blocks in this convention are $`A_T=\Delta+L_T-a_xK_A`$ and $`B_T=L_T-a_xK_B`$. Form both. For a spin-independent electric operator the two opposite spin amplitudes cancel. This selection rule is distinct from the spatial symmetry of the lowest singlet. Real spin–orbit coupling can mix spin states, which the present nonrelativistic calculation excludes.
 
 ```python
 AT=np.diag(gap.ravel())+spin_diff-a*Ka

@@ -86,6 +86,10 @@ def render(path):
             # GitHub math fences keep TeX alignment and subscripts intact.
             text = re.sub(r"\$\$(.*?)\$\$", lambda m: "```math\n" + m[1].strip() + "\n```",
                           cell.source, flags=re.S)
+            # GitHub unescapes punctuation such as \, and \{ before MathJax.
+            # Protect inline TeX with GitHub's dollar + code-span syntax.
+            text = re.sub(r"\$([^$\n`]+)\$", lambda m: "$`" + m[1] + "`$"
+                          if re.search(r"[\\_*<>]", m[1]) else m[0], text)
             blocks.append(text.strip())
         elif cell.cell_type == "code":
             if cell.execution_count is None:

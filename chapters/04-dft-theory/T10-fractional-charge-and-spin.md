@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Construct a triangular domain of exact ensembles
 
-Use three integer states of an isolated hydrogen nucleus, the empty state and the two degenerate spin projections of one electron. With $a,b\ge0$ and $a+b\le1$ assign the statistical weights $1-a-b,a,b$. At fixed nuclei the exact ensemble energy is
+Use three integer states of an isolated hydrogen nucleus, the empty state and the two degenerate spin projections of one electron. With $`a,b\ge0`$ and $`a+b\le1`$ assign the statistical weights $1-a-b,a,b$. At fixed nuclei the exact ensemble energy is
 
 ```math
 E(a,b)=(1-a-b)E_0+(a+b)E_1 .
@@ -60,7 +60,7 @@ The midpoint of the first path has half an electron on average. The midpoint of 
 
 ## 2 · Derive the mean-field error by hand
 
-Let $\phi$ be the normalized spatial orbital, $h=\langle\phi|\hat h|\phi\rangle$ and $J=(\phi\phi|\phi\phi)$. The spin densities are $a|\phi|^2$ and $b|\phi|^2$. For conventional independent fractional occupations, Hartree and Fock exchange give
+Let $`\phi`$ be the normalized spatial orbital, $`h=\langle\phi|\hat h|\phi\rangle`$ and $`J=(\phi\phi|\phi\phi)`$. The spin densities are $`a|\phi|^2`$ and $`b|\phi|^2`$. For conventional independent fractional occupations, Hartree and Fock exchange give
 
 ```math
 E_H=\tfrac12(a+b)^2J,\qquad E_x^{\rm HF}=-\tfrac12(a^2+b^2)J,\qquad
@@ -97,7 +97,7 @@ HF terms at half spin (np.float64(-0.46658184955727544), np.float64(0.3873029719
 
 ## 3 · Assemble spin-dependent PBE and PBE0
 
-Make one evaluator for any normalized real orbital represented by an AO coefficient vector $c$. At each point compute $\phi=Xc$ and $\nabla|\phi|^2=2\phi\nabla\phi$. The spin-polarized Libxc input has shape $(2,4,G)$ for spin, value plus three derivatives and grid point. Its return is energy per **total electron**. Integrate against $(a+b)|\phi|^2$. Avoid a zero-density quotient by returning zero at the empty endpoint.
+Make one evaluator for any normalized real orbital represented by an AO coefficient vector $c$. At each point compute $`\phi=Xc`$ and $`\nabla|\phi|^2=2\phi\nabla\phi`$. The spin-polarized Libxc input has shape $(2,4,G)$ for spin, value plus three derivatives and grid point. Its return is energy per **total electron**. Integrate against $`(a+b)|\phi|^2`$. Avoid a zero-density quotient by returning zero at the empty endpoint.
 
 For PBE0 use one quarter of Fock exchange, three quarters of PBE exchange and all PBE correlation. We separate the components explicitly. The exact exchange fraction does not multiply the Hartree or correlation terms. Libxc supplies the two semilocal formulas. The occupations, orbital contractions, weights and energy assembly below are our own.
 
@@ -150,7 +150,7 @@ d_q(q)=E_M(q,0)-q E_M(1,0),\qquad
 d_s(t)=E_M(1-t,t)-E_M(1,0).
 ```
 
-The vacuum has energy zero here. The absolute error on the charge edge relative to $qh$ is $d_q(q)+q[E_M(1,0)-h]$. This decomposition separates an error already present for a whole electron from an additional preference for fractional populations. Negative $d_q$ favours distributing charge between equivalent fragments. Positive $d_s$ penalizes a spin-symmetric mixture.
+The vacuum has energy zero here. The absolute error on the charge edge relative to $qh$ is $`d_q(q)+q[E_M(1,0)-h]`$. This decomposition separates an error already present for a whole electron from an additional preference for fractional populations. Negative $`d_q`$ favours distributing charge between equivalent fragments. Positive $`d_s`$ penalizes a spin-symmetric mixture.
 
 ```python
 x = np.linspace(0.,1.,41)
@@ -199,11 +199,11 @@ PBE0 1.0 0.0 difference 0.0
 
 ## 5 · Predict two dissociation limits from the atom
 
-In the symmetric gerade orbital of H₂⁺ the single alpha electron puts half its density on each distant site. Relative to neutral H plus a proton the limiting error is $2d_q(1/2)$. The exact one-electron ground state remains symmetry-adapted at finite separation. The error is in the energetic preference for sharing relative to separated integer fragments.
+In the symmetric gerade orbital of H₂⁺ the single alpha electron puts half its density on each distant site. Relative to neutral H plus a proton the limiting error is $`2d_q(1/2)`$. The exact one-electron ground state remains symmetry-adapted at finite separation. The error is in the energetic preference for sharing relative to separated integer fragments.
 
-For restricted H₂ the same spatial orbital holds one electron of each spin. Each distant atom sees half alpha and half beta. Relative to two neutral H atoms the limiting error is $2d_s(1/2)$. For RHF this is $J/2$. A singlet made of two separated open shells requires more than the single doubly occupied orbital.
+For restricted H₂ the same spatial orbital holds one electron of each spin. Each distant atom sees half alpha and half beta. Relative to two neutral H atoms the limiting error is $`2d_s(1/2)`$. For RHF this is $J/2$. A singlet made of two separated open shells requires more than the single doubly occupied orbital.
 
-Use the analytic symmetric coefficient vector $c=(1,1)/\sqrt{2(1+S_{12})}$. Symmetry and the minimal basis leave only one even spatial direction. Compute the total molecular energies directly. Include the nuclear repulsion once. For comparison, diagonalize the one-electron problem and solve neutral full CI in the same basis.
+Use the analytic symmetric coefficient vector $`c=(1,1)/\sqrt{2(1+S_{12})}`$. Symmetry and the minimal basis leave only one even spatial direction. Compute the total molecular energies directly. Include the nuclear repulsion once. For comparison, diagonalize the one-electron problem and solve neutral full CI in the same basis.
 
 ```python
 def stretch(R):
@@ -237,7 +237,7 @@ R 48.0 ion [ 0.        -0.1217616 -0.090772 ] neutral [0.3768863 0.1101011 0.172
 
 ## 6 · Resolve the remaining long-range term
 
-At finite $R$ even nonoverlapping fragments interact. For two well-separated normalized 1s functions the Coulomb integral of the bonding orbital approaches $(J+1/R)/2$. Its one-electron core energy approaches $h-1/R$. Substitute these into the energy expressions with Fock fraction $a_x$. The semilocal contributions add over nonoverlapping densities.
+At finite $R$ even nonoverlapping fragments interact. For two well-separated normalized 1s functions the Coulomb integral of the bonding orbital approaches $(J+1/R)/2$. Its one-electron core energy approaches $h-1/R$. Substitute these into the energy expressions with Fock fraction $`a_x`$. The semilocal contributions add over nonoverlapping densities.
 
 ```math
 \begin{aligned}
@@ -266,7 +266,7 @@ np.testing.assert_allclose(corrected,pred,atol=3e-5,rtol=0)
 
 ### Turn the atomic errors into molecular numbers
 
-For PBE the half-charge deviation is about $-1.728$ eV per H. Doubling it predicts a limiting offset of $-3.455$ eV for H₂⁺ relative to separated integer fragments. Equal spin mixing costs about $+1.498$ eV per H, predicting $+2.996$ eV for restricted H₂. At 24 bohr the ionic curve still contains about $27.21/(4\times24)=0.283$ eV of long-range repulsion.
+For PBE the half-charge deviation is about $-1.728$ eV per H. Doubling it predicts a limiting offset of $-3.455$ eV for H₂⁺ relative to separated integer fragments. Equal spin mixing costs about $+1.498$ eV per H, predicting $+2.996$ eV for restricted H₂. At 24 bohr the ionic curve still contains about $`27.21/(4\times24)=0.283`$ eV of long-range repulsion.
 
 PBE0 makes the charge deviation smaller in magnitude in this example, while the spin deviation grows to about 2.377 eV per atom. HF eliminates the charge curvature here but raises the midpoint spin error to about 5.270 eV. Ranking these methods on only one edge would obscure the other error.
 
@@ -306,7 +306,7 @@ display(widgets.interactive(error_view,method=widgets.Dropdown(options=names,val
 
 ## 8 · What would change in a larger calculation?
 
-**Allow spin symmetry breaking.** An unrestricted determinant can place opposite spins on different sites. That may lower the neutral energy at long range while losing a pure singlet. Inspect $\langle S^2\rangle$ and compare with the correlated state before interpreting this as a correction to the functional.
+**Allow spin symmetry breaking.** An unrestricted determinant can place opposite spins on different sites. That may lower the neutral energy at long range while losing a pure singlet. Inspect $`\langle S^2\rangle`$ and compare with the correlated state before interpreting this as a correction to the functional.
 
 **Enlarge the basis.** The atomic orbitals can relax as the occupations change. A frozen-orbital scan and a relaxed ensemble calculation then answer different questions. The HF straight line on the one-electron charge edge relies on complete equal-spin self-interaction cancellation. It does not imply linearity for general many-electron fragments.
 

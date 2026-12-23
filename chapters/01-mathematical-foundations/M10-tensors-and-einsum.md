@@ -139,7 +139,7 @@ reconstructed RHF / Eh -7.861864769808643  reference -7.861864769808645
 
 ## 3 · Transform four indices one at a time
 
-Insert $\phi_p=\sum_\mu\chi_\mu C_{\mu p}$ at each orbital position. Coefficients from the two conjugated orbitals acquire stars. Pull the coefficients outside the integrals. No extra overlap matrix belongs here. The AO integrals already contain the products of basis functions.
+Insert $`\phi_p=\sum_\mu\chi_\mu C_{\mu p}`$ at each orbital position. Coefficients from the two conjugated orbitals acquire stars. Pull the coefficients outside the integrals. No extra overlap matrix belongs here. The AO integrals already contain the products of basis functions.
 
 ```math
 (pq|rs)=
@@ -148,7 +148,7 @@ C_{\lambda r}^* C_{\eta s}
 (\mu\nu|\lambda\eta).
 ```
 
-For one output element this is a sum over four AO indices. Computing all $n^4$ outputs independently would take order $n^8$ work. First contract $\mu$ once for all the other indices, then reuse the result.
+For one output element this is a sum over four AO indices. Computing all $n^4$ outputs independently would take order $n^8$ work. First contract $`\mu`$ once for all the other indices, then reuse the result.
 
 ```math
 T_{p\nu\lambda\eta}=\sum_\mu C_{\mu p}^*(\mu\nu|\lambda\eta),
@@ -210,7 +210,7 @@ For the rest of the chapter use $i,j$ for occupied and $a,b$ for virtual spatial
 
 Build the denominator with four one-dimensional arrays on four different axes. A singleton dimension tells NumPy which axis can be repeated. The stored order here is **i, a, j, b** throughout.
 
-For clarity, derive the closed-shell spin factors. Write $A=(ia|jb)$ and $B=(ib|ja)$. The antisymmetrized spin-orbital coupling is $A\delta_{\sigma_i\sigma_a}\delta_{\sigma_j\sigma_b}-B\delta_{\sigma_i\sigma_b}\delta_{\sigma_j\sigma_a}$. Sum its square over the four spin labels. Each squared term has four allowed assignments. The cross term requires all four spins equal and has two assignments.
+For clarity, derive the closed-shell spin factors. Write $A=(ia|jb)$ and $B=(ib|ja)$. The antisymmetrized spin-orbital coupling is $`A\delta_{\sigma_i\sigma_a}\delta_{\sigma_j\sigma_b}-B\delta_{\sigma_i\sigma_b}\delta_{\sigma_j\sigma_a}`$. Sum its square over the four spin labels. Each squared term has four allowed assignments. The cross term requires all four spins equal and has two assignments.
 
 ```math
 \frac14(4A^2+4B^2-4AB)=A^2+B^2-AB.
@@ -277,7 +277,7 @@ Swapping both electron pairs gives $(jb|ia)=(ia|jb)$. It preserves the shape and
 
 ## 6 · Inspect a pair block
 
-Select two occupied indices. Each image has local virtual indices $a$ on rows and $b$ on columns. The first two panels share a colour scale and transpose into each other. The third uses its own scale for signed energy contributions. For $i=j$ the integral block is symmetric. Switch to $i\ne j$ and find which virtual pair makes the difference visible. A simultaneous sign change of an MO can alter integral colours without changing the energy.
+Select two occupied indices. Each image has local virtual indices $a$ on rows and $b$ on columns. The first two panels share a colour scale and transpose into each other. The third uses its own scale for signed energy contributions. For $i=j$ the integral block is symmetric. Switch to $`i\ne j`$ and find which virtual pair makes the difference visible. A simultaneous sign change of an MO can alter integral colours without changing the energy.
 
 ```python
 def pair_view(i,j):

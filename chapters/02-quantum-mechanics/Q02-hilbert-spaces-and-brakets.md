@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · From vectors to a Hilbert space
 
-A ket $|\psi\rangle$ denotes a vector independently of the coordinates chosen to represent it. Its bra $\langle\psi|$ is the rule that takes a ket $|\phi\rangle$ to the complex number $\langle\psi|\phi\rangle$. We use the physics convention of linearity in the second argument.
+A ket $`|\psi\rangle`$ denotes a vector independently of the coordinates chosen to represent it. Its bra $`\langle\psi|`$ is the rule that takes a ket $`|\phi\rangle`$ to the complex number $`\langle\psi|\phi\rangle`$. We use the physics convention of linearity in the second argument.
 
 ```math
 \langle a\psi+b\eta|\phi\rangle
@@ -55,7 +55,7 @@ A ket $|\psi\rangle$ denotes a vector independently of the coordinates chosen to
 
 A Hilbert space is an inner-product space complete in the norm induced by that product. Completeness means that if a sequence becomes arbitrarily close to itself in the tail, it has a limit inside the space. Square-integrable functions, identified when equal almost everywhere, form such a space. A finite collection of independent Gaussian functions spans a complete finite-dimensional subspace. Its span still misses most molecular wavefunctions.
 
-In a discrete orthonormal basis, taking the bra is conjugate transposition of the coordinate column. With nonorthogonal AOs arranged as a row $X=(|\chi_1\rangle,\ldots,|\chi_K\rangle)$, write $|\psi\rangle=Xc$. Then $\langle\psi|=c^\dagger X^\dagger$ and the row acting on **another coefficient column** is $c^\dagger S$, where $S=X^\dagger X$.
+In a discrete orthonormal basis, taking the bra is conjugate transposition of the coordinate column. With nonorthogonal AOs arranged as a row $`X=(|\chi_1\rangle,\ldots,|\chi_K\rangle)`$, write $`|\psi\rangle=Xc`$. Then $`\langle\psi|=c^\dagger X^\dagger`$ and the row acting on **another coefficient column** is $`c^\dagger S`$, where $`S=X^\dagger X`$.
 
 ## 2 · A two-function molecular example
 
@@ -92,13 +92,13 @@ bra acting on coefficients [0.9853219 0.6739977]
 
 ## 3 · Coordinates and overlaps answer different questions
 
-The expansion coefficients are $c^\mu$ in $|\psi\rangle=\sum_\mu|\chi_\mu\rangle c^\mu$. Contract with a basis bra. Each result is an overlap $b_\nu$, sometimes called a covariant component.
+The expansion coefficients are $`c^\mu`$ in $`|\psi\rangle=\sum_\mu|\chi_\mu\rangle c^\mu`$. Contract with a basis bra. Each result is an overlap $`b_\nu`$, sometimes called a covariant component.
 
 ```math
 b_\nu=\langle\chi_\nu|\psi\rangle=\sum_\mu S_{\nu\mu}c^\mu,\qquad b=Sc.
 ```
 
-For each normalized AO the squared overlap is the probability for a separate yes/no projection. Adding them would give $\sum_\nu |b_\nu|^2=c^\dagger S^2c$. The required normalization is $c^\dagger S c$. The difference is an overlap of alternatives. The outcomes of the two questions are not mutually exclusive.
+For each normalized AO the squared overlap is the probability for a separate yes/no projection. Adding them would give $`\sum_\nu |b_\nu|^2=c^\dagger S^2c`$. The required normalization is $`c^\dagger S c`$. The difference is an overlap of alternatives. The outcomes of the two questions are not mutually exclusive.
 
 ```python
 b = S@c
@@ -115,11 +115,11 @@ separate yes probabilities [0.9708592 0.4542728]  sum 1.4251320328269603
 correct total 1.0
 ```
 
-For a direct counterexample take the He function itself as the target. Its overlap with itself is one. The H test still has probability $|S_{12}|^2$. These probabilities refer to different experiments on identically prepared copies.
+For a direct counterexample take the He function itself as the target. Its overlap with itself is one. The H test still has probability $`|S_{12}|^2`$. These probabilities refer to different experiments on identically prepared copies.
 
 ## 4 · Construct the dual basis
 
-We need bras that extract coefficients exactly. Seek a second list $Y=XM$ satisfying $Y^\dagger X=I$. This gives $M^\dagger S=I$. Hermiticity implies $M=S^{-1}$. In a two-function real basis with off-diagonal overlap $s$, the first dual function is $(\chi_1-s\chi_2)/(1-s^2)$. Taking its overlap with $\chi_2$ cancels both terms.
+We need bras that extract coefficients exactly. Seek a second list $Y=XM$ satisfying $`Y^\dagger X=I`$. This gives $`M^\dagger S=I`$. Hermiticity implies $M=S^{-1}$. In a two-function real basis with off-diagonal overlap $s$, the first dual function is $`(\chi_1-s\chi_2)/(1-s^2)`$. Taking its overlap with $`\chi_2`$ cancels both terms.
 
 ```math
 \langle\chi^\mu|\chi_\nu\rangle=\delta^\mu_\nu,\qquad
@@ -151,18 +151,18 @@ dual against original
 squared norms of the duals [1.407344 1.407344]
 ```
 
-An individual outer product $|\chi_\mu\rangle\langle\chi^\mu|$ extracts one expansion term. It is generally an oblique projection. A dual bra has no reason to equal the original ket's adjoint, so individual terms in this resolution do not automatically describe physical yes/no measurements.
+An individual outer product $`|\chi_\mu\rangle\langle\chi^\mu|`$ extracts one expansion term. It is generally an oblique projection. A dual bra has no reason to equal the original ket's adjoint, so individual terms in this resolution do not automatically describe physical yes/no measurements.
 
 ## 5 · Orthogonal projection in coefficient space
 
-Let columns of $B$ select a subspace in AO coordinates. Minimize $\|Xc-XBa\|^2$. Requiring the residual to be perpendicular to all columns of $XB$ gives $B^\dagger S(c-Ba)=0$. Back substitution gives a map on coefficients.
+Let columns of $B$ select a subspace in AO coordinates. Minimize $`\|Xc-XBa\|^2`$. Requiring the residual to be perpendicular to all columns of $XB$ gives $`B^\dagger S(c-Ba)=0`$. Back substitution gives a map on coefficients.
 
 ```math
 Pc=B(B^\dagger S B)^{-1}B^\dagger S c,\qquad
 P^2=P,\qquad P^\dagger S=SP.
 ```
 
-Multiplying two copies cancels the central Gram matrix. The last identity follows by taking the adjoint and using the Hermiticity of $S$ and $B^\dagger S B$. In this representation $P$ can look asymmetric even for a physically self-adjoint projection. The AO **integral** matrix of the projector is $SP$. For a normalized state its probability is $\langle\psi|\hat P|\psi\rangle=c^\dagger SPc=\|XPc\|^2$.
+Multiplying two copies cancels the central Gram matrix. The last identity follows by taking the adjoint and using the Hermiticity of $S$ and $`B^\dagger S B`$. In this representation $P$ can look asymmetric even for a physically self-adjoint projection. The AO **integral** matrix of the projector is $SP$. For a normalized state its probability is $`\langle\psi|\hat P|\psi\rangle=c^\dagger SPc=\|XPc\|^2`$.
 
 ```python
 def metric_projector(B, S):
@@ -195,7 +195,7 @@ H alone 0.4542728389969444  complement of He 0.029140806169984327
 
 ## 6 · Build an exclusive pair of alternatives
 
-Choose two orthonormal directions by symmetric orthogonalization. Diagonalize $S=U s U^\dagger$ and form $L=U s^{-1/2}U^\dagger$. Now $L^\dagger S L=I$. The columns of $XL$ are orthonormal mixtures of the original functions. Their two projectors sum to the identity on our span. The resulting probabilities depend on this choice of orthonormal directions.
+Choose two orthonormal directions by symmetric orthogonalization. Diagonalize $`S=U s U^\dagger`$ and form $`L=U s^{-1/2}U^\dagger`$. Now $`L^\dagger S L=I`$. The columns of $XL$ are orthonormal mixtures of the original functions. Their two projectors sum to the identity on our span. The resulting probabilities depend on this choice of orthonormal directions.
 
 ```python
 e,U = np.linalg.eigh(S)
@@ -214,7 +214,7 @@ orthogonalized probabilities [0.8064171 0.1935829] sum 0.9999999999999998
 
 ### Move beyond the minimal basis
 
-Use a cc-pVDZ target orbital and ask how well the entire original STO-3G span represents it. The cross-basis overlap $B_{\mu i}=\langle\chi_\mu|\eta_i\rangle$ gives the two overlaps $b=Bd$ with the larger target $|\varphi\rangle=Y_{\rm large}d$. The squared norm retained is $b^\dagger S^{-1}b$. Compare with PySCF's orbital projection. Verify the argument order in the source.
+Use a cc-pVDZ target orbital and ask how well the entire original STO-3G span represents it. The cross-basis overlap $`B_{\mu i}=\langle\chi_\mu|\eta_i\rangle`$ gives the two overlaps $b=Bd$ with the larger target $`|\varphi\rangle=Y_{\rm large}d`$. The squared norm retained is $`b^\dagger S^{-1}b`$. Compare with PySCF's orbital projection. Verify the argument order in the source.
 
 ```python
 from pyscf.scf.addons import project_mo_nr2nr
@@ -236,7 +236,7 @@ retained norm² 0.9871144629236702  outside minimal span 0.012885537076329778
 
 ## 7 · Rotate the question and hold the state fixed
 
-Draw the two initial AOs as unit vectors in orthonormal coordinates. Their angle comes from $S_{12}$. Rotate the first test direction by a chosen angle from He towards H. The second test can either stay on H or follow the exact perpendicular. The occupied orbital never moves. Each probability is a squared projection.
+Draw the two initial AOs as unit vectors in orthonormal coordinates. Their angle comes from $`S_{12}`$. Rotate the first test direction by a chosen angle from He towards H. The second test can either stay on H or follow the exact perpendicular. The occupied orbital never moves. Each probability is a squared projection.
 
 At zero rotation, select the fixed H test to reproduce section 3. Switch to its perpendicular alternative and watch the sum. Rotate the first test through the black arrow to obtain probability one.
 

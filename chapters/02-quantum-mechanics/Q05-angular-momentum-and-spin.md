@@ -6,7 +6,7 @@
 
 **How can a real p orbital have zero average angular momentum about z while every measurement gives a nonzero result?** Derive the ladder matrices, connect them to real atomic functions, then examine what survives in a linear molecule. Finish by coupling two spin-½ particles and checking a triplet oxygen calculation.
 
-Bring Q03's distinction between a mean and an eigenvalue and M10's index conventions. We use $\hbar=1$. Restore one factor of $\hbar$ for a component and two for its square. The angular algebra is exact. The oxygen orbitals come from an approximate nonrelativistic calculation. We do not include spin–orbit coupling.
+Bring Q03's distinction between a mean and an eigenvalue and M10's index conventions. We use $`\hbar=1`$. Restore one factor of $`\hbar`$ for a component and two for its square. The angular algebra is exact. The oxygen orbitals come from an approximate nonrelativistic calculation. We do not include spin–orbit coupling.
 
 **Run the experiment.** Use Runtime → Run all on a fresh Colab CPU or the [local setup](https://github.com/Dilawars9/inside-dft#run-locally). No repository checkout is needed in Colab. The printed numbers and static plots are saved. Run the control cell to move the slider.
 
@@ -45,20 +45,20 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Derive a commutator from the operator action
 
-The commutator is $[A,B]=AB-BA$. Apply $x$ and $p_x=-i\partial_x$ in both orders to a differentiable test function. The product rule leaves $[x,p_x]f=if$. A derivative in y commutes with multiplication by x. Collect these results as $[r_i,p_j]=i\delta_{ij}$.
+The commutator is $[A,B]=AB-BA$. Apply $x$ and $`p_x=-i\partial_x`$ in both orders to a differentiable test function. The product rule leaves $`[x,p_x]f=if`$. A derivative in y commutes with multiplication by x. Collect these results as $`[r_i,p_j]=i\delta_{ij}`$.
 
-Define $\mathbf L=\mathbf r\times\mathbf p$. Then $L_x=yp_z-zp_y$ and $L_y=zp_x-xp_z$. Expand their commutator. Two terms vanish because the factors commute. In the first surviving term $p_z z=z p_z-i$. In the other $z p_z=p_z z+i$.
+Define $`\mathbf L=\mathbf r\times\mathbf p`$. Then $`L_x=yp_z-zp_y`$ and $`L_y=zp_x-xp_z`$. Expand their commutator. Two terms vanish because the factors commute. In the first surviving term $`p_z z=z p_z-i`$. In the other $`z p_z=p_z z+i`$.
 
 ```math
 [L_x,L_y]=[yp_z,zp_x]+[zp_y,xp_z]
 =-iyp_x+ixp_y=iL_z.
 ```
 
-Cyclic permutations give the other two. With $[AB,C]=A[B,C]+[A,C]B$, the contributions to $[L_x^2+L_y^2,L_z]$ cancel. Therefore $[L^2,L_z]=0$. We can choose joint eigenstates of the squared magnitude and one component even though the three components do not commute with one another.
+Cyclic permutations give the other two. With $[AB,C]=A[B,C]+[A,C]B$, the contributions to $`[L_x^2+L_y^2,L_z]`$ cancel. Therefore $`[L^2,L_z]=0`$. We can choose joint eigenstates of the squared magnitude and one component even though the three components do not commute with one another.
 
 ## 2 · Find the matrix elements without memorizing a table
 
-Use $\mathbf J$ for any angular momentum with this algebra. Set $J_\pm=J_x\pm iJ_y$. The commutator $[J_z,J_\pm]=\pm J_\pm$ shows that applying a ladder operator changes $m$ by one. Since $J_- = J_+^\dagger$,
+Use $`\mathbf J`$ for any angular momentum with this algebra. Set $`J_\pm=J_x\pm iJ_y`$. The commutator $`[J_z,J_\pm]=\pm J_\pm`$ shows that applying a ladder operator changes $m$ by one. Since $`J_- = J_+^\dagger`$,
 
 ```math
 \|J_+|jm\rangle\|^2
@@ -66,7 +66,7 @@ Use $\mathbf J$ for any angular momentum with this algebra. Set $J_\pm=J_x\pm iJ
 =\langle J^2\rangle-m^2-m.
 ```
 
-Call the largest allowed projection $j$. At the top this norm vanishes, fixing the squared angular momentum to $j(j+1)$. The lowering norm vanishes at $m=-j$. The number of steps from $-j$ to $j$ is the integer $2j$. Orbital functions on the sphere have integer $\ell$. Spin may also be half-integer.
+Call the largest allowed projection $j$. At the top this norm vanishes, fixing the squared angular momentum to $j(j+1)$. The lowering norm vanishes at $m=-j$. The number of steps from $-j$ to $j$ is the integer $2j$. Orbital functions on the sphere have integer $`\ell`$. Spin may also be half-integer.
 
 Choose phases so the raising element is nonnegative. In descending order of $m$, a raise moves one row upwards from the source column.
 
@@ -117,11 +117,11 @@ Lx in the m basis
  [0.        0.7071068 0.       ]]
 ```
 
-In Python `2j` is the imaginary number $2i$. It is independent of the function argument named `j`. The conjugate transpose of the raising matrix fixes the lowering convention. The tests check all three commutators, so an accidental sign reversal of $J_y$ is visible.
+In Python `2j` is the imaginary number $2i$. It is independent of the function argument named `j`. The conjugate transpose of the raising matrix fixes the lowering convention. The tests check all three commutators, so an accidental sign reversal of $`J_y`$ is visible.
 
 ## 3 · Move between real 2p functions and spherical states
 
-For hydrogen the three 2p orbitals share a radial factor. Write $p_x=x f(r)$ and $p_y=y f(r)$ with matching normalization. The radial derivatives cancel in $L_z=-i(x\partial_y-y\partial_x)$. Acting on the two angular functions gives $L_z p_x=i p_y$ and $L_z p_y=-i p_x$. Also $L_z p_z=0$.
+For hydrogen the three 2p orbitals share a radial factor. Write $`p_x=x f(r)`$ and $`p_y=y f(r)`$ with matching normalization. The radial derivatives cancel in $`L_z=-i(x\partial_y-y\partial_x)`$. Acting on the two angular functions gives $`L_z p_x=i p_y`$ and $`L_z p_y=-i p_x`$. Also $`L_z p_z=0`$.
 
 With the conventional spherical-harmonic phases the normalized columns in the order $m=+1,0,-1$ are
 
@@ -133,7 +133,7 @@ With the conventional spherical-harmonic phases the normalized columns in the or
 
 Evaluate angular integrals for a real hydrogen p shell in cc-pVDZ. The label 2p here identifies a Gaussian basis shell. Its radial part differs from the exact hydrogenic 2p radial function. The following angular test works for any normalized common radial factor.
 
-PySCF's `int1e_cg_irxp` returns the real integrals of $i(\mathbf r-\mathbf O)\times\mathbf p$ about the chosen origin. Multiply by $-i$ to obtain physical angular momentum matrices. Test all three against the ladder construction.
+PySCF's `int1e_cg_irxp` returns the real integrals of $`i(\mathbf r-\mathbf O)\times\mathbf p`$ about the chosen origin. Multiply by $-i$ to obtain physical angular momentum matrices. Test all three against the ladder construction.
 
 ```python
 atom = gto.M(atom="H 0 0 0",basis="cc-pvdz",spin=1,verbose=0)
@@ -157,7 +157,7 @@ Lz in real orbital coordinates
 max mismatch after changing basis 2.220446049250313e-16
 ```
 
-**Measure $L_z$ in $p_x$.** Project the Cartesian vector onto the spherical columns. Only $m=\pm1$ occur, with equal probability. The mean vanishes, but the mean square is one. A $p_z$ orbital also has zero mean. Its mean square vanishes. A single expectation value cannot distinguish these preparations.
+**Measure $`L_z`$ in $`p_x`$.** Project the Cartesian vector onto the spherical columns. Only $`m=\pm1`$ occur, with equal probability. The mean vanishes, but the mean square is one. A $`p_z`$ orbital also has zero mean. Its mean square vanishes. A single expectation value cannot distinguish these preparations.
 
 ```python
 for name,vector in zip(["px","py","pz"],np.eye(3)):
@@ -173,14 +173,14 @@ pz P(+1,0,-1) [0. 1. 0.] mean 0.0 second 0.0
 
 ## 4 · Spin-½ and a physical rotation
 
-The spin generators are obtained at $j=1/2$. Their matrices equal one half the Pauli matrices. Spin is intrinsic. It does not come from applying a spatial derivative to an orbital. A rotation about y by $\theta$ is $U_y=e^{-i\theta S_y}$. Since $S_y^2=I/4$, even powers sum to a cosine and odd powers sum to a sine.
+The spin generators are obtained at $j=1/2$. Their matrices equal one half the Pauli matrices. Spin is intrinsic. It does not come from applying a spatial derivative to an orbital. A rotation about y by $`\theta`$ is $`U_y=e^{-i\theta S_y}`$. Since $`S_y^2=I/4`$, even powers sum to a cosine and odd powers sum to a sine.
 
 ```math
 U_y=\cos(\theta/2)I-2i\sin(\theta/2)S_y,\qquad
 U_y|\alpha\rangle=\cos(\theta/2)|\alpha\rangle+\sin(\theta/2)|\beta\rangle.
 ```
 
-A full $2\pi$ turn reverses the sign of the spinor. Its isolated probabilities are unchanged. The original spinor returns after $4\pi$. A sign becomes observable if compared coherently with a branch that did not undergo the rotation.
+A full $`2\pi`$ turn reverses the sign of the spinor. Its isolated probabilities are unchanged. The original spinor returns after $`4\pi`$. A sign becomes observable if compared coherently with a branch that did not undergo the rotation.
 
 ```python
 from scipy.linalg import expm
@@ -205,14 +205,14 @@ turns 2.0 spinor [ 1. -0.]  probabilities [1. 0.]
 
 ## 5 · Add two spins in a product basis
 
-Use the ordered spin products $\alpha\alpha,\alpha\beta,\beta\alpha,\beta\beta$. Acting on the first slot leaves the second untouched. The matrix element is $(S_k)_{ac}\delta_{bd}$, implemented by a Kronecker product. Add the action on the second slot to obtain total spin.
+Use the ordered spin products $`\alpha\alpha,\alpha\beta,\beta\alpha,\beta\beta`$. Acting on the first slot leaves the second untouched. The matrix element is $`(S_k)_{ac}\delta_{bd}`$, implemented by a Kronecker product. Add the action on the second slot to obtain total spin.
 
 ```math
 S_k^{\rm tot}=S_k\otimes I+I\otimes S_k,\qquad
 (\mathbf S^{\rm tot})^2=\tfrac32 I+2\,\mathbf S_1\cdot\mathbf S_2.
 ```
 
-In the middle two basis states the diagonal $2 S_{1z}S_{2z}$ contributes $-1/2$. The ladder products flip the two opposite spins. The resulting block of total spin squared has ones in all four positions. Its symmetric eigenvector has eigenvalue 2, while the antisymmetric one has eigenvalue zero. Both have $M_S=0$.
+In the middle two basis states the diagonal $`2 S_{1z}S_{2z}`$ contributes $-1/2$. The ladder products flip the two opposite spins. The resulting block of total spin squared has ones in all four positions. Its symmetric eigenvector has eigenvalue 2, while the antisymmetric one has eigenvalue zero. Both have $`M_S=0`$.
 
 ```python
 eye = np.eye(2)
@@ -247,9 +247,9 @@ The operator $S^2/2$ is a projector only because the two-spin space here contain
 
 ## 6 · Test the open-shell picture in molecular oxygen
 
-Use the [NIST O₂ ground-state entry](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000) and a bond length of 1.20752 Å. Align the axis along z. For a high-spin triplet choose $M_S=1$ so `spin=2` in PySCF, the difference $N_\alpha-N_\beta$. This label selects an electron count sector. It does not by itself prove a general wavefunction is spin pure.
+Use the [NIST O₂ ground-state entry](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000) and a bond length of 1.20752 Å. Align the axis along z. For a high-spin triplet choose $`M_S=1`$ so `spin=2` in PySCF, the difference $`N_\alpha-N_\beta`$. This label selects an electron count sector. It does not by itself prove a general wavefunction is spin pure.
 
-A restricted open-shell Hartree–Fock (ROHF) calculation supplies two singly occupied π orbitals. Resolve their angular projections by compressing $L_z$ to that pair. The molecule has cylindrical symmetry around the bond. Only the axial projection is being assigned. The molecular potential does not have the spherical symmetry required to assign an atomic $\ell$ to each MO.
+A restricted open-shell Hartree–Fock (ROHF) calculation supplies two singly occupied π orbitals. Resolve their angular projections by compressing $`L_z`$ to that pair. The molecule has cylindrical symmetry around the bond. Only the axial projection is being assigned. The molecular potential does not have the spherical symmetry required to assign an atomic $`\ell`$ to each MO.
 
 ```python
 R = 1.20752
@@ -282,7 +282,7 @@ open-shell block
 axial projections [-1.  1.]  spin squared and multiplicity (2.0, 3.0)
 ```
 
-A diagonalization inside a subspace always returns numbers. Check that applying $L_z$ to the pair actually stays in the pair, within the finite AO space. By Q02 the coefficient action is $G^{-1}L_z$. A leakage test compares that action to $B(B^\dagger L_z B)$.
+A diagonalization inside a subspace always returns numbers. Check that applying $`L_z`$ to the pair actually stays in the pair, within the finite AO space. By Q02 the coefficient action is $`G^{-1}L_z`$. A leakage test compares that action to $`B(B^\dagger L_z B)`$.
 
 ```python
 outside = np.linalg.solve(G,Lz@B)-B@block
@@ -299,7 +299,7 @@ The two axial projections cancel when both spatial directions carry one alpha el
 
 ## 7 · Compare three preparations interactively
 
-The panels describe independent experiments. In the first one vary the relative phase in $(p_x+e^{i\phi}p_y)/\sqrt2$. In the second rotate a single up spin. In the third vary the phase in $(\alpha\beta+e^{i\gamma}\beta\alpha)/\sqrt2$. Every state in the last panel has zero total z projection. Its probability of a triplet is $(1+\cos\gamma)/2$.
+The panels describe independent experiments. In the first one vary the relative phase in $`(p_x+e^{i\phi}p_y)/\sqrt2`$. In the second rotate a single up spin. In the third vary the phase in $`(\alpha\beta+e^{i\gamma}\beta\alpha)/\sqrt2`$. Every state in the last panel has zero total z projection. Its probability of a triplet is $`(1+\cos\gamma)/2`$.
 
 ```python
 def spin_view(orbital,rotation,relative):

@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Separate an unknown kinetic contribution
 
-For the densities under consideration assume a noninteracting description by doubly occupied orthonormal orbitals. Let $T_s$ minimize the kinetic energy of the auxiliary system at fixed density. With $n=2\sum_i|\phi_i|^2$ and $t=-\nabla^2/2$ the minimizing determinant gives $T_s=2\sum_i\langle\phi_i|t|\phi_i\rangle$. Define
+For the densities under consideration assume a noninteracting description by doubly occupied orthonormal orbitals. Let $`T_s`$ minimize the kinetic energy of the auxiliary system at fixed density. With $`n=2\sum_i|\phi_i|^2`$ and $`t=-\nabla^2/2`$ the minimizing determinant gives $`T_s=2\sum_i\langle\phi_i|t|\phi_i\rangle`$. Define
 
 ```math
 \begin{aligned}
@@ -57,7 +57,7 @@ E&=T_s+\int v_{\rm ext}n+E_H+E_{xc}+E_{NN}.
 
 The residual includes the difference between interacting and auxiliary kinetic energies. Only the density must be shared with the interacting ground state in the exact construction. Neither the full wavefunction nor its off-diagonal one-particle matrix has to agree. Degenerate auxiliary systems can require an ensemble treatment beyond our occupied-orbital implementation.
 
-Varying the first and second density factors in $E_H$ gives equal integrals after relabelling the coordinates. The two contributions cancel the factor of one half, yielding $v_H(\mathbf r)=\int n(\mathbf r')/|\mathbf r-\mathbf r'|\,d^3r'$.
+Varying the first and second density factors in $`E_H`$ gives equal integrals after relabelling the coordinates. The two contributions cancel the factor of one half, yielding $`v_H(\mathbf r)=\int n(\mathbf r')/|\mathbf r-\mathbf r'|\,d^3r'`$.
 
 ## 2 · Enforce orthonormality and obtain canonical orbitals
 
@@ -67,27 +67,27 @@ Introduce a Hermitian multiplier matrix and write
 \mathcal L=E-2\sum_{ij}\Lambda_{ji}(\langle\phi_i|\phi_j\rangle-\delta_{ij}).
 ```
 
-Vary the conjugate orbital independently. Its density variation is $2\delta\phi_i^*\phi_i$. Integration by parts moves the kinetic derivative onto $\phi_i$ for vanishing surface terms. Collecting the coefficient of each $\delta\phi_i^*$ and dividing by two gives
+Vary the conjugate orbital independently. Its density variation is $`2\delta\phi_i^*\phi_i`$. Integration by parts moves the kinetic derivative onto $`\phi_i`$ for vanishing surface terms. Collecting the coefficient of each $`\delta\phi_i^*`$ and dividing by two gives
 
 ```math
 \left[t+v_{\rm ext}+v_H+v_{xc}\right]\phi_i
 =\sum_j \phi_j\Lambda_{ji},\qquad v_{xc}=\delta E_{xc}/\delta n.
 ```
 
-Unitary rotation among equally occupied orbitals preserves the density and the trace of the kinetic matrix. Diagonalizing $\Lambda$ therefore gives canonical equations. Insert $\phi_i=\sum_\nu\chi_\nu C_{\nu i}$ and project on $\chi_\mu$. The equations become
+Unitary rotation among equally occupied orbitals preserves the density and the trace of the kinetic matrix. Diagonalizing $`\Lambda`$ therefore gives canonical equations. Insert $`\phi_i=\sum_\nu\chi_\nu C_{\nu i}`$ and project on $`\chi_\mu`$. The equations become
 
 ```math
 FC=SC\varepsilon,\quad C^\dagger SC=I,\quad
 P=2C_o C_o^\dagger,\quad F=h+J[P]+V_{xc}[P].
 ```
 
-Here $C_o$ contains occupied columns and $h$ includes electron–nucleus attraction. $F$ depends on its own occupied space, which makes the eigenproblem nonlinear.
+Here $`C_o`$ contains occupied columns and $h$ includes electron–nucleus attraction. $F$ depends on its own occupied space, which makes the eigenproblem nonlinear.
 
 ## 3 · Derive every local ingredient
 
-Write $E_{xc}=\int n(\epsilon_x+\epsilon_c)$. For any local energy per particle the derivative is $\epsilon+n\,d\epsilon/dn$. Exchange has $\epsilon_x=-3(3n/\pi)^{1/3}/4$, hence $v_x=4\epsilon_x/3$.
+Write $`E_{xc}=\int n(\epsilon_x+\epsilon_c)`$. For any local energy per particle the derivative is $`\epsilon+n\,d\epsilon/dn`$. Exchange has $`\epsilon_x=-3(3n/\pi)^{1/3}/4`$, hence $`v_x=4\epsilon_x/3`$.
 
-For unpolarized PW92 introduce the radius containing one electron in a uniform gas, $4\pi r_s^3 n/3=1$, and $x=\sqrt{r_s}$. Then $n\,dx/dn=-x/6$. The correlation parameterization uses
+For unpolarized PW92 introduce the radius containing one electron in a uniform gas, $`4\pi r_s^3 n/3=1`$, and $`x=\sqrt{r_s}`$. Then $`n\,dx/dn=-x/6`$. The correlation parameterization uses
 
 ```math
 P(x)=b x+c x^2+d x^3+e x^4,\quad
@@ -95,7 +95,7 @@ L(x)=\ln\left(1+\frac1{2aP(x)}\right),\quad
 \epsilon_c=-2a(1+\alpha x^2)L.
 ```
 
-In this section $P(x)$ is a polynomial. The AO density matrix outside this section has no scalar argument. Differentiate the logarithm as $\ln(1+2aP)-\ln(2aP)$. The two terms share the same derivative of the polynomial.
+In this section $P(x)$ is a polynomial. The AO density matrix outside this section has no scalar argument. Differentiate the logarithm as $`\ln(1+2aP)-\ln(2aP)`$. The two terms share the same derivative of the polynomial.
 
 ```math
 L'=-\frac{P'}{P(1+2aP)},\quad
@@ -174,7 +174,7 @@ np.testing.assert_allclose(core@S@core,2*core,atol=1e-11)
 AO, ERI, grid shapes (13, 13) (13, 13, 13, 13) (10128, 13)
 ```
 
-Use chemists' integrals. For a real symmetric $P$, differentiation of $E_H=\frac12\sum_{\mu\nu\lambda\sigma}P_{\mu\nu}P_{\lambda\sigma}(\mu\nu|\lambda\sigma)$ gives the Coulomb matrix. The local potential follows by testing with an AO product as in T02.
+Use chemists' integrals. For a real symmetric $P$, differentiation of $`E_H=\frac12\sum_{\mu\nu\lambda\sigma}P_{\mu\nu}P_{\lambda\sigma}(\mu\nu|\lambda\sigma)`$ gives the Coulomb matrix. The local potential follows by testing with an AO product as in T02.
 
 ```math
 \begin{aligned}
@@ -184,7 +184,7 @@ V_{\mu\nu}^{xc}&=\sum_g w_g X_{g\mu}^{\rm AO}v_{xc}(n_g)X_{g\nu}^{\rm AO}.
 \end{aligned}
 ```
 
-The variable `ao` holds $X^{\rm AO}$. The code reserves `X` for $S^{-1/2}$. Set negligible tail contributions to zero before evaluating negative density powers. Reject a substantial negative density. All reported energy terms use the same input matrix.
+The variable `ao` holds $`X^{\rm AO}`$. The code reserves `X` for $S^{-1/2}$. Set negligible tail contributions to zero before evaluating negative density powers. Reject a substantial negative density. All reported energy terms use the same input matrix.
 
 ```python
 def build(P):
@@ -211,13 +211,13 @@ core guess charge and terms 9.999903609074176 [-135.0639396   67.9939076  -11.46
 
 At self-consistency $FPS=SPF$ follows by multiplying the canonical equation by the occupied coefficients and using Hermiticity. In the orthonormal basis the commutator is $R=X^T(FPS-SPF)X$. A small residual also occurs for a commuting density with wrong occupations. Therefore compare the input with the newly filled lowest orbitals as well.
 
-Mix the two density matrices with fraction $\alpha$,
+Mix the two density matrices with fraction $`\alpha`$,
 
 ```math
 P_{k+1}=(1-\alpha)P_k+\alpha P_{\rm out}(P_k).
 ```
 
-This preserves the electron count but intermediate matrices usually lose idempotency. The plotted intermediate energy uses $\mathrm{Tr}(Ph)$ and the same density functionals. It need not decrease at every step. For a mode with fixed-point Jacobian eigenvalue $\lambda$, linearization gives error factor $1-\alpha+\alpha\lambda$. A strongly negative mode can oscillate at full mixing. Damping can suppress it at the cost of slowing other modes.
+This preserves the electron count but intermediate matrices usually lose idempotency. The plotted intermediate energy uses $`\mathrm{Tr}(Ph)`$ and the same density functionals. It need not decrease at every step. For a mode with fixed-point Jacobian eigenvalue $`\lambda`$, linearization gives error factor $`1-\alpha+\alpha\lambda`$. A strongly negative mode can oscillate at full mixing. Damping can suppress it at the cost of slowing other modes.
 
 ```python
 def iterate(alpha,limit=140,tol=1e-11):
@@ -263,13 +263,13 @@ total / Eh -75.81509747889561 charge in metric and grid 9.999999999999977 9.9999
 
 ## 6 · Why the eigenvalue sum overcounts
 
-Multiply each occupied eigenvalue equation by its bra and add with occupation two. The sum is $\mathrm{Tr}(PF)$ at the fixed point. It contains twice the Hartree energy and the integral of $nv_{xc}$. The variational energy needs one Hartree contribution and the integral of $n\epsilon_{xc}$. Hence
+Multiply each occupied eigenvalue equation by its bra and add with occupation two. The sum is $`\mathrm{Tr}(PF)`$ at the fixed point. It contains twice the Hartree energy and the integral of $`nv_{xc}`$. The variational energy needs one Hartree contribution and the integral of $`n\epsilon_{xc}`$. Hence
 
 ```math
 E=2\sum_{i\in{\rm occ}}\epsilon_i-E_H-\mathrm{Tr}(PV_{xc})+E_{xc}+E_{NN}.
 ```
 
-This identity tests occupation factors, the Hartree half and whether the potential was mistakenly used as an energy per particle. The remaining difference at finite tolerance is $\mathrm{Tr}[(P_{\rm out}-P)F]$.
+This identity tests occupation factors, the Hartree half and whether the potential was mistakenly used as an energy per particle. The remaining difference at finite tolerance is $`\mathrm{Tr}[(P_{\rm out}-P)F]`$.
 
 ```python
 band = 2*e[:nocc].sum()
@@ -345,7 +345,7 @@ display(widgets.interactive(scf_view,fraction=widgets.SelectionSlider(
 
 ### Audit a converged and a stalled iteration
 
-With 40 percent new density the saved run takes 54 matrix builds. The occupied eigenvalues sum to roughly $-41.023$ hartree. Including the Hartree and exchange-correlation corrections and nuclear repulsion gives $-75.81509748$ hartree. The matrix charge is ten to roundoff while the grid count differs by about $4.3\times10^{-5}$. Agreement between two solvers on this grid cannot measure the grid error. To test that error, increase the integration level, rebuild the AO values and weights and repeat both calculations.
+With 40 percent new density the saved run takes 54 matrix builds. The occupied eigenvalues sum to roughly $-41.023$ hartree. Including the Hartree and exchange-correlation corrections and nuclear repulsion gives $-75.81509748$ hartree. The matrix charge is ten to roundoff while the grid count differs by about $`4.3\times10^{-5}`$. Agreement between two solvers on this grid cannot measure the grid error. To test that error, increase the integration level, rebuild the AO values and weights and repeat both calculations.
 
 With full replacement the saved run still has a commutator norm above 5 hartree at the limit. A nearly flat error curve can accompany oscillation between densities. Check successive density changes and the convergence flag before quoting an energy. The fastest tested fraction here depends on the starting density, basis, functional and geometry.
 

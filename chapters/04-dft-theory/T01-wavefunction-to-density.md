@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Why a density can replace a many-electron integral
 
-Let $x=(\mathbf r,\sigma)$, with integration over $x$ including a spin sum. For a normalized antisymmetric state define the local number operator and its expectation,
+Let $`x=(\mathbf r,\sigma)`$, with integration over $x$ including a spin sum. For a normalized antisymmetric state define the local number operator and its expectation,
 
 ```math
 \hat n(\mathbf r)=\sum_{i=1}^N\delta(\mathbf r-\mathbf r_i),\qquad
@@ -65,7 +65,7 @@ This covers electrostatic attraction and the electronic dipole. For kinetic ener
 
 ## 2 · Choose the orbital frame before reading the CI array
 
-Use RHF to obtain orthonormal molecular orbitals (MOs) in a nonorthogonal atomic orbital (AO) basis. Write $\phi_p=\sum_\mu\chi_\mu C_{\mu p}$ and $C^\dagger S C=I$. The occupied RHF orbitals have occupation two. FCI allows every occupation pattern with two electrons of each spin. Six spatial orbitals give $\binom62^2=225$ determinants. The minimal basis makes the full calculation inspectable. It limits the flexibility of both treatments.
+Use RHF to obtain orthonormal molecular orbitals (MOs) in a nonorthogonal atomic orbital (AO) basis. Write $`\phi_p=\sum_\mu\chi_\mu C_{\mu p}`$ and $`C^\dagger S C=I`$. The occupied RHF orbitals have occupation two. FCI allows every occupation pattern with two electrons of each spin. Six spatial orbitals give $`\binom62^2=225`$ determinants. The minimal basis makes the full calculation inspectable. It limits the flexibility of both treatments.
 
 At large separation the starting guess matters. Try three initial densities with a second-order RHF solver and keep the lowest converged energy. This comparison can expose a high-energy ionic solution. It cannot certify global optimality. FCI in the complete six-orbital space is invariant under a rotation of the starting orbitals.
 
@@ -104,7 +104,7 @@ largest CI weights [0.9741622 0.0129871 0.0035484 0.0035484 0.0014933]
 
 ## 3 · Remove an electron and keep the sign
 
-Define $B_{Jp\sigma}=\langle J|a_{p\sigma}|\Psi\rangle$, where $J$ enumerates residual $(N-1)$-electron states. Inserting a complete set gives
+Define $`B_{Jp\sigma}=\langle J|a_{p\sigma}|\Psi\rangle`$, where $J$ enumerates residual $(N-1)$-electron states. Inserting a complete set gives
 
 ```math
 D_{pq}=\sum_\sigma\langle a^\dagger_{q\sigma}a_{p\sigma}\rangle
@@ -113,7 +113,7 @@ D_{pq}=\sum_\sigma\langle a^\dagger_{q\sigma}a_{p\sigma}\rangle
 
 The two possible residual spin populations are disjoint, so one dictionary of remaining strings can hold both. Each row is indexed by a bit pattern. In PySCF each spin list is ordered by increasing integer mask. Place all alpha bits below all beta bits. To remove spin orbital $k$, count occupied bits below $k$. These are the creators the annihilator must pass.
 
-**Worked sign.** In a three-orbital alpha space the string `101` occupies 0 and 2. Removing 2 gives $-|0\rangle$ while removing 0 gives $+|2\rangle$. Two distinct parent determinants can leave the same hole state. Add their amplitudes with signs before contracting. Squaring the CI entries first destroys interference.
+**Worked sign.** In a three-orbital alpha space the string `101` occupies 0 and 2. Removing 2 gives $`-|0\rangle`$ while removing 0 gives $`+|2\rangle`$. Two distinct parent determinants can leave the same hole state. Add their amplitudes with signs before contracting. Squaring the CI entries first destroys interference.
 
 ```python
 def ci_one_body(ci, n, electrons):
@@ -159,16 +159,16 @@ trace and closed-shell projector defect 3.9999999999999996 0.1223740784115141
 
 ## 4 · Transform once, contract at every point
 
-Expand the field operator $\hat\psi_\sigma(\mathbf r)=\sum_p\phi_p(\mathbf r)a_{p\sigma}$. Form its number expectation and substitute the AO expansion. With grid index $g$ and $X_{g\mu}=\chi_\mu(\mathbf r_g)$,
+Expand the field operator $`\hat\psi_\sigma(\mathbf r)=\sum_p\phi_p(\mathbf r)a_{p\sigma}`$. Form its number expectation and substitute the AO expansion. With grid index $g$ and $`X_{g\mu}=\chi_\mu(\mathbf r_g)`$,
 
 ```math
 n_g=\sum_{pq}\phi_p(\mathbf r_g)D_{pq}\phi_q^*(\mathbf r_g)
 =\sum_{\mu\nu}X_{g\mu}P_{\mu\nu}X^*_{g\nu},\qquad P=CDC^\dagger.
 ```
 
-There is no factor two left to insert. Spin has already been summed. The density has units of inverse bohr cubed. Because $\int\chi_\nu^*\chi_\mu=S_{\nu\mu}$, the charge is $\mathrm{Tr}(PS)=\mathrm{Tr}(D)$. The ordinary trace of $P$ usually gives a different answer.
+There is no factor two left to insert. Spin has already been summed. The density has units of inverse bohr cubed. Because $`\int\chi_\nu^*\chi_\mu=S_{\nu\mu}`$, the charge is $`\mathrm{Tr}(PS)=\mathrm{Tr}(D)`$. The ordinary trace of $P$ usually gives a different answer.
 
-For RHF the same formula reduces to $2\sum_{i\in\mathrm{occ}}|\phi_i|^2$. We will compute both forms and compare with a third route through natural orbitals.
+For RHF the same formula reduces to $`2\sum_{i\in\mathrm{occ}}|\phi_i|^2`$. We will compute both forms and compare with a third route through natural orbitals.
 
 ```python
 def density(X,P):
@@ -206,7 +206,7 @@ The signed component along the bond is
 =\sum_A Z_A R_{Az}-\mathrm{Tr}(P Z),\qquad Z_{\mu\nu}=\langle\chi_\mu|z|\chi_\nu\rangle .
 ```
 
-The electron has negative charge. A negative result means the negative end points towards H in our frame. A shift of the origin by $b$ subtracts $b(\sum_A Z_A-N)$ from the dipole, so a neutral molecule provides an exact origin check. Shifting the AO operator requires $Z-bS$.
+The electron has negative charge. A negative result means the negative end points towards H in our frame. A shift of the origin by $b$ subtracts $`b(\sum_A Z_A-N)`$ from the dipole, so a neutral molecule provides an exact origin check. Shifting the AO operator requires $Z-bS$.
 
 ```python
 def dipole(m,P,b=0.):
@@ -233,7 +233,7 @@ RHF and FCI dipoles / e bohr -1.9115796482297238 -1.8174179502008156
 
 ## 6 · Where did the electrons move?
 
-A bond line samples a set of zero volume. To measure net redistribution, integrate $\Delta n=n_{\rm FCI}-n_{\rm RHF}$ against a smooth left-half-space window $W_b(z)=[1+\mathrm{erf}((b-z)/a)]/2$ with $a=0.35$ bohr. The result is in electrons. It approaches zero at both ends by charge conservation. Smoothing reduces sensitivity to a surface crossing a discrete grid point. The partition depends on $a$ and $b$.
+A bond line samples a set of zero volume. To measure net redistribution, integrate $`\Delta n=n_{\rm FCI}-n_{\rm RHF}`$ against a smooth left-half-space window $`W_b(z)=[1+\mathrm{erf}((b-z)/a)]/2`$ with $a=0.35$ bohr. The result is in electrons. It approaches zero at both ends by charge conservation. Smoothing reduces sensitivity to a surface crossing a discrete grid point. The partition depends on $a$ and $b$.
 
 Predict the sign near the middle if correlation removes excess RHF density from H. Increase the bond length and compare the dipoles. Both calculations use the same orbital space at each geometry.
 

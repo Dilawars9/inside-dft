@@ -49,14 +49,14 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Choose a controlled deformation
 
-Set $p=s^2=\sigma/[4(3\pi^2)^{2/3}n^{8/3}]$, $\kappa=0.804$, $\mu=0.2195149727645171$ and $u=\mu p/(\kappa+\mu p)$. Rewrite the PBE enhancement as $1+\kappa u$. Add a shape function which vanishes at both ends,
+Set $`p=s^2=\sigma/[4(3\pi^2)^{2/3}n^{8/3}]`$, $`\kappa=0.804`$, $`\mu=0.2195149727645171`$ and $`u=\mu p/(\kappa+\mu p)`$. Rewrite the PBE enhancement as $`1+\kappa u`$. Add a shape function which vanishes at both ends,
 
 ```math
 F_\lambda(p)=1+\kappa\left[u+\lambda u^2(1-u)\right],\quad
 -1\le\lambda\le1.
 ```
 
-For $0\le u\le1$ the derivative of the bracket is $1+\lambda(2u-3u^2)$. The quadratic ranges from $-1$ to $1/3$, so the bracket increases monotonically and remains between zero and one. At small $p$, the change starts at order $p^2=s^4$. The uniform limit, the coefficient of $s^2$ and the large-gradient bound are preserved. These conditions leave room to change intermediate gradients.
+For $`0\le u\le1`$ the derivative of the bracket is $`1+\lambda(2u-3u^2)`$. The quadratic ranges from $-1$ to $1/3$, so the bracket increases monotonically and remains between zero and one. At small $p$, the change starts at order $p^2=s^4$. The uniform limit, the coefficient of $s^2$ and the large-gradient bound are preserved. These conditions leave room to change intermediate gradients.
 
 Uniform coordinate scaling leaves $p$ invariant. Multiplication by $n^{4/3}$ therefore retains the exact linear exchange scaling of the integrated energy. We keep PBE correlation unchanged. No proof of general chemical accuracy follows from these constraints.
 
@@ -91,14 +91,14 @@ for lam in [-1,0,1]:
 
 ## 2 · Differentiate once and twice
 
-Libxc returns energy per electron, but potential and kernel entries differentiate energy per volume. Write $L=-C_x n^a$, $a=4/3$, $b=8/3$, $t=1/(B n^b)$ and $p=\sigma t$. Then $p_n=-bp/n$, $p_\sigma=t$ and $t_n=-bt/n$. Define $G=aF-bpF'$.
+Libxc returns energy per electron, but potential and kernel entries differentiate energy per volume. Write $`L=-C_x n^a`$, $a=4/3$, $b=8/3$, $t=1/(B n^b)$ and $`p=\sigma t`$. Then $`p_n=-bp/n`$, $`p_\sigma=t`$ and $`t_n=-bt/n`$. Define $G=aF-bpF'$.
 
 ```math
 e=LF,\qquad e_n=\frac L n G,\qquad
 e_\sigma=L F't,\qquad G'=(a-b)F'-bpF''.
 ```
 
-Differentiate $L/n$ before applying the product rule to $G$. Compute the mixed partial from $e_n$ and check it separately by differentiating $e_\sigma$.
+Differentiate $L/n$ before applying the product rule to $G$. Compute the mixed partial from $`e_n`$ and check it separately by differentiating $`e_\sigma`$.
 
 ```math
 e_{nn}=\frac L{n^2}[(a-1)G-bpG'],\qquad
@@ -242,14 +242,14 @@ print(nu)
 
 ## 6 · Compute explicit reference targets
 
-Use restricted Hartree–Fock followed by frozen-core CCSD and a perturbative triples correction. With $T=T_1+T_2$, CCSD projects $e^{-T}He^T$ against the reference for the energy and singles and doubles for the amplitude equations. Add the noniterative triples energy once. Freeze one spatial 1s orbital per second-row atom C, N or O. Hydrogen has none.
+Use restricted Hartree–Fock followed by frozen-core CCSD and a perturbative triples correction. With $`T=T_1+T_2`$, CCSD projects $e^{-T}He^T$ against the reference for the energy and singles and doubles for the amplitude equations. Add the noniterative triples energy once. Freeze one spatial 1s orbital per second-row atom C, N or O. Hydrogen has none.
 
 ```math
 E_{\rm ref}=E_{\rm RHF}+E_{\rm corr}^{\rm CCSD}+E^{(T)},\quad
 y_r=\sum_m\nu_{rm} E_{{\rm ref},m}.
 ```
 
-The triples procedure is an economical higher-level comparator for this exercise. Basis incompleteness, frozen cores and residual higher excitations remain. The reference is a finite-basis electronic energy, not a measured enthalpy. Inspect $T_1$ amplitudes for large single excitations. A small diagnostic alone cannot establish reference accuracy.
+The triples procedure is an economical higher-level comparator for this exercise. Basis incompleteness, frozen cores and residual higher excitations remain. The reference is a finite-basis electronic energy, not a measured enthalpy. Inspect $`T_1`$ amplitudes for large single excitations. A small diagnostic alone cannot establish reference accuracy.
 
 ```python
 from pyscf import scf,cc
@@ -310,7 +310,7 @@ reaction targets (kcal/mol) [ 17.5965312   4.7844281 -16.1653466  -9.0027036 -68
 
 ## 7 · Verify the parent limit at three levels
 
-A point test cannot detect a wrong registration or an erroneous SCF assembly. Reproduce the parent energy, Fock matrix and kernel action for formaldehyde at $\lambda=0$. For the kernel use a signed transition density, keeping the reference and grid fixed.
+A point test cannot detect a wrong registration or an erroneous SCF assembly. Reproduce the parent energy, Fock matrix and kernel action for formaldehyde at $`\lambda=0`$. For the kernel use a signed transition density, keeping the reference and grid fixed.
 
 ```python
 parents={s:run(model(m)) for s,m in mols.items()}
@@ -334,7 +334,7 @@ parent energy error, kernel error 8.526512829121202e-14 1.3877787807814457e-17
 
 ## 8 · Derive the fixed-density design column
 
-At the parent density every molecular energy is exactly affine in $\lambda$. The only changing factor is the exchange enhancement. Differentiating before spatial integration gives the molecular feature
+At the parent density every molecular energy is exactly affine in $`\lambda`$. The only changing factor is the exchange enhancement. Differentiating before spatial integration gives the molecular feature
 
 ```math
 b_m=-C_x\kappa\sum_g w_g n_g^{4/3}u_g^2(1-u_g),\qquad
@@ -377,14 +377,14 @@ reaction intercept, slope, reference (kcal/mol)
 
 ## 9 · Fit one coefficient analytically
 
-Minimize the unweighted sum of squared residuals on training rows only. For $r=y_0-y$, differentiating $\|r+\lambda x\|^2$ gives $2x^T(r+\lambda x)$. The curvature is $2x^Tx$. A nearly zero denominator would make the parameter difficult to identify. Enforce the design interval by projection onto the allowed segment.
+Minimize the unweighted sum of squared residuals on training rows only. For $`r=y_0-y`$, differentiating $`\|r+\lambda x\|^2`$ gives $`2x^T(r+\lambda x)`$. The curvature is $2x^Tx$. A nearly zero denominator would make the parameter difficult to identify. Enforce the design interval by projection onto the allowed segment.
 
 ```math
 \lambda_*=\mathrm{clip}\left(-\frac{x_{\rm train}^Tr_{\rm train}}
 {x_{\rm train}^Tx_{\rm train}},-1,1\right).
 ```
 
-Repeat the fit omitting each training reaction. The leverage $x_i^2/\sum_jx_j^2$ identifies the reaction that most constrains this one-dimensional model.
+Repeat the fit omitting each training reaction. The leverage $`x_i^2/\sum_jx_j^2`$ identifies the reaction that most constrains this one-dimensional model.
 
 ```python
 def fit(ids):
@@ -411,7 +411,7 @@ omit NH₃ synthesis (3.593303638130354, 1.0)
 
 ## 10 · Relax orbitals and reopen the test set
 
-The derivative of a stationary energy along the parameter includes no first-order orbital response. To see this, write the chain rule with orbital rotation coordinates $\theta$,
+The derivative of a stationary energy along the parameter includes no first-order orbital response. To see this, write the chain rule with orbital rotation coordinates $`\theta`$,
 
 ```math
 \frac{dE}{d\lambda}=\left.\partial_\lambda E\right|_{\theta}
@@ -526,7 +526,7 @@ The unconstrained coefficient in the saved calculation is about 2.61. Projection
 
 The relaxed training RMSE falls from about 16.55 to 10.49 kcal/mol. The mean across the two test reactions also conceals opposing changes. Water–gas shift improves, while the absolute peroxide error grows from about 5.82 to 7.20 kcal/mol. Increasing the coefficient is unfavorable for peroxide reduction even in the fixed-density approximation because both its intercept error and its slope are positive.
 
-For an unregularized one-parameter least-squares fit the residual derivative is $2x^Tr$. An interior optimum would have zero derivative. At the upper endpoint the derivative must be nonpositive. Check the sign and evaluate each reaction's preferred parameter separately. A reaction with tiny $x_i$ can suggest an extreme value without constraining the aggregate fit much.
+For an unregularized one-parameter least-squares fit the residual derivative is $2x^Tr$. An interior optimum would have zero derivative. At the upper endpoint the derivative must be nonpositive. Check the sign and evaluate each reaction's preferred parameter separately. A reaction with tiny $`x_i`$ can suggest an extreme value without constraining the aggregate fit much.
 
 ```python
 derivative=2*x[train]@(fixed-y)[train]
@@ -637,7 +637,7 @@ nr_rks_fxc 1418
 model record {'parent': 'PBE', 'parameter': 1.0, 'basis': '6-31g', 'grid': 1, 'train': [0, 1, 2], 'test': [3, 4]}
 ```
 
-**Worked extension.** If each reaction has a justified uncertainty $\sigma_r$, multiply the column and residual by $1/\sigma_r$ before fitting. In this example the errors share molecular energies. A covariance matrix for those energies would propagate as $\nu\Sigma_{\rm mol}\nu^T$. Shared species can therefore invalidate a naive independent-error analysis.
+**Worked extension.** If each reaction has a justified uncertainty $`\sigma_r`$, multiply the column and residual by $`1/\sigma_r`$ before fitting. In this example the errors share molecular energies. A covariance matrix for those energies would propagate as $`\nu\Sigma_{\rm mol}\nu^T`$. Shared species can therefore invalidate a naive independent-error analysis.
 
 Read [PBE](https://doi.org/10.1103/PhysRevLett.77.3865) and [the exchange gradient expansion in PBEsol](https://doi.org/10.1103/PhysRevLett.100.136406) to compare design choices. [Raghavachari et al. (1989)](https://doi.org/10.1016/S0009-2614%2889%2987395-6) motivates perturbative triples. See the [PySCF coupled-cluster guide](https://pyscf.org/user/cc.html) and [DFT guide](https://pyscf.org/user/dft.html) for the installed interfaces.
 

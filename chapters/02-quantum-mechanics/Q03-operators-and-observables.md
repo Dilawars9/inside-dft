@@ -6,7 +6,7 @@
 
 **Can a calculation reproduce the mean position exactly while missing much of its uncertainty?** Use the electron in H₂⁺ to separate an operator, its finite matrix and a measurement. Reconstruct kinetic and potential energies, form energy and position distributions, and use a weak external perturbation to check the transition matrix elements.
 
-Bring Q01's amplitudes, Q02's projectors and M04's operator integrals. All quantities use atomic units. The protons stay at $z=\pm1$ bohr. We work in a finite one-electron space and identify where its predictions differ from exact operator identities.
+Bring Q01's amplitudes, Q02's projectors and M04's operator integrals. All quantities use atomic units. The protons stay at $`z=\pm1`$ bohr. We work in a finite one-electron space and identify where its predictions differ from exact operator identities.
 
 **Run the experiment.** Use Runtime → Run all on a fresh Colab CPU or the [local setup](https://github.com/Dilawars9/inside-dft#run-locally). No repository checkout is needed in Colab. The printed numbers and static plots are saved. Run the control cell to move the slider.
 
@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Outcomes, amplitudes and expectations
 
-An observable is represented by a self-adjoint operator on its domain. In finite dimensions its matrix in an orthonormal basis is Hermitian and has an orthonormal eigenbasis. Suppose the eigenstates are $|a_k\rangle$ and $|\psi\rangle=\sum_k b_k|a_k\rangle$. A measurement returns the value $a_k$ with probability $|b_k|^2$ for a nondegenerate level. For repeated eigenvalues, sum the probabilities within the eigenspace.
+An observable is represented by a self-adjoint operator on its domain. In finite dimensions its matrix in an orthonormal basis is Hermitian and has an orthonormal eigenbasis. Suppose the eigenstates are $`|a_k\rangle`$ and $`|\psi\rangle=\sum_k b_k|a_k\rangle`$. A measurement returns the value $`a_k`$ with probability $`|b_k|^2`$ for a nondegenerate level. For repeated eigenvalues, sum the probabilities within the eigenspace.
 
 ```math
 \langle A\rangle=\sum_k |b_k|^2a_k,
@@ -54,7 +54,7 @@ An observable is represented by a self-adjoint operator on its domain. In finite
 =\langle A^2\rangle-\langle A\rangle^2.
 ```
 
-Expand the square and use $\sum |b_k|^2=1$ to obtain the last expression. The centred form is more accurate when two large moments nearly cancel. The standard deviation describes variation between ideal measurements on equally prepared systems. A mean can lie between two outcomes and never appear in a single measurement.
+Expand the square and use $`\sum |b_k|^2=1`$ to obtain the last expression. The centred form is more accurate when two large moments nearly cancel. The standard deviation describes variation between ideal measurements on equally prepared systems. A mean can lie between two outcomes and never appear in a single measurement.
 
 ```python
 def spectral_moments(values, amplitudes):
@@ -94,9 +94,9 @@ energy mean and spread (np.float64(-0.3824283694896959), np.float64(0.2178362971
 
 ## 2 · Evaluate the Hamiltonian term by term
 
-In Cartesian coordinates the kinetic operator is $-\nabla^2/2$. Electron–nucleus attraction multiplies a spatial function by $-1/r_A-1/r_B$. The proton repulsion is the constant $1/R$. A constant operator contributes $S/R$ to the AO integral matrix because its matrix element is a constant times an overlap.
+In Cartesian coordinates the kinetic operator is $`-\nabla^2/2`$. Electron–nucleus attraction multiplies a spatial function by $`-1/r_A-1/r_B`$. The proton repulsion is the constant $1/R$. A constant operator contributes $S/R$ to the AO integral matrix because its matrix element is a constant times an overlap.
 
-For a normalized coefficient vector $c$, the total energy is $c^\dagger T c+c^\dagger V c+1/R$. The weights $|b_k|^2$ can be recovered by the contraction $C^\dagger S c$. The extra $S$ in the latter expression performs the inner product. The operator matrices already contain their integrals.
+For a normalized coefficient vector $c$, the total energy is $`c^\dagger T c+c^\dagger V c+1/R`$. The weights $`|b_k|^2`$ can be recovered by the contraction $`C^\dagger S c`$. The extra $S$ in the latter expression performs the inner product. The operator matrices already contain their integrals.
 
 ```python
 def mean(c,A):
@@ -152,7 +152,7 @@ grid minus integral matrix / Eh -3.937163928213749e-09 -1.098451107850451e-09
 
 ## 3 · What does multiplying two operator matrices compute?
 
-In an orthonormal complete basis, inserting the identity between two operators gives a matrix product. In a finite nonorthogonal basis the available resolution is $P=X S^{-1}X^\dagger$ from Q02. The product of the two finite position operators, written as an AO integral matrix, is $Z S^{-1}Z$. It represents $\hat z P\hat z$. Direct integration of the square gives $Z^{(2)}_{\mu\nu}=\langle\chi_\mu|\hat z^2|\chi_\nu\rangle$. The difference is measurable.
+In an orthonormal complete basis, inserting the identity between two operators gives a matrix product. In a finite nonorthogonal basis the available resolution is $`P=X S^{-1}X^\dagger`$ from Q02. The product of the two finite position operators, written as an AO integral matrix, is $Z S^{-1}Z$. It represents $`\hat z P\hat z`$. Direct integration of the square gives $`Z^{(2)}_{\mu\nu}=\langle\chi_\mu|\hat z^2|\chi_\nu\rangle`$. The difference is measurable.
 
 ```math
 \begin{aligned}
@@ -197,13 +197,13 @@ The mean vanishes by inversion symmetry in every basis. The ground orbital itsel
 
 ## 4 · Check uncertainty with a complex state
 
-For Hermitian operators define $u=(A-\langle A\rangle)|\psi\rangle$ and $v=(B-\langle B\rangle)|\psi\rangle$. Cauchy–Schwarz bounds the magnitude of the inner product by the product of the lengths. Its imaginary part is $\langle[A,B]\rangle/(2i)$, giving
+For Hermitian operators define $`u=(A-\langle A\rangle)|\psi\rangle`$ and $`v=(B-\langle B\rangle)|\psi\rangle`$. Cauchy–Schwarz bounds the magnitude of the inner product by the product of the lengths. Its imaginary part is $`\langle[A,B]\rangle/(2i)`$, giving
 
 ```math
 \Delta A\,\Delta B\ \ge\ \frac12|\langle AB-BA\rangle|.
 ```
 
-Use the full orthonormal MO frame of our finite calculation. The energy operator is diagonal and the compressed position operator is $C^\dagger ZC$. Their commutator has element $(E_i-E_j)Z^{\rm MO}_{ij}$. Choose an imaginary relative phase to make its expectation nonzero. Both variances in this test refer to the **same finite model**.
+Use the full orthonormal MO frame of our finite calculation. The energy operator is diagonal and the compressed position operator is $`C^\dagger ZC`$. Their commutator has element $`(E_i-E_j)Z^{\rm MO}_{ij}`$. Choose an imaginary relative phase to make its expectation nonzero. Both variances in this test refer to the **same finite model**.
 
 ```python
 Zmo = C.T@Z@C
@@ -225,7 +225,7 @@ If the coefficients were all real here, a real antisymmetric commutator would ha
 
 ## 5 · A response experiment with no response library
 
-Perturb the electronic Hamiltonian by $+\lambda\hat z$. At the midpoint origin the two proton contributions to a uniform field cancel. Differentiate the normalized eigenvalue equation at zero field. Multiplication by the ground-state bra gives $E_0'=\langle0|\hat z|0\rangle$. Projection onto an excited eigenvector yields $\langle k|0'\rangle=Z_{k0}/(E_0-E_k)$ for $k\ne0$. Differentiating the first derivative once more gives
+Perturb the electronic Hamiltonian by $`+\lambda\hat z`$. At the midpoint origin the two proton contributions to a uniform field cancel. Differentiate the normalized eigenvalue equation at zero field. Multiplication by the ground-state bra gives $`E_0'=\langle0|\hat z|0\rangle`$. Projection onto an excited eigenvector yields $`\langle k|0'\rangle=Z_{k0}/(E_0-E_k)`$ for $`k\ne0`$. Differentiating the first derivative once more gives
 
 ```math
 E_0''(0)=2\sum_{k>0}\frac{|Z_{k0}|^2}{E_0-E_k}.
@@ -290,7 +290,7 @@ display(widgets.interactive(observable_view,
 
 ## 7 · Worked check and source tour
 
-**Reconstruct the missing variance directly.** Solve for the best in-basis approximation to $z\psi$, subtract the two functions at each grid point, and integrate the squared residual. Use the original coherent superposition from section 2.
+**Reconstruct the missing variance directly.** Solve for the best in-basis approximation to $`z\psi`$, subtract the two functions at each grid point, and integrate the squared residual. Use the original coherent superposition from section 2.
 
 ```python
 projection = np.linalg.solve(S,Z@c)

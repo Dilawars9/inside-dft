@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · From one number to a field
 
-A functional maps a density to a scalar. For an admissible path $n_t$ with $n_0=n$ and $\dot n_0=\eta$, assume the first variation has a local potential representation,
+A functional maps a density to a scalar. For an admissible path $`n_t`$ with $`n_0=n`$ and $`\dot n_0=\eta`$, assume the first variation has a local potential representation,
 
 ```math
 \left.\frac{d E[n_t]}{dt}\right|_0
@@ -53,20 +53,20 @@ A functional maps a density to a scalar. For an admissible path $n_t$ with $n_0=
 v=\frac{\delta E}{\delta n}.
 ```
 
-The variation $\eta$ is a field. By contrast $\nabla n$ measures how the **same** field changes as we move through ordinary space. At fixed electron number $\int\eta=0$. Adding any constant to $v$ leaves the derivative unchanged. A direction with nonzero integral tests a different extension of the problem.
+The variation $`\eta`$ is a field. By contrast $`\nabla n`$ measures how the **same** field changes as we move through ordinary space. At fixed electron number $`\int\eta=0`$. Adding any constant to $v$ leaves the derivative unchanged. A direction with nonzero integral tests a different extension of the problem.
 
-Start with local exchange $f=-C_x n^{4/3}$ per unit volume. Taylor expansion gives $v=-4C_x n^{1/3}/3$. The energy per electron is only $-C_x n^{1/3}$. On a grid $\partial E/\partial n_g=w_g v_g$ for a local functional. The quadrature weight belongs to the discrete derivative. Libxc has no knowledge of our grid weights.
+Start with local exchange $`f=-C_x n^{4/3}`$ per unit volume. Taylor expansion gives $`v=-4C_x n^{1/3}/3`$. The energy per electron is only $`-C_x n^{1/3}`$. On a grid $`\partial E/\partial n_g=w_g v_g`$ for a local functional. The quadrature weight belongs to the discrete derivative. Libxc has no knowledge of our grid weights.
 
 ## 2 · Vary a gradient functional before discretizing
 
-Write $E=\int f(n,\sigma)$ with $\sigma=\nabla n\cdot\nabla n$. The variation of a squared vector is twice its dot product with the vector variation. Assuming the spatial and path derivatives commute,
+Write $`E=\int f(n,\sigma)`$ with $`\sigma=\nabla n\cdot\nabla n`$. The variation of a squared vector is twice its dot product with the vector variation. Assuming the spatial and path derivatives commute,
 
 ```math
 \dot\sigma=2\nabla n\cdot\nabla\eta,\qquad
 \dot E=\int [f_n\eta+2f_\sigma\nabla n\cdot\nabla\eta]\,d^3r.
 ```
 
-Use $\nabla\cdot(\eta\mathbf a)=\mathbf a\cdot\nabla\eta+\eta\nabla\cdot\mathbf a$ with $\mathbf a=2f_\sigma\nabla n$. For decaying molecular densities and variations with vanishing surface flux, the divergence theorem removes the boundary term. This gives the multiplicative potential
+Use $`\nabla\cdot(\eta\mathbf a)=\mathbf a\cdot\nabla\eta+\eta\nabla\cdot\mathbf a`$ with $`\mathbf a=2f_\sigma\nabla n`$. For decaying molecular densities and variations with vanishing surface flux, the divergence theorem removes the boundary term. This gives the multiplicative potential
 
 ```math
 v=f_n-\nabla\cdot(2f_\sigma\nabla n).
@@ -76,7 +76,7 @@ The earlier integral is the weak form and directly accepts AO products as tests.
 
 ## 3 · Differentiate PBE exchange by hand
 
-Define $u=s^2$ in terms of the local Fermi wave vector $k_F=(3\pi^2 n)^{1/3}$. Use $u$ directly to avoid taking a derivative of a square root at zero gradient.
+Define $u=s^2$ in terms of the local Fermi wave vector $`k_F=(3\pi^2 n)^{1/3}`$. Use $u$ directly to avoid taking a derivative of a square root at zero gradient.
 
 ```math
 \begin{aligned}
@@ -88,14 +88,14 @@ f&=-C_x n^{4/3}F(u),\qquad C_x=\tfrac34(3/\pi)^{1/3}.
 \end{aligned}
 ```
 
-At fixed $\sigma$, $\partial_n u=-8u/(3n)$. At fixed $n$, $\partial_\sigma u=b n^{-8/3}$. Apply the product rule before substituting numbers.
+At fixed $`\sigma`$, $`\partial_n u=-8u/(3n)`$. At fixed $n$, $`\partial_\sigma u=b n^{-8/3}`$. Apply the product rule before substituting numbers.
 
 ```math
 f_n=-\frac{C_x n^{1/3}}{3}(4F-8uF'),\qquad
 f_\sigma=-C_x b n^{-4/3} F'.
 ```
 
-A zero gradient recovers local exchange and its local derivative. The partial $f_\sigma$ need not vanish there. The linear change of $\sigma$ vanishes instead.
+A zero gradient recovers local exchange and its local derivative. The partial $`f_\sigma`$ need not vanish there. The linear change of $`\sigma`$ vanishes instead.
 
 ```python
 from pyscf import dft
@@ -132,7 +132,7 @@ columns n, f/n, f_n, f_sigma at zero gradient
 
 ## 4 · Build an admissible direction in water
 
-Use the rounded equilibrium geometry with the bisector along $x$. Select the occupied–virtual pair with largest absolute $x$ transition integral. Fix the phase for a reproducible direction. Replace just one doubly occupied orbital $i$ by $\phi_i(t)=\phi_i\cos t+\phi_a\sin t$. Orthogonality to the other occupied orbitals is preserved. For real orbitals,
+Use the rounded equilibrium geometry with the bisector along $x$. Select the occupied–virtual pair with largest absolute $x$ transition integral. Fix the phase for a reproducible direction. Replace just one doubly occupied orbital $i$ by $`\phi_i(t)=\phi_i\cos t+\phi_a\sin t`$. Orthogonality to the other occupied orbitals is preserved. For real orbitals,
 
 ```math
 n_t=n+4\sin t\cos t\,\phi_i\phi_a
@@ -140,7 +140,7 @@ n_t=n+4\sin t\cos t\,\phi_i\phi_a
 \eta=4\phi_i\phi_a.
 ```
 
-Thus $\int\eta=4\langle i|a\rangle=0$. The exact path remains nonnegative even where a linear extrapolation $n+t\eta$ would go negative. The same formula holds for each spatial derivative after applying the product rule to the orbital products.
+Thus $`\int\eta=4\langle i|a\rangle=0`$. The exact path remains nonnegative even where a linear extrapolation $`n+t\eta`$ would go negative. The same formula holds for each spatial derivative after applying the product rule to the orbital products.
 
 ```python
 m = gto.M(atom="O 0 0 0; H .586527095487 .757209882569 0; H .586527095487 -.757209882569 0",
@@ -194,7 +194,7 @@ grid N and directional charge 9.999998837209166 7.023526461640006e-08
 
 ## 5 · Test the array interface and assemble the AO derivative
 
-For an arbitrary real symmetric $\delta P$, insert $\eta=\sum_{\mu\nu}\chi_\mu\chi_\nu\delta P_{\mu\nu}$ into the weak form. Collect coefficients of the independent matrix entries before enforcing symmetry.
+For an arbitrary real symmetric $`\delta P`$, insert $`\eta=\sum_{\mu\nu}\chi_\mu\chi_\nu\delta P_{\mu\nu}`$ into the weak form. Collect coefficients of the independent matrix entries before enforcing symmetry.
 
 ```math
 V_{\mu\nu}=\sum_g w_g\left[
@@ -202,7 +202,7 @@ f_n X_\mu X_\nu+
 2 f_\sigma\sum_k n_k(X_{\mu,k}X_\nu+X_\mu X_{\nu,k})\right]_g .
 ```
 
-The second term contains two AO contributions. Build one and add its transpose. The local term appears once. Libxc's `exc` is $f/n$ and the first two `vxc` arrays are $f_n$ and $f_\sigma$. Neither array alone is the strong-form potential.
+The second term contains two AO contributions. Build one and add its transpose. The local term appears once. Libxc's `exc` is $f/n$ and the first two `vxc` arrays are $`f_n`$ and $`f_\sigma`$. Neither array alone is the strong-form potential.
 
 ```python
 def parts(fields):
@@ -235,7 +235,7 @@ constant shift test 0.0
 
 ## 6 · Measure the error that survives step refinement
 
-Taylor-expand $E(t)$ around zero. The constant and second-order terms cancel in $[E(h)-E(-h)]/(2h)$. The first neglected term is $h^2 E'''(0)/6$. Very small steps amplify floating-point cancellation. A missing gradient contribution gives an entirely different pattern. Its error tends to $|\mathrm{gradient}|$ before roundoff dominates.
+Taylor-expand $E(t)$ around zero. The constant and second-order terms cancel in $[E(h)-E(-h)]/(2h)$. The first neglected term is $h^2 E'''(0)/6$. Very small steps amplify floating-point cancellation. A missing gradient contribution gives an entirely different pattern. Its error tends to $`|\mathrm{gradient}|`$ before roundoff dominates.
 
 ```python
 def energy(t):
@@ -294,9 +294,9 @@ display(widgets.interactive(derivative_view,
 
 ### Read the discrepancy in physical units
 
-The saved run gives about $-0.12818$ from the local partial and $-0.09176$ from the gradient term, both in hartree per radian. At a rotation of $10^{-3}$ radians the first-order change is about $-0.220$ millihartree. Omitting the gradient loses roughly 42 percent of this response. At the same step the full central slope misses its target by only about $6.2\times10^{-8}$ hartree per radian. These two errors differ by six orders of magnitude.
+The saved run gives about $-0.12818$ from the local partial and $-0.09176$ from the gradient term, both in hartree per radian. At a rotation of $10^{-3}$ radians the first-order change is about $-0.220$ millihartree. Omitting the gradient loses roughly 42 percent of this response. At the same step the full central slope misses its target by only about $`6.2\times10^{-8}`$ hartree per radian. These two errors differ by six orders of magnitude.
 
-**Why does the grid integral of the directional charge differ slightly from zero?** In the AO metric the constraint follows algebraically. The grid replaces $S$ by $S_{\rm grid}=X^T\mathrm{diag}(w)X$ on a truncated set of points. The residual is $\mathrm{Tr}[(S_{\rm grid}-S)\dot P]$. Increasing the integration level and varying the tail cutoff test this error independently of the rotation step.
+**Why does the grid integral of the directional charge differ slightly from zero?** In the AO metric the constraint follows algebraically. The grid replaces $S$ by $`S_{\rm grid}=X^T\mathrm{diag}(w)X`$ on a truncated set of points. The residual is $`\mathrm{Tr}[(S_{\rm grid}-S)\dot P]`$. Increasing the integration level and varying the tail cutoff test this error independently of the rotation step.
 
 ## 7 · Two diagnostic exercises
 

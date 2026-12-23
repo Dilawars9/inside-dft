@@ -45,13 +45,13 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Give a number two coordinates
 
-Write $z=x+iy$, with $i^2=-1$. Real and imaginary parts are ordinary real numbers. Multiplication distributes over addition. The last term of $(x+iy)(u+iv)$ contributes $-yv$ to the real part. Reflecting across the real axis gives the conjugate $z^*=x-iy$.
+Write $z=x+iy$, with $i^2=-1$. Real and imaginary parts are ordinary real numbers. Multiplication distributes over addition. The last term of $(x+iy)(u+iv)$ contributes $-yv$ to the real part. Reflecting across the real axis gives the conjugate $`z^*=x-iy`$.
 
 ```math
 zz^*=(x+iy)(x-iy)=x^2+y^2=|z|^2.
 ```
 
-Let $x=r\cos\phi$ and $y=r\sin\phi$. Euler's formula $e^{i\phi}=\cos\phi+i\sin\phi$ packages a rotation into one number. The addition formulas for sine and cosine show that multiplication adds angles and multiplies lengths. Two angles differing by $2\pi$ describe the same phase. At zero length there is no unique angle.
+Let $`x=r\cos\phi`$ and $`y=r\sin\phi`$. Euler's formula $`e^{i\phi}=\cos\phi+i\sin\phi`$ packages a rotation into one number. The addition formulas for sine and cosine show that multiplication adds angles and multiplies lengths. Two angles differing by $`2\pi`$ describe the same phase. At zero length there is no unique angle.
 
 ```python
 z = 3 + 4j  # Python uses j for the imaginary unit
@@ -98,11 +98,11 @@ bilinear 0j  Hermitian (2+0j)
 u|v and v|u (1+4j) (1-4j)
 ```
 
-In real space a wavefunction assigns a complex amplitude to each position. For one electron the probability of a small volume is approximately $|\psi(\mathbf r)|^2\,d^3r$. Integrating this quantity over all space must give one. In atomic units the amplitude has dimensions of bohr to the power $-3/2$ and the density has dimensions of inverse volume.
+In real space a wavefunction assigns a complex amplitude to each position. For one electron the probability of a small volume is approximately $`|\psi(\mathbf r)|^2\,d^3r`$. Integrating this quantity over all space must give one. In atomic units the amplitude has dimensions of bohr to the power $-3/2$ and the density has dimensions of inverse volume.
 
 ## 3 · Build a two-centre orbital with a controllable phase
 
-Use one normalized real atomic orbital (AO) on each proton. Each STO-3G 1s function is a contracted sum of Gaussians. PySCF supplies their values and integrals. Define $s=\int\chi_A\chi_B\,d^3r$. The tails overlap, so $s$ is positive at this separation. Before normalization set
+Use one normalized real atomic orbital (AO) on each proton. Each STO-3G 1s function is a contracted sum of Gaussians. PySCF supplies their values and integrals. Define $`s=\int\chi_A\chi_B\,d^3r`$. The tails overlap, so $s$ is positive at this separation. Before normalization set
 
 ```math
 f_\phi=\chi_A+e^{i\phi}\chi_B.
@@ -120,7 +120,7 @@ N_\phi&=\int f_\phi^* f_\phi\,d^3r=2+2s\cos\phi,\\
 \end{aligned}
 ```
 
-The denominator changes with phase. The common shortcut $1/\sqrt{2}$ applies when the cross term integrates to zero. For distinct normalized functions $|s|\lt1$ guarantees a positive denominator. At coincident centres the antisymmetric combination would be the zero function.
+The denominator changes with phase. The common shortcut $`1/\sqrt{2}`$ applies when the cross term integrates to zero. For distinct normalized functions $`|s|\lt1`$ guarantees a positive denominator. At coincident centres the antisymmetric combination would be the zero function.
 
 ```python
 mol = gto.M(atom="H 0 0 -1; H 0 0 1", unit="Bohr",
@@ -155,13 +155,13 @@ The matrix $S$ stores every pair integral. In `S @ c` each row contracts with th
 
 ## 4 · Separate an arbitrary phase from a physical change
 
-Multiplying the whole orbital by $e^{i\gamma}$ leaves the density unchanged because the two factors cancel pointwise. Changing only the B coefficient changes the interference term. At the midpoint the two AO values equal $q$, so
+Multiplying the whole orbital by $`e^{i\gamma}`$ leaves the density unchanged because the two factors cancel pointwise. Changing only the B coefficient changes the interference term. At the midpoint the two AO values equal $q$, so
 
 ```math
 \rho_\phi(0)=q^2\frac{1+\cos\phi}{1+s\cos\phi}.
 ```
 
-For $\phi=\pi$ the midpoint is a node. At $\pi/2$ there is no mixed term. The phases $\phi$ and $-\phi$ produce identical densities for these real basis functions, even though their amplitudes are complex conjugates. A density alone does not specify each coefficient.
+For $`\phi=\pi`$ the midpoint is a node. At $`\pi/2`$ there is no mixed term. The phases $`\phi`$ and $`-\phi`$ produce identical densities for these real basis functions, even though their amplitudes are complex conjugates. A density alone does not specify each coefficient.
 
 ```python
 def on_axis(z):
@@ -187,7 +187,7 @@ max error after global rotation 1.1102230246251565e-16
 
 ### A second route through the density matrix
 
-Distribute the products in the orbital density. Define $D_{\mu\nu}=c_\mu c_\nu^*$, with occupation one. The density contraction below uses real AO values. The conjugation on the coefficient is essential even in this real basis.
+Distribute the products in the orbital density. Define $`D_{\mu\nu}=c_\mu c_\nu^*`$, with occupation one. The density contraction below uses real AO values. The conjugation on the coefficient is essential even in this real basis.
 
 ```math
 \rho_g=\sum_{\mu\nu}A_{g\mu}D_{\mu\nu}A_{g\nu},
@@ -221,14 +221,14 @@ D
 
 ## 5 · Does the energy respond?
 
-In atomic units the one-electron operator is kinetic energy plus attraction to both protons. The matrix $h$ stores the integral of each AO against the operator acting on another AO. Symmetry gives $h_{AA}=h_{BB}=a$ and $h_{AB}=h_{BA}=b$. Expand the same four products, this time with $h$ between the coefficients.
+In atomic units the one-electron operator is kinetic energy plus attraction to both protons. The matrix $h$ stores the integral of each AO against the operator acting on another AO. Symmetry gives $`h_{AA}=h_{BB}=a`$ and $`h_{AB}=h_{BA}=b`$. Expand the same four products, this time with $h$ between the coefficients.
 
 ```math
 E(\phi)=c^\dagger h c+\frac1R
 =\frac{a+b\cos\phi}{1+s\cos\phi}+\frac1R.
 ```
 
-Set $x=\cos\phi$. Differentiating the quotient gives $(b-as)/(1+sx)^2$. The sign of $b-as$ decides which endpoint is lower. The two endpoints solve the symmetric two-centre problem in this basis. An arbitrary intermediate phase gives a trial state and generally fails the stationary equation $hc=\epsilon Sc$.
+Set $`x=\cos\phi`$. Differentiating the quotient gives $(b-as)/(1+sx)^2$. The sign of $b-as$ decides which endpoint is lower. The two endpoints solve the symmetric two-centre problem in this basis. An arbitrary intermediate phase gives a trial state and generally fails the stationary equation $`hc=\epsilon Sc`$.
 
 ```python
 h = mol.intor("int1e_kin")+mol.intor("int1e_nuc")
@@ -298,7 +298,7 @@ display(widgets.interactive(interference,relative=degrees("Relative",120),
 
 ## 7 · Worked challenges
 
-**Change the sign convention of one AO.** Replace $\chi_B$ by $-\chi_B$. What must change in the coefficient? Its sign must flip too. This is a coordinate change, so the orbital must survive pointwise. The off-diagonal entries of both integral matrices also change sign.
+**Change the sign convention of one AO.** Replace $`\chi_B`$ by $`-\chi_B`$. What must change in the coefficient? Its sign must flip too. This is a coordinate change, so the orbital must survive pointwise. The off-diagonal entries of both integral matrices also change sign.
 
 ```python
 sign = np.array([1.,-1.])

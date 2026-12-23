@@ -54,11 +54,11 @@ E[v]=\inf_{\|\Psi\|=1}\left(\langle\hat T+\hat W\rangle_\Psi+\int v n_\Psi\right
 
 The integral shorthand includes $d^3r$. We study **electronic** energies. A nuclear constant or a classical energy of the sources would depend on how we realized $v$. Including such a term here would change derivatives with respect to the source.
 
-A shift $v\mapsto v+c$ adds $Nc$ to each eigenvalue. The ground eigenspace and its densities are unchanged. Any inverse mapping must therefore identify potentials modulo constants, up to equality almost everywhere.
+A shift $`v\mapsto v+c`$ adds $Nc$ to each eigenvalue. The ground eigenspace and its densities are unchanged. Any inverse mapping must therefore identify potentials modulo constants, up to equality almost everywhere.
 
 ## 2 · Prove the two steps of the first theorem
 
-Suppose $v,w$ have ground states $\Psi_v,\Psi_w$ with densities $n_v,n_w$. Evaluate each Hamiltonian in the other state. The internal energies cancel within each comparison.
+Suppose $v,w$ have ground states $`\Psi_v,\Psi_w`$ with densities $`n_v,n_w`$. Evaluate each Hamiltonian in the other state. The internal energies cancel within each comparison.
 
 ```math
 \begin{aligned}
@@ -76,7 +76,7 @@ g_v+g_w&=\int(v-w)(n_w-n_v).
 \left[\sum_i(v-w)(\mathbf r_i)-(E[v]-E[w])\right]\Psi=0.
 ```
 
-For the continuum problem assume a common wavefunction nonzero almost everywhere, as justified for the usual Coulomb class by unique continuation results. Divide away from its nodes. For almost every fixed set of the other coordinates the remaining function of $\mathbf r_1$ must be constant almost everywhere. Thus $v-w$ is constant. The step requires assumptions on the potentials and wavefunction. In a degenerate ground space a density need not select a unique state.
+For the continuum problem assume a common wavefunction nonzero almost everywhere, as justified for the usual Coulomb class by unique continuation results. Divide away from its nodes. For almost every fixed set of the other coordinates the remaining function of $`\mathbf r_1`$ must be constant almost everywhere. Thus $v-w$ is constant. The step requires assumptions on the potentials and wavefunction. In a degenerate ground space a density need not select a unique state.
 
 ## 3 · The second theorem and a measurable response
 
@@ -86,20 +86,20 @@ Let $F[n]$ be the least internal energy compatible with $n$ over the chosen clas
 F[n]+\int vn\ge E[v].
 ```
 
-A ground density attains equality when a ground state exists. T04 constructs such a functional explicitly in a small space. Here use a family $v_\lambda=v_0+\lambda q$. Every fixed trial state gives an affine function of $\lambda$. Their lower envelope $E(\lambda)$ is concave. In detail, at a convex combination of two arguments, each line is bounded below by the same combination of the two minima. Taking the infimum preserves that lower bound.
+A ground density attains equality when a ground state exists. T04 constructs such a functional explicitly in a small space. Here use a family $`v_\lambda=v_0+\lambda q`$. Every fixed trial state gives an affine function of $`\lambda`$. Their lower envelope $`E(\lambda)`$ is concave. In detail, at a convex combination of two arguments, each line is bounded below by the same combination of the two minima. Taking the infimum preserves that lower bound.
 
-For an isolated differentiable ground branch, differentiate the normalized expectation. Both state-derivative terms sum to $E\,d\langle\Psi|\Psi\rangle/d\lambda=0$, leaving
+For an isolated differentiable ground branch, differentiate the normalized expectation. Both state-derivative terms sum to $`E\,d\langle\Psi|\Psi\rangle/d\lambda=0`$, leaving
 
 ```math
 E'(\lambda)=\langle\hat Q\rangle_\lambda=\int q n_\lambda,\qquad
 \hat Q=\sum_i q(\mathbf r_i).
 ```
 
-For $\lambda_b\gt\lambda_a$, the gap sum implies $E'(\lambda_b)\le E'(\lambda_a)$. At a crossing individual minimizing states still give supporting lines even if there is no single derivative.
+For $`\lambda_b\gt\lambda_a`$, the gap sum implies $`E'(\lambda_b)\le E'(\lambda_a)`$. At a crossing individual minimizing states still give supporting lines even if there is no single derivative.
 
 ## 4 · Build a controlled molecular perturbation
 
-Fix the nuclei on the $z$ axis at $\pm0.7$ bohr and define $q=1/r_A-1/r_B$. Positive $\lambda$ weakens attraction to the left centre and strengthens it on the right. The effective external charges are $1-\lambda$ and $1+\lambda$. Holding basis functions fixed keeps the trial spaces identical. The calculation omits changes in basis and source repulsion by design.
+Fix the nuclei on the $z$ axis at $`\pm0.7`$ bohr and define $`q=1/r_A-1/r_B`$. Positive $`\lambda`$ weakens attraction to the left centre and strengthens it on the right. The effective external charges are $`1-\lambda`$ and $`1+\lambda`$. Holding basis functions fixed keeps the trial spaces identical. The calculation omits changes in basis and source repulsion by design.
 
 Use the symmetric inverse square root $X=S^{-1/2}$ to obtain orthonormal orbitals. Define $h$ and $Q$ in that frame. In PySCF `int1e_rinv` returns a positive inverse-distance operator at a chosen origin. No nuclear sign or charge is included.
 
@@ -128,13 +128,13 @@ spatial functions 10 smallest overlap eigenvalue 0.04374697759186452
 
 ## 5 · Solve the two-electron problem from products
 
-Take one alpha and one beta electron. In the determinant basis $|i\alpha,j\beta\rangle$ the beta label runs fastest. Opposite-spin exchange vanishes between the two assignments. For real orthonormal spatial orbitals,
+Take one alpha and one beta electron. In the determinant basis $`|i\alpha,j\beta\rangle`$ the beta label runs fastest. Opposite-spin exchange vanishes between the two assignments. For real orthonormal spatial orbitals,
 
 ```math
 H_{ij,kl}=h_{ik}\delta_{jl}+\delta_{ik}h_{jl}+(ik|jl).
 ```
 
-The first two terms are Kronecker products. Permuting the middle indices changes the chemists' integral tensor into the matrix row and column order. A normalized real coefficient table $C_{ij}$ gives $D=CC^T+C^TC$ by tracing beta and alpha respectively. Compare with the independent string-based FCI algorithm before scanning.
+The first two terms are Kronecker products. Permuting the middle indices changes the chemists' integral tensor into the matrix row and column order. A normalized real coefficient table $`C_{ij}`$ gives $D=CC^T+C^TC$ by tracing beta and alpha respectively. Compare with the independent string-based FCI algorithm before scanning.
 
 ```python
 def two_electron_matrix(h, eri):
@@ -190,7 +190,7 @@ np.testing.assert_allclose((solve(b+step)[0]-solve(b-step)[0])/(2*step),qb,atol=
 variational gaps / Eh 0.08282824932979116 0.0844499159055716 sum 0.16727816523536276
 ```
 
-For another check, differentiate the eigenvalue equation and project onto excited root $k$. Its contribution to the wavefunction derivative is $\langle k|\hat Q|0\rangle/(E_0-E_k)$. Differentiating the expectation of $\hat Q$ gives
+For another check, differentiate the eigenvalue equation and project onto excited root $k$. Its contribution to the wavefunction derivative is $`\langle k|\hat Q|0\rangle/(E_0-E_k)`$. Differentiating the expectation of $`\hat Q`$ gives
 
 ```math
 E''=2\sum_{k\ne0}\frac{|\langle k|\hat Q|0\rangle|^2}{E_0-E_k}\le0.
@@ -215,9 +215,9 @@ curvature from spectrum and slope differences -1.8946789665984147 -1.89467896259
 
 ### Read the inequalities as energy bounds
 
-At zero bias symmetry gives $q_a=\langle\hat Q\rangle_a=0$. The frozen zero-bias state predicts no linear stabilization. Relaxing the state at $b=0.3$ lowers its energy by $0.08445$ hartree compared with that prediction. Now bring the polarized state back to the original potential without relaxing it. It costs $0.08283$ hartree above the original ground state. The sum is $0.16728$ hartree, also obtained from $0.3[0-(-0.55759)]$.
+At zero bias symmetry gives $`q_a=\langle\hat Q\rangle_a=0`$. The frozen zero-bias state predicts no linear stabilization. Relaxing the state at $b=0.3$ lowers its energy by $0.08445$ hartree compared with that prediction. Now bring the polarized state back to the original potential without relaxing it. It costs $0.08283$ hartree above the original ground state. The sum is $0.16728$ hartree, also obtained from $0.3[0-(-0.55759)]$.
 
-The curvature predicts $E(0.3)-E(0)\approx\frac12(-1.89468)(0.3)^2=-0.08526$ hartree. Odd orders vanish by reflection symmetry. Comparing the quadratic estimate with the actual stabilization measures the nonlinear response over this interval. A second-order expansion is local even when the energy remains concave globally.
+The curvature predicts $`E(0.3)-E(0)\approx\frac12(-1.89468)(0.3)^2=-0.08526`$ hartree. Odd orders vanish by reflection symmetry. Comparing the quadratic estimate with the actual stabilization measures the nonlinear response over this interval. A second-order expansion is local even when the energy remains concave globally.
 
 ## 7 · Move a supporting line across the energy curve
 
@@ -261,7 +261,7 @@ display(widgets.interactive(hk_view,bias=widgets.SelectionSlider(
 
 ## 8 · A blind direction in this basis
 
-On the molecular axis the chosen basis contains only s and p shells. Their azimuthal orders have magnitude at most one, so products contain harmonics up to order two. In bohr coordinates consider $u=x(x^2-3y^2)e^{-r^2}$. Its angular dependence is $\cos(3\varphi)$ multiplied by a radial factor in the transverse plane. Every AO matrix element vanishes by azimuthal orthogonality. Verify the angular integral on one ring with a uniform periodic rule that resolves all harmonics in the product.
+On the molecular axis the chosen basis contains only s and p shells. Their azimuthal orders have magnitude at most one, so products contain harmonics up to order two. In bohr coordinates consider $u=x(x^2-3y^2)e^{-r^2}$. Its angular dependence is $`\cos(3\varphi)`$ multiplied by a radial factor in the transverse plane. Every AO matrix element vanishes by azimuthal orthogonality. Verify the angular integral on one ring with a uniform periodic rule that resolves all harmonics in the product.
 
 ```python
 assert max(m.bas_angular(i) for i in range(m.nbas)) == 1

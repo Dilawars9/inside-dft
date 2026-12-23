@@ -45,15 +45,15 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Translate an integral into an ordinary dot product
 
-The water geometry uses the [NIST equilibrium parameters](https://cccbdb.nist.gov/exp2x.asp?casno=7732185) from M01. Take the minimal STO-3G basis to keep every column visible. In the function list $\chi$, the physical inner product of two orbitals with coefficient columns $c,d$ is $c^\dagger S d$. The AO overlap is a Gram matrix. Its unit diagonal says each function is normalized. Off-diagonal entries measure shared directions.
+The water geometry uses the [NIST equilibrium parameters](https://cccbdb.nist.gov/exp2x.asp?casno=7732185) from M01. Take the minimal STO-3G basis to keep every column visible. In the function list $`\chi`$, the physical inner product of two orbitals with coefficient columns $c,d$ is $`c^\dagger S d`$. The AO overlap is a Gram matrix. Its unit diagonal says each function is normalized. Off-diagonal entries measure shared directions.
 
-Factor the overlap of this original independent basis using its eigenvectors. If $S=U\,\mathrm{diag}(s)U^\dagger$, define $L=\mathrm{diag}(\sqrt{s})U^\dagger$. Then
+Factor the overlap of this original independent basis using its eigenvectors. If $`S=U\,\mathrm{diag}(s)U^\dagger`$, define $`L=\mathrm{diag}(\sqrt{s})U^\dagger`$. Then
 
 ```math
 L^\dagger L=S,\qquad (Lc)^\dagger(Ld)=c^\dagger S d.
 ```
 
-We can now represent each AO by a column of $L$ in an ordinary Euclidean space. These rows are abstract coordinates, not points on a spatial grid. A later linear combination $T$ gives columns $A=LT$ and overlap $A^\dagger A=T^\dagger S T$. We factor the well-conditioned original overlap once, **before** introducing a near dependency.
+We can now represent each AO by a column of $L$ in an ordinary Euclidean space. These rows are abstract coordinates, not points on a spatial grid. A later linear combination $T$ gives columns $A=LT$ and overlap $`A^\dagger A=T^\dagger S T`$. We factor the well-conditioned original overlap once, **before** introducing a near dependency.
 
 ```python
 t = np.deg2rad(104.478/2)
@@ -81,7 +81,7 @@ two H functions
 
 ## 2 · Build a triangular factor one column at a time
 
-For the first column set $r_{11}=\|a_1\|$ and $q_1=a_1/r_{11}$. For the second, remove the component along $q_1$. The remainder is perpendicular because $q_1^\dagger q_1=1$.
+For the first column set $`r_{11}=\|a_1\|`$ and $`q_1=a_1/r_{11}`$. For the second, remove the component along $`q_1`$. The remainder is perpendicular because $`q_1^\dagger q_1=1`$.
 
 ```math
 r_{12}=q_1^\dagger a_2,\qquad v_2=a_2-q_1r_{12},\qquad
@@ -146,13 +146,13 @@ A diagonal entry is the length left **after** all earlier functions are removed.
 
 ## 3 · A controlled failure on water
 
-Leave the molecular geometry and all integrals unchanged. Replace the final H function by the preceding H function plus a small multiple $\delta$ of the last one. This is a deliberately poor coordinate system for the same span whenever $\delta\ne0$. At zero the functions coincide.
+Leave the molecular geometry and all integrals unchanged. Replace the final H function by the preceding H function plus a small multiple $`\delta`$ of the last one. This is a deliberately poor coordinate system for the same span whenever $`\delta\ne0`$. At zero the functions coincide.
 
 ```math
 A(\delta)=[\,l_1,\ldots,l_{m-1},l_{m-1}+\delta l_m\,].
 ```
 
-The final residual has length proportional to $|\delta|$. Subtracting nearly equal columns leaves absolute roundoff of order machine precision times the original length. Normalization then amplifies that contamination. Compare the relative reconstruction error with the orthogonality error, using the Frobenius norm $\|M\|_F^2=\sum_{ij}|M_{ij}|^2$.
+The final residual has length proportional to $`|\delta|`$. Subtracting nearly equal columns leaves absolute roundoff of order machine precision times the original length. Normalization then amplifies that contamination. Compare the relative reconstruction error with the orthogonality error, using the Frobenius norm $`\|M\|_F^2=\sum_{ij}|M_{ij}|^2`$.
 
 ```python
 def crowded(delta):
@@ -191,7 +191,7 @@ A useful regression test needs **both** errors. Even if one column retains an un
 
 ## 4 · Derive an SVD without using a library SVD
 
-Find a unitary change of columns $V$ such that $B=AV$ has mutually orthogonal columns. Their norms are the singular values $\sigma_i$. Dividing by them yields $U_B$, so $A=U_B\Sigma V^\dagger$. The smallest singular value measures the least length a unit coefficient vector can produce.
+Find a unitary change of columns $V$ such that $B=AV$ has mutually orthogonal columns. Their norms are the singular values $`\sigma_i`$. Dividing by them yields $`U_B`$, so $`A=U_B\Sigma V^\dagger`$. The smallest singular value measures the least length a unit coefficient vector can produce.
 
 Work with two real columns $x,y$. Their Gram block has entries $a=x^Tx$, $b=x^Ty$, $d=y^Ty$. Apply a plane rotation to the right.
 
@@ -201,7 +201,7 @@ J=\frac{1}{\sqrt{1+t^2}}\begin{pmatrix}1&t\\-t&1\end{pmatrix},
 y'=\frac{tx+y}{\sqrt{1+t^2}}.
 ```
 
-The rotated inner product $(x')^T y'$ is $[b+(a-d)t-bt^2]/(1+t^2)$. Setting it to zero and writing $\tau=(d-a)/(2b)$ gives $t^2+2\tau t-1=0$. Rationalizing the root of smaller magnitude avoids subtracting two large almost equal numbers.
+The rotated inner product $(x')^T y'$ is $[b+(a-d)t-bt^2]/(1+t^2)$. Setting it to zero and writing $`\tau=(d-a)/(2b)`$ gives $`t^2+2\tau t-1=0`$. Rationalizing the root of smaller magnitude avoids subtracting two large almost equal numbers.
 
 ```math
 t=\frac{\mathrm{sign}_+(\tau)}{|\tau|+\sqrt{1+\tau^2}}.
@@ -260,7 +260,7 @@ length 5.5251447000408716e-08
 
 ## 5 · Why the overlap squares the difficulty
 
-Substitution gives $A^\dagger A=V\Sigma^2V^\dagger$. The ratio of largest to smallest singular value is the spectral condition number. Forming the Gram matrix squares that ratio. Near $10^{-8}$ relative column separation a squared singular value can approach double-precision roundoff relative to the largest. A slightly negative numerical eigenvalue here can reflect this loss of information.
+Substitution gives $`A^\dagger A=V\Sigma^2V^\dagger`$. The ratio of largest to smallest singular value is the spectral condition number. Forming the Gram matrix squares that ratio. Near $10^{-8}$ relative column separation a squared singular value can approach double-precision roundoff relative to the largest. A slightly negative numerical eigenvalue here can reflect this loss of information.
 
 Drag the exponent up and watch the smallest singular value pass the threshold. Changing the threshold changes the retained rank, independent of the QR calculation. The horizontal coordinate of the right panel measures how strongly we have mixed the two functions. It is unrelated to the O–H distance.
 
@@ -300,7 +300,7 @@ display(widgets.interactive(basis_view,
 
 ## 6 · Test whether losing one direction costs occupied density
 
-Obtain the five occupied restricted Hartree–Fock orbitals in the original basis and map them into the Euclidean representation $W=LC_{\rm occ}$. With six retained left singular vectors $U_r$, the best approximations are $P W$ where $P=U_rU_r^\dagger$. The integrated occupancy lost **before** renormalization is $2\|(I-P)W\|_F^2$. A subsequent QR restores the electron count. Its occupied projector can still differ from the original.
+Obtain the five occupied restricted Hartree–Fock orbitals in the original basis and map them into the Euclidean representation $`W=LC_{\rm occ}`$. With six retained left singular vectors $`U_r`$, the best approximations are $P W$ where $`P=U_rU_r^\dagger`$. The integrated occupancy lost **before** renormalization is $`2\|(I-P)W\|_F^2`$. A subsequent QR restores the electron count. Its occupied projector can still differ from the original.
 
 ```python
 mf = scf.RHF(mol).run(conv_tol=1e-11)

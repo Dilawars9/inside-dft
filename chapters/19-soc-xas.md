@@ -48,9 +48,9 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · State interaction after spin-free response
 
-For a central potential the one-electron spin–orbit interaction has the form $\xi(r)\mathbf L\cdot\mathbf S$ with $\xi(r)=(2c^2r)^{-1}dV/dr$ in atomic units. For $V=-Z/r$ this gives $Z/(2c^2r^3)$. The ladder expansion $L_z S_z+(L_+S_-+L_-S_+)/2$ explains the importance of magnetic sublevels. In many-electron systems the spatial operators act on individual electrons and two-electron terms modify the effective coupling. Use the actual one- and two-electron contributions from [OpenQP](https://doi.org/10.1021/acs.jctc.4c01117).
+For a central potential the one-electron spin–orbit interaction has the form $`\xi(r)\mathbf L\cdot\mathbf S`$ with $`\xi(r)=(2c^2r)^{-1}dV/dr`$ in atomic units. For $V=-Z/r$ this gives $Z/(2c^2r^3)$. The ladder expansion $`L_z S_z+(L_+S_-+L_-S_+)/2`$ explains the importance of magnetic sublevels. In many-electron systems the spatial operators act on individual electrons and two-electron terms modify the effective coupling. Use the actual one- and two-electron contributions from [OpenQP](https://doi.org/10.1021/acs.jctc.4c01117).
 
-For $n_S$ singlets and $n_T$ triplet terms build $n_S+3n_T$ basis functions. In this spin-free basis
+For $`n_S`$ singlets and $`n_T`$ triplet terms build $`n_S+3n_T`$ basis functions. In this spin-free basis
 
 ```math
 H_{IJ}=E_I\delta_{IJ}+V^{(1)}_{IJ}+V^{(2)}_{IJ},\qquad H_{JI}=H_{IJ}^* .
@@ -174,7 +174,7 @@ net magnitude [24.8624401  0.        24.8624401]
 
 ## 3 · Rebuild the spectrum and a perturbative limit
 
-For one singlet coupling to a well-separated triplet, second-order perturbation theory gives $\delta E_S=\sum_M |V_{S,T_M}|^2/(E_S-E_T)$. Generalize the sum to all higher terms. Compare against exact state interaction in this truncated basis and against the native eigenvalues. A small shift can coexist with sizeable individual matrix elements because of a large denominator.
+For one singlet coupling to a well-separated triplet, second-order perturbation theory gives $`\delta E_S=\sum_M |V_{S,T_M}|^2/(E_S-E_T)`$. Generalize the sum to all higher terms. Compare against exact state interaction in this truncated basis and against the native eigenvalues. A small shift can coexist with sizeable individual matrix elements because of a large denominator.
 
 ```python
 H = np.diag(diagonal)+V
@@ -214,7 +214,7 @@ Singlet fractions [0.9999994 0.        0.0000008 0.0000003 0.9999721 0.        0
 
 ## 4 · Phases, degeneracies and observables
 
-Rephasing the basis with diagonal unitary $D$ sends $H\mapsto D^\dagger H D$. Eigenvalues and grouped spin weights must survive. Entrywise magnitudes generally violate this equivalence. The water triplet sublevels can be extremely close. Interpret the sum over a near-degenerate group before individual coefficients.
+Rephasing the basis with diagonal unitary $D$ sends $`H\mapsto D^\dagger H D`$. Eigenvalues and grouped spin weights must survive. Entrywise magnitudes generally violate this equivalence. The water triplet sublevels can be extremely close. Interpret the sum over a near-degenerate group before individual coefficients.
 
 ```python
 phase = np.exp(1j*np.linspace(0,1.7,len(H)))
@@ -231,9 +231,9 @@ Ground shift without two-electron terms -0.12077367106717896
 
 ## 5 · Select the carbon core hole in HCN
 
-In a one-hole picture a K-edge transition removes a 1s electron. HCN has 14 electrons. The high-spin reference has eight alpha and six beta electrons. The conventional deck selects occupied orbital 2. OpenQP shifts unwanted **closed** orbital energies in the trial generator and in the occupied Fock block. In the TDA term $-F_{ii}^\alpha$ this moves unwanted holes up in energy. Open-shell channels survive. Consequently the first returned positive root need not be a core excitation.
+In a one-hole picture a K-edge transition removes a 1s electron. HCN has 14 electrons. The high-spin reference has eight alpha and six beta electrons. The conventional deck selects occupied orbital 2. OpenQP shifts unwanted **closed** orbital energies in the trial generator and in the occupied Fock block. In the TDA term $`-F_{ii}^\alpha`$ this moves unwanted holes up in energy. Open-shell channels survive. Consequently the first returned positive root need not be a core excitation.
 
-For each normalized compact response vector define the selected-hole weight $w_{Ik}=\sum_a |X^I_{ka}|^2$. It is a configuration diagnostic for this specific orbital convention. It is not an oscillator strength. In the length gauge the latter is $f_{0I}=\tfrac23\Delta E_{0I}\sum_\gamma|\mu^\gamma_{0I}|^2$ in atomic units.
+For each normalized compact response vector define the selected-hole weight $`w_{Ik}=\sum_a |X^I_{ka}|^2`$. It is a configuration diagnostic for this specific orbital convention. It is not an oscillator strength. In the length gauge the latter is $`f_{0I}=\tfrac23\Delta E_{0I}\sum_\gamma|\mu^\gamma_{0I}|^2`$ in atomic units.
 
 ```python
 hcn = 'C 0 0 -0.505994;N 0 0 0.657328;H 0 0 -1.56533'
@@ -281,7 +281,7 @@ Largest discrepancy from rounded dipoles 5.987733158806935e-05
 
 The supplied ΔCHP-MRSF example uses two orbital swaps, restricted orbital optimization and a new selected index. Reusing these numbers for a different basis, geometry or element could target the wrong state. The integer 7 now labels an open orbital in a rearranged reference. Check the changed reference energy and inspect the response weights. Keep the separate ground-state calculation on the **same** geometry, basis, grid and functional.
 
-Let $E_{\rm ref}^{\rm CHP}$ be the constrained open-shell reference. The response energy is $\omega_I^{\rm CHP}$, so the total is $E_I^{\rm CHP}=E_{\rm ref}^{\rm CHP}+\omega_I^{\rm CHP}$. Compare two zeroes,
+Let $`E_{\rm ref}^{\rm CHP}`$ be the constrained open-shell reference. The response energy is $`\omega_I^{\rm CHP}`$, so the total is $`E_I^{\rm CHP}=E_{\rm ref}^{\rm CHP}+\omega_I^{\rm CHP}`$. Compare two zeroes,
 
 ```math
 \Delta E_I^{\rm internal}=E_I^{\rm CHP}-E_0^{\rm CHP},\qquad

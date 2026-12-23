@@ -51,7 +51,7 @@ PySCF 2.15.0   NumPy 2.0.2
 
 ## 1 · Freeze nuclear positions, keep nuclear repulsion
 
-The nonrelativistic Coulomb Hamiltonian contains nuclear and electronic kinetic energies, attractions between the two species and repulsions within each. In the clamped-nuclei electronic problem we hold the positions $\mathbf R_A$ fixed. The electronic Hamiltonian acts on electronic coordinates $x_i=(\mathbf r_i,s_i)$.
+The nonrelativistic Coulomb Hamiltonian contains nuclear and electronic kinetic energies, attractions between the two species and repulsions within each. In the clamped-nuclei electronic problem we hold the positions $`\mathbf R_A`$ fixed. The electronic Hamiltonian acts on electronic coordinates $`x_i=(\mathbf r_i,s_i)`$.
 
 ```math
 \hat H_{\rm el}=\sum_i\underbrace{\left(-\frac12\nabla_i^2-
@@ -103,7 +103,7 @@ E_{\rm el}=\sum_i h_{ii}+\frac12\sum_{ij}
 \left[(ii|jj)-(ij|ji)\right].
 ```
 
-Each exchange integral carries a same-spin selection rule from the spin inner products. With a single doubly occupied spatial orbital $g$, its two self terms cancel exactly and opposite spins leave $E_{\rm el}=2h_{gg}+(gg|gg)$. This is already an antisymmetric state. Electron correlation beyond this determinant will change its energy.
+Each exchange integral carries a same-spin selection rule from the spin inner products. With a single doubly occupied spatial orbital $g$, its two self terms cancel exactly and opposite spins leave $`E_{\rm el}=2h_{gg}+(gg|gg)`$. This is already an antisymmetric state. Electron correlation beyond this determinant will change its energy.
 
 Transform AO operators into the orthonormal spatial MO basis. Every orbital index of a two-electron integral needs its own coefficient transformation.
 
@@ -130,7 +130,7 @@ Direct and exchange between g and u (Eh) 0.6637114013508132 0.18121046201519675
 
 ## 3 · Construct every matrix element in the two-electron sector
 
-Let $a^\dagger_{p s}$ create an electron in spatial orbital $p$ with spin $s$ and $a_{q s}$ annihilate one. The anticommutator $\{a_i,a_j^\dagger\}=\delta_{ij}$ enforces exclusion and fixes the signs when reordering operators.
+Let $`a^\dagger_{p s}`$ create an electron in spatial orbital $p$ with spin $s$ and $`a_{q s}`$ annihilate one. The anticommutator $`\{a_i,a_j^\dagger\}=\delta_{ij}`$ enforces exclusion and fixes the signs when reordering operators.
 
 ```math
 \hat H=\sum_{pq s}h_{pq}a^\dagger_{p s}a_{q s}
@@ -138,14 +138,14 @@ Let $a^\dagger_{p s}$ create an electron in spatial orbital $p$ with spin $s$ an
 a^\dagger_{p\alpha'}a^\dagger_{r\beta'}a_{s\beta'}a_{q\alpha'} .
 ```
 
-Here the primed labels independently run over both spins. Use a fixed ordering $|p,q\rangle=a^\dagger_{p\alpha}a^\dagger_{q\beta}|0\rangle$. Sandwich the Hamiltonian between two such determinants. Moving the alpha electron leaves a beta overlap $\delta_{qs}$. The beta term gives $\delta_{pr}$. The two orderings of the unlike-spin Coulomb term cancel the one-half.
+Here the primed labels independently run over both spins. Use a fixed ordering $`|p,q\rangle=a^\dagger_{p\alpha}a^\dagger_{q\beta}|0\rangle`$. Sandwich the Hamiltonian between two such determinants. Moving the alpha electron leaves a beta overlap $`\delta_{qs}`$. The beta term gives $`\delta_{pr}`$. The two orderings of the unlike-spin Coulomb term cancel the one-half.
 
 ```math
 \langle p,q|\hat H_{\rm el}|r,s\rangle
 =h_{pr}\delta_{qs}+h_{qs}\delta_{pr}+(pr|qs).
 ```
 
-With $m$ spatial orbitals the $M_S=0$ sector has $m^2$ determinants. It contains singlet and triplet states. A spin projection alone does not specify total spin. Use an independent PySCF full configuration interaction (FCI) solver to test the lowest eigenvalue.
+With $m$ spatial orbitals the $`M_S=0`$ sector has $m^2$ determinants. It contains singlet and triplet states. A spin projection alone does not specify total spin. Use an independent PySCF full configuration interaction (FCI) solver to test the lowest eigenvalue.
 
 ```python
 def two_electron_matrix(h,g):
@@ -179,7 +179,7 @@ Ground-state amplitudes [ 0.9936468  0.         0.        -0.1125439]
 Energy recovered beyond RHF (Eh) -0.020524527092076417
 ```
 
-**Why does a double substitution matter?** At this symmetric geometry the single substitutions have opposite spatial parity to the ground state. The matrix element connecting $g^2$ and $u^2$ is $(gu|gu)$. This is allowed by the two-body interaction. Diagonalize the even block alone. For diagonal entries $a,d$ and coupling $b$ the lower eigenvalue is $(a+d)/2-\sqrt{(a-d)^2/4+b^2}$. As the gap shrinks, perturbation theory in $b/(d-a)$ becomes unreliable.
+**Why does a double substitution matter?** At this symmetric geometry the single substitutions have opposite spatial parity to the ground state. The matrix element connecting $g^2$ and $u^2$ is $(gu|gu)$. This is allowed by the two-body interaction. Diagonalize the even block alone. For diagonal entries $a,d$ and coupling $b$ the lower eigenvalue is $`(a+d)/2-\sqrt{(a-d)^2/4+b^2}`$. As the gap shrinks, perturbation theory in $b/(d-a)$ becomes unreliable.
 
 ```python
 a,d,b = H[0,0],H[3,3],H[0,3]
@@ -208,7 +208,7 @@ E_{\rm el}=\sum_{pq} h_{pq}\gamma_{qp}+
 \frac12\sum_{pqrs}(pq|rs)\Gamma_{pqrs}.
 ```
 
-The trace counts $N$ particles or $N(N-1)$ ordered pairs. We can also contract the two-index CI coefficient array $W$ directly. Summing over the spectator orbital of each spin gives $\gamma=W W^T+W^T W$ for real amplitudes. This compact expression is specific to the one-alpha, one-beta sector.
+The trace counts $N$ particles or $N(N-1)$ ordered pairs. We can also contract the two-index CI coefficient array $W$ directly. Summing over the spectator orbital of each spin gives $`\gamma=W W^T+W^T W`$ for real amplitudes. This compact expression is specific to the one-alpha, one-beta sector.
 
 ```python
 def occupations(h,g,ci,ne,energy):
@@ -234,9 +234,9 @@ Spin-summed natural occupations [1.9746677 0.0253323]
 
 ## 5 · Stretch H₂ in a larger basis
 
-At large separation let $g\simeq(A+B)/\sqrt2$ and $u\simeq(A-B)/\sqrt2$. The spatial product $g(1)g(2)$ contains $AA$, $BB$, $AB$ and $BA$. The difference $g^2-u^2$ cancels the ionic $AA$ and $BB$ terms. A single restricted determinant cannot change their relative weights.
+At large separation let $`g\simeq(A+B)/\sqrt2`$ and $`u\simeq(A-B)/\sqrt2`$. The spatial product $g(1)g(2)$ contains $AA$, $BB$, $AB$ and $BA$. The difference $g^2-u^2$ cancels the ionic $AA$ and $BB$ terms. A single restricted determinant cannot change their relative weights.
 
-Unrestricted Hartree–Fock (UHF) lets the two spins occupy different spatial orbitals. Seed opposite ends of the molecule with normalized AO combinations to give a symmetry-broken solution a chance to emerge. A spin-pure singlet must have $\langle S^2\rangle=0$. Monitor this together with the two largest natural occupations. Restricting the spin projection to zero alone allows spin contamination.
+Unrestricted Hartree–Fock (UHF) lets the two spins occupy different spatial orbitals. Seed opposite ends of the molecule with normalized AO combinations to give a symmetry-broken solution a chance to emerge. A spin-pure singlet must have $`\langle S^2\rangle=0`$. Monitor this together with the two largest natural occupations. Restricting the spin projection to zero alone allows spin contamination.
 
 ```python
 def stretch(R):
@@ -305,9 +305,9 @@ show(fig)
 
 ## 6 · Beyond two electrons — charge redistribution in LiH
 
-For $N_\alpha,N_\beta$ the number of determinants is $\binom{m}{N_\alpha}\binom{m}{N_\beta}$. The four-electron LiH case is manageable in 6-31G. Keep all electrons and use the iterative FCI solver. Evaluate the dipole along the bond relative to the Li nucleus. Its value divided by the distance would equal the magnitude of the transferred charge for two opposite point charges. Molecular polarization also contributes, so the ratio is only a diagnostic.
+For $`N_\alpha,N_\beta`$ the number of determinants is $`\binom{m}{N_\alpha}\binom{m}{N_\beta}`$. The four-electron LiH case is manageable in 6-31G. Keep all electrons and use the iterative FCI solver. Evaluate the dipole along the bond relative to the Li nucleus. Its value divided by the distance would equal the magnitude of the transferred charge for two opposite point charges. Molecular polarization also contributes, so the ratio is only a diagnostic.
 
-Transform the correlated one-body matrix back to AO coordinates with $D=C\gamma C^T$. Occupations are eigenvalues in the orthonormal MO basis. Identify the core pair and track the valence occupations separately.
+Transform the correlated one-body matrix back to AO coordinates with $`D=C\gamma C^T`$. Occupations are eigenvalues in the orthonormal MO basis. Identify the core pair and track the valence occupations separately.
 
 ```python
 def lih(R):
@@ -351,13 +351,13 @@ R/Å   determinants   E(FCI)        occupations 1–3             μz/e bohr   |
 5.0      3025   -7.93025359    [1.9999 1.1075 0.8924]  -0.06713  0.00710
 ```
 
-**Worked comparison.** For LiH, one occupation stays close to two even at large separation. This is the compact core. The next two approach one as the valence electrons become associated with separate fragments. Inspect the values of $|\mu_z/R|$ before assigning a permanent ionic charge. A full unit of separated charge would make this ratio approach one. Near-neutral fragments need not sustain that behavior.
+**Worked comparison.** For LiH, one occupation stays close to two even at large separation. This is the compact core. The next two approach one as the valence electrons become associated with separate fragments. Inspect the values of $`|\mu_z/R|`$ before assigning a permanent ionic charge. A full unit of separated charge would make this ratio approach one. Near-neutral fragments need not sustain that behavior.
 
 **Scaling exercise.** Repeat the determinant count on paper with 30 spatial orbitals and five electrons of each spin. The answer is $142506^2$ determinants. Even a single real double-precision coefficient per determinant would occupy roughly 162 GB. This explains why we explicitly built the matrix only for two electrons and used a different solver for LiH.
 
 ## 7 · Worked investigation — how much of the wavefunction can one pair describe?
 
-For the two-electron $M_S=0$ sector, the amplitudes form a matrix $W$ whose singular values give a decomposition into alpha and beta orbital pairs. Normalize $W$ to unit Frobenius norm. The best rank-one product captures squared overlap $s_1^2$, the largest squared singular value. This follows by maximizing $|u^T W v|$ over unit vectors $u,v$.
+For the two-electron $`M_S=0`$ sector, the amplitudes form a matrix $W$ whose singular values give a decomposition into alpha and beta orbital pairs. Normalize $W$ to unit Frobenius norm. The best rank-one product captures squared overlap $`s_1^2`$, the largest squared singular value. This follows by maximizing $|u^T W v|$ over unit vectors $u,v$.
 
 Recompute the cc-pVDZ ground state at two distances. For a real, spatially symmetric singlet, the natural occupations are twice the squared singular values. This gives an independent way to recover the best product overlap from the earlier plot.
 

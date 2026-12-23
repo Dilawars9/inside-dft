@@ -47,7 +47,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 A scalar such as a bond length has a magnitude and a unit. A vector also has a direction. Choose an origin, a plane and three perpendicular unit directions. A position gives the displacement from the origin. A bond gives the displacement from one nucleus to another. Their arrays look identical, so the distinction must come from our algebra.
 
-Put O at the origin and H₁ along positive x. A right triangle with hypotenuse $r$ puts H₂ at $x=r\cos\theta$ and $y=r\sin\theta$. Rotation by a positive angle runs counterclockwise looking down the positive z axis. NumPy expects radians, with $\pi$ radians in a half turn.
+Put O at the origin and H₁ along positive x. A right triangle with hypotenuse $r$ puts H₂ at $`x=r\cos\theta`$ and $`y=r\sin\theta`$. Rotation by a positive angle runs counterclockwise looking down the positive z axis. NumPy expects radians, with $`\pi`$ radians in a half turn.
 
 ```math
 \mathbf R_O=(0,0,0),\quad \mathbf R_1=(r,0,0),\quad
@@ -85,11 +85,11 @@ O to H1 [0.9578 0.     0.    ]  O to H2 [-0.2394579  0.9273838  0.       ]
 H1 to H2 [-1.1972579  0.9273838  0.       ]
 ```
 
-Translation adds the same three numbers to each atom. They cancel in $\mathbf a=\mathbf R_1-\mathbf R_O$. Reversing a bond multiplies its vector by $-1$. Those two operations have very different effects when measuring an angle. Both arrows at the central atom must point outward.
+Translation adds the same three numbers to each atom. They cancel in $`\mathbf a=\mathbf R_1-\mathbf R_O`$. Reversing a bond multiplies its vector by $-1$. Those two operations have very different effects when measuring an angle. Both arrows at the central atom must point outward.
 
 ## 2 · Length, inner product and the law of cosines
 
-Apply Pythagoras in the xy plane and then to the triangle with vertical leg $a_z$. This gives the Euclidean length. Multiplying matching components and adding defines the real dot product.
+Apply Pythagoras in the xy plane and then to the triangle with vertical leg $`a_z`$. This gives the Euclidean length. Multiplying matching components and adding defines the real dot product.
 
 ```math
 \|\mathbf a\|=\sqrt{a_x^2+a_y^2+a_z^2},
@@ -103,7 +103,7 @@ Take the square of the third side and distribute the product. Each cross term co
 =\mathbf a\cdot\mathbf a+\mathbf b\cdot\mathbf b-2\mathbf a\cdot\mathbf b.
 ```
 
-In axes aligned with the first bond, the first component of the second is $\|\mathbf b\|\cos\theta$. The dot product becomes $\|\mathbf a\|\|\mathbf b\|\cos\theta$. This establishes the law of cosines. The two length factors divide out, leaving a dimensionless number. An obtuse angle should give a negative dot product.
+In axes aligned with the first bond, the first component of the second is $`\|\mathbf b\|\cos\theta`$. The dot product becomes $`\|\mathbf a\|\|\mathbf b\|\cos\theta`$. This establishes the law of cosines. The two length factors divide out, leaving a dimensionless number. An obtuse angle should give a negative dot product.
 
 ```python
 def dot3(u, v):
@@ -128,7 +128,7 @@ The last check uses NIST's independently tabulated rounded H–H separation. A t
 
 ## 3 · Projection and the shortest residual
 
-How much of the second bond points along the first? Approximate $\mathbf b$ by $t\mathbf a$. Complete the square in the squared error.
+How much of the second bond points along the first? Approximate $`\mathbf b`$ by $`t\mathbf a`$. Complete the square in the squared error.
 
 ```math
 \begin{aligned}
@@ -139,9 +139,9 @@ t_*&=\frac{\mathbf a\cdot\mathbf b}{\mathbf a\cdot\mathbf a}.
 \end{aligned}
 ```
 
-The squared term is nonnegative. The residual at the minimum has zero dot product with the first bond. Its nonnegative squared length also proves $|\mathbf a\cdot\mathbf b|\leq\|\mathbf a\|\|\mathbf b\|$. That inequality explains the domain of the inverse cosine. Clipping above protects against roundoff at the endpoints. A zero bond has no defined angle.
+The squared term is nonnegative. The residual at the minimum has zero dot product with the first bond. Its nonnegative squared length also proves $`|\mathbf a\cdot\mathbf b|\leq\|\mathbf a\|\|\mathbf b\|`$. That inequality explains the domain of the inverse cosine. Clipping above protects against roundoff at the endpoints. A zero bond has no defined angle.
 
-The cross product has length $\|\mathbf a\|\|\mathbf b\|\sin\theta$, the area of the parallelogram. Use the area and the dot product as the sine and cosine inputs to `atan2`. This retains sensitivity close to a straight line where cosine changes very little.
+The cross product has length $`\|\mathbf a\|\|\mathbf b\|\sin\theta`$, the area of the parallelogram. Use the area and the dot product as the sine and cosine inputs to `atan2`. This retains sensitivity close to a straight line where cosine changes very little.
 
 ```python
 def bond_angle(a, b):
@@ -173,7 +173,7 @@ parallel, perpendicular (Å) [-0.2394579 -0.        -0.       ] [0.        0.927
 
 ## 4 · Turn the geometry into a term of the Hamiltonian
 
-In atomic units lengths are in bohr and the electrostatic energy of two point nuclei is $Z_AZ_B/R_{AB}$ in hartree. Pair indices count each unordered pair once. For water the charges are 8, 1, 1. Since $1-\cos\theta=2\sin^2(\theta/2)$, the H–H distance at equal bond lengths is $2r\sin(\theta/2)$.
+In atomic units lengths are in bohr and the electrostatic energy of two point nuclei is $`Z_AZ_B/R_{AB}`$ in hartree. Pair indices count each unordered pair once. For water the charges are 8, 1, 1. Since $`1-\cos\theta=2\sin^2(\theta/2)`$, the H–H distance at equal bond lengths is $`2r\sin(\theta/2)`$.
 
 ```math
 E_{\mathrm{NN}}=\sum_{A\lt B}\frac{Z_AZ_B}{R_{AB}}
@@ -310,9 +310,9 @@ Read the last two rows together. The electronic cost of opening the angle can ex
 
 ## 8 · Worked checks and a route into the source
 
-**Reverse one arrow.** Replacing $\mathbf a$ by $-\mathbf a$ changes the cosine's sign while preserving the sine. The returned angle becomes $180^\circ-104.478^\circ=75.522^\circ$. This is a common error when reading consecutive point differences.
+**Reverse one arrow.** Replacing $`\mathbf a`$ by $`-\mathbf a`$ changes the cosine's sign while preserving the sine. The returned angle becomes $`180^\circ-104.478^\circ=75.522^\circ`$. This is a common error when reading consecutive point differences.
 
-**Break the symmetry.** Take the second bond to 1.10 Å and predict which term fails in the half-angle shortcut. With lengths $r_1,r_2$ the distance becomes $\sqrt{(r_1-r_2)^2+4r_1r_2\sin^2(\theta/2)}$. The oxygen contribution becomes $8/r_1+8/r_2$. Check both changes against the pair loop before attempting the slope.
+**Break the symmetry.** Take the second bond to 1.10 Å and predict which term fails in the half-angle shortcut. With lengths $`r_1,r_2`$ the distance becomes $`\sqrt{(r_1-r_2)^2+4r_1r_2\sin^2(\theta/2)}`$. The oxygen contribution becomes $`8/r_1+8/r_2`$. Check both changes against the pair loop before attempting the slope.
 
 **Follow the calculation.** In [PySCF Mole](https://pyscf.org/_modules/pyscf/gto/mole.html) search for `atom_coords` and `energy_nuc`. Track the coordinate unit and the counting of pairs. The electronic calculation will reappear in P04. For the geometry see [NIST CCCBDB, H₂O](https://cccbdb.nist.gov/exp2x.asp?casno=7732185). For projections see [Strang, MIT 18.06, lecture 16](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/).
 

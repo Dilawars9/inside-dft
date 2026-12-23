@@ -45,14 +45,14 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Start with the energy of a trial orbital
 
-Place the protons at $z=\pm R/2$. Let $\psi=\sum_\mu c_\mu\chi_\mu$ and write $S_{\mu\nu}=\langle\chi_\mu|\chi_\nu\rangle$. The electron feels both attractions. The positive nuclear contribution is a constant at each geometry.
+Place the protons at $`z=\pm R/2`$. Let $`\psi=\sum_\mu c_\mu\chi_\mu`$ and write $`S_{\mu\nu}=\langle\chi_\mu|\chi_\nu\rangle`$. The electron feels both attractions. The positive nuclear contribution is a constant at each geometry.
 
 ```math
 \hat h=-\tfrac12\nabla^2-\frac{1}{r_A}-\frac{1}{r_B},\qquad
 E_{\rm tot}(c;R)=\frac{c^\dagger h c}{c^\dagger S c}+\frac1R.
 ```
 
-The ratio removes the arbitrary scale of the orbital. Fix $c^\dagger S c=1$ instead, introduce a multiplier $\epsilon$, and require the first variation of $c^\dagger h c-\epsilon(c^\dagger S c-1)$ to vanish. For real coefficients a variation $c\mapsto c+t d$ yields
+The ratio removes the arbitrary scale of the orbital. Fix $`c^\dagger S c=1`$ instead, introduce a multiplier $`\epsilon`$, and require the first variation of $`c^\dagger h c-\epsilon(c^\dagger S c-1)`$ to vanish. For real coefficients a variation $`c\mapsto c+t d`$ yields
 
 ```math
 \left.\frac{d}{dt}\right|_{0}
@@ -60,7 +60,7 @@ The ratio removes the arbitrary scale of the orbital. Fix $c^\dagger S c=1$ inst
 =2d^T(hc-\epsilon Sc).
 ```
 
-Every $d$ must give zero. For complex coefficients take twice the real part of the corresponding Hermitian expression and also test $id$. Thus $hc=Sc\epsilon$. Left multiplication by $c^\dagger$ identifies $\epsilon$ with the electronic expectation. The repulsion $1/R$ enters the final energy once.
+Every $d$ must give zero. For complex coefficients take twice the real part of the corresponding Hermitian expression and also test $id$. Thus $`hc=Sc\epsilon`$. Left multiplication by $`c^\dagger`$ identifies $`\epsilon`$ with the electronic expectation. The repulsion $1/R$ enters the final energy once.
 
 ```python
 def ion(R, basis="sto-3g"):
@@ -92,7 +92,7 @@ nuclear contribution / Eh 0.5
 
 ## 2 · Solve the smallest nontrivial example on paper
 
-For one identical normalized 1s function at each centre define $a=h_{AA}=h_{BB}$, $b=h_{AB}$ and $s=S_{AB}$. A nonzero solution requires
+For one identical normalized 1s function at each centre define $`a=h_{AA}=h_{BB}`$, $`b=h_{AB}`$ and $`s=S_{AB}`$. A nonzero solution requires
 
 ```math
 0=\det(h-\epsilon S)=(a-\epsilon)^2-(b-\epsilon s)^2.
@@ -105,7 +105,7 @@ Factor the difference of squares. The symmetric combination uses the plus signs 
 c_\pm=\frac{(1,\pm1)^T}{\sqrt{2(1\pm s)}}.
 ```
 
-Both signs follow from the same norm. The unnormalized vector $(1,\pm1)^T$ gives a numerator $2(a\pm b)$ and a denominator $2(1\pm s)$ in the energy quotient. M02 built a continuous family of phases. These two stationary solutions are its endpoints on the interval from 0 to $\pi$.
+Both signs follow from the same norm. The unnormalized vector $`(1,\pm1)^T`$ gives a numerator $`2(a\pm b)`$ and a denominator $`2(1\pm s)`$ in the energy quotient. M02 built a continuous family of phases. These two stationary solutions are its endpoints on the interval from 0 to $`\pi`$.
 
 ```python
 a,b = h[0]
@@ -128,7 +128,7 @@ C
 
 ### A misleading shortcut
 
-An ordinary eigensolver returns $a\pm b$. Both matrices happen to share directions in this special basis. The solver's vectors point along the right lines, masking a normalization error. Inspect the norm in the physical metric and recompute the quotient. For a larger basis even the directions can be wrong.
+An ordinary eigensolver returns $`a\pm b`$. Both matrices happen to share directions in this special basis. The solver's vectors point along the right lines, masking a normalization error. Inspect the norm in the physical metric and recompute the quotient. For a larger basis even the directions can be wrong.
 
 ```python
 wrong,V = np.linalg.eigh(h)
@@ -149,13 +149,13 @@ physical residual 0.7481929207964136
 
 ## 3 · Construct coordinates where an ordinary solver works
 
-Diagonalize $S=U\,\mathrm{diag}(s_i)U^\dagger$. Keep the columns for which $s_i>\tau s_{\max}$. Divide **each retained column** by its own square root to obtain $X=U_r\,\mathrm{diag}(s_r^{-1/2})$. Multiplication shows $X^\dagger S X=I_r$. Write $c=Xy$ and multiply the orbital equation on the left by $X^\dagger$.
+Diagonalize $`S=U\,\mathrm{diag}(s_i)U^\dagger`$. Keep the columns for which $`s_i>\tau s_{\max}`$. Divide **each retained column** by its own square root to obtain $`X=U_r\,\mathrm{diag}(s_r^{-1/2})`$. Multiplication shows $`X^\dagger S X=I_r`$. Write $c=Xy$ and multiply the orbital equation on the left by $`X^\dagger`$.
 
 ```math
 (X^\dagger hX)y=y\epsilon,\qquad C=XY,\qquad C^\dagger S C=I_r.
 ```
 
-The inner matrix is Hermitian. By contrast $S^{-1}h$ generally fails the ordinary Hermitian symmetry test. Passing that product to `eigh` can quietly discard a triangle of information. This algorithm uses canonical orthogonalization. At full rank the symmetric Löwdin transformation is $XU^\dagger$, a further unitary change of the orthonormal frame.
+The inner matrix is Hermitian. By contrast $S^{-1}h$ generally fails the ordinary Hermitian symmetry test. Passing that product to `eigh` can quietly discard a triangle of information. This algorithm uses canonical orthogonalization. At full rank the symmetric Löwdin transformation is $`XU^\dagger`$, a further unitary change of the orthonormal frame.
 
 ```python
 def canonical_eigh(H, S, rtol=1e-10):
@@ -200,7 +200,7 @@ The commutator measures the failure of the two matrices to share an ordinary ort
 
 ## 4 · Cut a direction on purpose
 
-With $X$ rectangular the equations only guarantee $X^\dagger(hC-SC\epsilon)=0$. The component outside the retained space need not vanish. Try increasingly aggressive thresholds on cc-pVDZ. The spaces are nested for this fixed overlap matrix. The variational principle says the ground energy can only rise, up to roundoff, as trial directions are removed.
+With $X$ rectangular the equations only guarantee $`X^\dagger(hC-SC\epsilon)=0`$. The component outside the retained space need not vanish. Try increasingly aggressive thresholds on cc-pVDZ. The spaces are nested for this fixed overlap matrix. The variational principle says the ground energy can only rise, up to roundoff, as trial directions are removed.
 
 ```python
 m,H,G = ion(2.,"cc-pvdz")
@@ -299,7 +299,7 @@ display(widgets.interactive(ion_view,
 
 ## 7 · Worked transfer to a different AO basis
 
-Rescale each function by a different factor. Both matrices transform by congruence, $h'=T^\dagger hT$ and $S'=T^\dagger S T$. Substitute $c'=T^{-1}c$ to recover the original equation. Verify this invariance with all directions retained. The eigenvalues of the metric itself do change, so an aggressive relative cutoff need not retain equivalent subspaces.
+Rescale each function by a different factor. Both matrices transform by congruence, $`h'=T^\dagger hT`$ and $`S'=T^\dagger S T`$. Substitute $c'=T^{-1}c$ to recover the original equation. Verify this invariance with all directions retained. The eigenvalues of the metric itself do change, so an aggressive relative cutoff need not retain equivalent subspaces.
 
 ```python
 T = np.diag(np.linspace(.4,1.8,len(H)))

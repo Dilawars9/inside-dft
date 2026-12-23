@@ -6,7 +6,7 @@
 
 **How much of a wavefunction can we discard and still recover the energy?** Build one- and two-particle reduced density matrices (RDMs) by applying signed orbital substitutions to a configuration interaction vector. Verify contractions, reconstruct the total energy, and follow natural occupations as neutral LiH dissociates.
 
-Q08 integrated a determinant over unobserved coordinates. Q09 coupled determinants of three-electron LiH⁺. Here restore the fourth electron. The neutral $M_S=0$ sector of our six-orbital example is small enough to inspect explicitly. PySCF supplies the integrals and FCI eigenvector. We implement the reduction independently before calling the library RDM routines.
+Q08 integrated a determinant over unobserved coordinates. Q09 coupled determinants of three-electron LiH⁺. Here restore the fourth electron. The neutral $`M_S=0`$ sector of our six-orbital example is small enough to inspect explicitly. PySCF supplies the integrals and FCI eigenvector. We implement the reduction independently before calling the library RDM routines.
 
 **Run the experiment.** Use Runtime → Run all on a fresh Colab CPU or the [local setup](https://github.com/Dilawars9/inside-dft#run-locally). No repository checkout is needed in Colab. The printed numbers and static plots are saved. Run the control cell to move the slider.
 
@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Trace out unobserved electrons
 
-Let $x=(\mathbf r,\sigma)$ and $\Psi$ be a normalized antisymmetric $N$-electron state. Define the first-order kernel by integrating the last $N-1$ electron coordinates. The second-order kernel keeps two electrons.
+Let $`x=(\mathbf r,\sigma)`$ and $`\Psi`$ be a normalized antisymmetric $N$-electron state. Define the first-order kernel by integrating the last $N-1$ electron coordinates. The second-order kernel keeps two electrons.
 
 ```math
 \begin{aligned}
@@ -54,13 +54,13 @@ Let $x=(\mathbf r,\sigma)$ and $\Psi$ be a normalized antisymmetric $N$-electron
 \end{aligned}
 ```
 
-The dummy lists $X$ and $Y$ have lengths $N-1$ and $N-2$. The prefactor counts labelled choices. We use **ordered** pairs. Thus the two traces are $N$ and $N(N-1)$, and setting $y'=y$ and integrating yields $(N-1)\gamma(x;x')$. A factor of one half will appear in the repulsion energy.
+The dummy lists $X$ and $Y$ have lengths $N-1$ and $N-2$. The prefactor counts labelled choices. We use **ordered** pairs. Thus the two traces are $N$ and $N(N-1)$, and setting $y'=y$ and integrating yields $`(N-1)\gamma(x;x')`$. A factor of one half will appear in the repulsion energy.
 
-Set $x=x'$ and sum over spin to obtain the spatial density $\rho(\mathbf r)$. A one-body observable can be evaluated against $\gamma$. Electron repulsion depends on the diagonal pair density. The kinetic energy uses derivatives of the first-order kernel before setting its coordinates equal. The diagonal density alone cannot be substituted into every wavefunction formula.
+Set $x=x'$ and sum over spin to obtain the spatial density $`\rho(\mathbf r)`$. A one-body observable can be evaluated against $`\gamma`$. Electron repulsion depends on the diagonal pair density. The kinetic energy uses derivatives of the first-order kernel before setting its coordinates equal. The diagonal density alone cannot be substituted into every wavefunction formula.
 
 ## 2 · Translate to PySCF's index order
 
-Use orthonormal spatial orbitals indexed by $p,q,r,s$. Define a spin-summed substitution operator $E_{pq}=\sum_\sigma a^\dagger_{p\sigma}a_{q\sigma}$. It removes an electron at $q$ and puts it at $p$ with unchanged spin. We adopt the following array conventions.
+Use orthonormal spatial orbitals indexed by $p,q,r,s$. Define a spin-summed substitution operator $`E_{pq}=\sum_\sigma a^\dagger_{p\sigma}a_{q\sigma}`$. It removes an electron at $q$ and puts it at $p$ with unchanged spin. We adopt the following array conventions.
 
 ```math
 D_{pq}=\langle E_{qp}\rangle,\qquad
@@ -68,16 +68,16 @@ G_{pqrs}=\sum_{\sigma\tau}
 \langle a^\dagger_{p\sigma}a^\dagger_{r\tau}a_{s\tau}a_{q\sigma}\rangle .
 ```
 
-This four-index array pairs indices like chemists' integrals. In particular the contraction is $\sum_r G_{pqrr}=(N-1)D_{qp}$. Keep the transpose explicit. A real symmetric $D$ can conceal an ordering mistake.
+This four-index array pairs indices like chemists' integrals. In particular the contraction is $`\sum_r G_{pqrr}=(N-1)D_{qp}`$. Keep the transpose explicit. A real symmetric $D$ can conceal an ordering mistake.
 
-Multiply two substitution operators and commute the middle annihilator past the next creator. Use $a_i a_j^\dagger=\delta_{ij}-a_j^\dagger a_i$. Swapping the final two annihilators introduces a second minus sign.
+Multiply two substitution operators and commute the middle annihilator past the next creator. Use $`a_i a_j^\dagger=\delta_{ij}-a_j^\dagger a_i`$. Swapping the final two annihilators introduces a second minus sign.
 
 ```math
 E_{pq}E_{rs}=\delta_{qr}E_{ps}
 +\sum_{\sigma\tau}a^\dagger_{p\sigma}a^\dagger_{r\tau}a_{s\tau}a_{q\sigma}.
 ```
 
-Store the vectors $F_{pq}=E_{pq}|\Psi\rangle$. Because $E_{pq}^\dagger=E_{qp}$, the expectation of the product is a dot product. Only one-body actions are required to construct both RDMs.
+Store the vectors $`F_{pq}=E_{pq}|\Psi\rangle`$. Because $`E_{pq}^\dagger=E_{qp}`$, the expectation of the product is a dot product. Only one-body actions are required to construct both RDMs.
 
 ```math
 D_{pq}=\langle\Psi|F_{qp}\rangle,\qquad
@@ -145,7 +145,7 @@ complex one-electron D
 
 At each distance construct a symmetric orthogonalizer $X=S^{-1/2}$ for the six STO-3G AOs. Use these orbitals directly. Full CI within the complete spatial basis is invariant to the choice of orthonormal orbitals. We do not need a converged restricted reference at every stretched geometry.
 
-Neutral LiH has two electrons of each spin in the chosen $M_S=0$ sector. There are $\binom62^2=225$ determinants. This fixes spin projection. We verify total spin separately. The CI solver receives electronic integrals only and we add nuclear repulsion explicitly.
+Neutral LiH has two electrons of each spin in the chosen $`M_S=0`$ sector. There are $`\binom62^2=225`$ determinants. This fixes spin projection. We verify total spin separately. The CI solver receives electronic integrals only and we add nuclear repulsion explicitly.
 
 ```python
 from pyscf import ao2mo,fci
@@ -213,7 +213,7 @@ one-body, repulsion, nuclei / Eh -12.413344824734656 3.5388131753761707 0.992207
 
 The natural orbitals diagonalize the one-particle density. A normalized spin orbital can be occupied at most once. After tracing spin, the occupation of a spatial orbital lies between zero and two. For a doubly occupied determinant the spatial eigenvalues are exactly 2 or 0 and $D^2=2D$. An open-shell determinant can have eigenvalues of one. Fractional occupations must be interpreted with the spin and state preparation specified.
 
-In the orthonormal representation $D U=U n$. Transform to AO coordinates with $D_{\rm AO}=X D X^\dagger$ and $C_{\rm NO}=XU$. Then
+In the orthonormal representation $D U=U n$. Transform to AO coordinates with $`D_{\rm AO}=X D X^\dagger`$ and $`C_{\rm NO}=XU`$. Then
 
 ```math
 D_{\rm AO} S C_{\rm NO}=X D (X^\dagger S X)U=C_{\rm NO} n,
@@ -249,7 +249,7 @@ naive eigenvalues of AO density [2.09012   1.1780377 0.1090302 0.0015182 0.00151
 
 Use a set of fixed geometries from 1.2 to 5.2 Å. At each distance order occupations from largest to smallest. The ranks track occupations. Individual orbital shapes can change rank. Near degeneracy the orbitals can rotate while the subspace stays well defined.
 
-Define $d=\sum_i n_i(2-n_i)=2N-\mathrm{Tr}(D^2)$ in the orthonormal frame. It is zero for a closed-shell determinant and grows as occupations depart from 0 and 2. Use this diagnostic to compare spin-summed densities within the sequence. It does not measure a unique number of unpaired electrons. For comparison with the bond length, plot the electronic plus nuclear energy on its own axis.
+Define $`d=\sum_i n_i(2-n_i)=2N-\mathrm{Tr}(D^2)`$ in the orthonormal frame. It is zero for a closed-shell determinant and grows as occupations depart from 0 and 2. Use this diagnostic to compare spin-summed densities within the sequence. It does not measure a unique number of unpaired electrons. For comparison with the bond length, plot the electronic plus nuclear energy on its own axis.
 
 ```python
 distances = np.round(np.arange(1.2,5.21,.2),2)
@@ -312,7 +312,7 @@ display(widgets.interactive(natural_view,distance=widgets.SelectionSlider(
 
 ## 7 · Same one-particle density, different repulsion
 
-Can we infer the two-particle energy of an arbitrary state from its one-particle matrix? Use two spatial orbitals and the normalized singlets $(|0^2\rangle\pm|1^2\rangle)/\sqrt2$. These determinants differ by a double substitution. Q09 tells us no one-electron operator connects them, so the relative sign disappears from $D$. The pair coupling survives in $G$.
+Can we infer the two-particle energy of an arbitrary state from its one-particle matrix? Use two spatial orbitals and the normalized singlets $`(|0^2\rangle\pm|1^2\rangle)/\sqrt2`$. These determinants differ by a double substitution. Q09 tells us no one-electron operator connects them, so the relative sign disappears from $D$. The pair coupling survives in $G$.
 
 Use the first two orthogonalized LiH orbitals at 1.6 Å as a deliberately restricted two-electron example. These are constructed trial states, not the four-electron LiH ground state.
 

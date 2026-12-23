@@ -85,7 +85,7 @@ n=\sum_i f_i\psi_i^2,\qquad
 \tau=\tfrac12\sum_i f_i|\nabla\psi_i|^2 .
 ```
 
-Inserting the AO expansion gives $\tau_g=\tfrac12\sum_k B_{kg} D B_{kg}^T$, with $B_{kg\mu}=\partial_k\chi_\mu(\mathbf r_g)$. Integration by parts for decaying orbitals implies $\int\tau=\mathrm{Tr}(DT)$ for the kinetic integral matrix $T$. The local expression $-\sum_i f_i\psi_i\nabla^2\psi_i/2$ differs by $-\nabla^2 n/4$, even though the integrals coincide.
+Inserting the AO expansion gives $`\tau_g=\tfrac12\sum_k B_{kg} D B_{kg}^T`$, with $`B_{kg\mu}=\partial_k\chi_\mu(\mathbf r_g)`$. Integration by parts for decaying orbitals implies $`\int\tau=\mathrm{Tr}(DT)`$ for the kinetic integral matrix $T$. The local expression $`-\sum_i f_i\psi_i\nabla^2\psi_i/2`$ differs by $`-\nabla^2 n/4`$, even though the integrals coincide.
 
 ```python
 ao = ni.eval_ao(mol, mf.grids.coords, deriv=1)
@@ -112,7 +112,7 @@ check(w@tau, np.trace(D@T), atol=3e-4)
 
 ## 3 · Derive the iso-orbital indicator
 
-Apply the Cauchy–Schwarz inequality to vectors with entries $\sqrt{f_i}\psi_i$ and $\sqrt{f_i}\partial_k\psi_i$, then sum over directions. This gives $|\nabla n|^2\le 8n\tau$. For one real spatial orbital the inequality saturates away from nodes. A uniform unpolarized gas fills a Fermi sphere and has mean kinetic energy $3k_F^2/10$ per particle.
+Apply the Cauchy–Schwarz inequality to vectors with entries $`\sqrt{f_i}\psi_i`$ and $`\sqrt{f_i}\partial_k\psi_i`$, then sum over directions. This gives $`|\nabla n|^2\le 8n\tau`$. For one real spatial orbital the inequality saturates away from nodes. A uniform unpolarized gas fills a Fermi sphere and has mean kinetic energy $`3k_F^2/10`$ per particle.
 
 ```math
 k_F=(3\pi^2n)^{1/3},\quad
@@ -121,7 +121,7 @@ p=s^2=\frac{\sigma}{4k_F^2 n^2},\quad
 \bar\alpha=\frac{\tau-\tau_W}{\tau_U+\eta\tau_W}.
 ```
 
-The original SCAN ratio has only $\tau_U$ in the denominator. Adding $\eta\tau_W$ with $\eta=10^{-3}$ retains zero in the single-orbital limit and unity in the uniform limit. We mask the tail only when inspecting ratios, never in the production quadrature below.
+The original SCAN ratio has only $`\tau_U`$ in the denominator. Adding $`\eta\tau_W`$ with $`\eta=10^{-3}`$ retains zero in the single-orbital limit and unity in the uniform limit. We mask the tail only when inspecting ratios, never in the production quadrature below.
 
 ```python
 def descriptors(n, sig, t):
@@ -144,7 +144,7 @@ quadrature electrons per region [5.1532733 3.7436723 1.1020381]
 
 ## 4 · Recover the switching polynomial
 
-Write $a=\bar\alpha$. The interpolation switches between an iso-orbital enhancement $h_0=1.174$ and a slowly varying branch $h_1$. The middle piece is a seventh-degree polynomial with tabulated coefficients in ascending order in our code. Libxc's Maple list stores the reverse order.
+Write $`a=\bar\alpha`$. The interpolation switches between an iso-orbital enhancement $`h_0=1.174`$ and a slowly varying branch $`h_1`$. The middle piece is a seventh-degree polynomial with tabulated coefficients in ascending order in our code. Libxc's Maple list stores the reverse order.
 
 ```math
 f(a)=\begin{cases}
@@ -182,14 +182,14 @@ slope at uniform limit -0.9353000875519994
 
 ## 5 · Why the gradient coefficient changes
 
-Use $h_1=1+k_1 x/(k_1+x)$, $k_1=0.065$. The polynomial has a finite slope near unity. In a slowly varying density the interpolation therefore contributes to the second-order gradient term. The restored expression compensates that slope. In the exchange energy expansion after integration by parts the effective shift in $a$ is $-C_n p$. Expanding $h_1+f(a)(h_0-h_1)$ shows why the extra term in $x$ must cancel $-C_n f'(1)(h_0-1)p$.
+Use $`h_1=1+k_1 x/(k_1+x)`$, $`k_1=0.065`$. The polynomial has a finite slope near unity. In a slowly varying density the interpolation therefore contributes to the second-order gradient term. The restored expression compensates that slope. In the exchange energy expansion after integration by parts the effective shift in $a$ is $`-C_n p`$. Expanding $`h_1+f(a)(h_0-h_1)`$ shows why the extra term in $x$ must cancel $`-C_n f'(1)(h_0-1)p`$.
 
 ```math
 C_n=20/27+5\eta/3,\quad C_2=(h_0-1)f'(1),\qquad
 x=p[10/81+C_nC_2\exp(-p^2/0.361^4)] .
 ```
 
-The last factor $g=1-\exp(-4.9479/p^{1/4})$ suppresses the large-gradient limit. At zero gradient use its limiting value of one.
+The last factor $`g=1-\exp(-4.9479/p^{1/4})`$ suppresses the large-gradient limit. At zero gradient use its limiting value of one.
 
 ```math
 F_x=[h_1+f(a)(h_0-h_1)]g,\qquad
@@ -217,7 +217,7 @@ maximum exchange error 6.994405055138486e-15
 
 ## 6 · A controlled change of orbital character
 
-Hold the density and its gradient fixed at one representative point. Construct $\tau=\tau_W+a(\tau_U+\eta\tau_W)$. This probes the functional as a function of its independent inputs. A complete orbital variation would move all three inputs. The exchange derivative follows directly from the switch,
+Hold the density and its gradient fixed at one representative point. Construct $`\tau=\tau_W+a(\tau_U+\eta\tau_W)`$. This probes the functional as a function of its independent inputs. A complete orbital variation would move all three inputs. The exchange derivative follows directly from the switch,
 
 ```math
 e_\tau^x=-C_x n^{4/3} g (h_0-h_1)\frac{f'(a)}{\tau_U+\eta\tau_W}.
@@ -249,7 +249,7 @@ partial tau 0.07797048363554629 0.0779704836390005 Laplacian field None
 
 ## 7 · From energy to a generalized Kohn–Sham operator
 
-For a change of orbital $\psi_i$, the kinetic density changes by $f_i\nabla\psi_i\cdot\nabla\delta\psi_i$. Integration by parts and division by the factor $2f_i$ from normalization give the extra differential operator $-\tfrac12\nabla\cdot(e_\tau\nabla)$. Its AO matrix follows equivalently by differentiating with respect to $D$.
+For a change of orbital $`\psi_i`$, the kinetic density changes by $`f_i\nabla\psi_i\cdot\nabla\delta\psi_i`$. Integration by parts and division by the factor $`2f_i`$ from normalization give the extra differential operator $`-\tfrac12\nabla\cdot(e_\tau\nabla)`$. Its AO matrix follows equivalently by differentiating with respect to $D$.
 
 ```math
 V_{\mu\nu}=\sum_g w_g\left[
@@ -258,7 +258,7 @@ e_n A_\mu A_\nu+
 +\tfrac12 e_\tau\mathbf B_\mu\cdot\mathbf B_\nu\right]_g.
 ```
 
-No derivative of $e_\tau$ is needed in this weak form. Keeping only the multiplicative GGA terms drops a genuine operator. The five-row input here omits the Laplacian. With a six-row representation $\tau$ would be the sixth row.
+No derivative of $`e_\tau`$ is needed in this weak form. Keeping only the multiplicative GGA terms drops a genuine operator. The five-row input here omits the Laplacian. With a six-row representation $`\tau`$ would be the sixth row.
 
 ```python
 eps, (vn,vs,vl,vt), *_ = xc.eval_xc(recipe,R,deriv=1)
@@ -282,7 +282,7 @@ XC energy -9.33190995844933 tau matrix norm 0.6951696920810462 assembly error 2.
 
 ## 8 · Differentiate an occupied–virtual rotation
 
-The XC energy alone generally has a nonzero slope even at self-consistency. Choose the pair most sensitive to $V_\tau$ and rotate the doubly occupied column. The derivative of the density matrix is $2(uv^T+vu^T)$, so the slope is $4u^T V v$. At a stationary solution adding $h+J$ cancels this slope.
+The XC energy alone generally has a nonzero slope even at self-consistency. Choose the pair most sensitive to $`V_\tau`$ and rotate the doubly occupied column. The derivative of the density matrix is $2(uv^T+vu^T)$, so the slope is $4u^T V v$. At a stationary solution adding $h+J$ cancels this slope.
 
 ```python
 O,U = mf.mo_coeff[:,mf.mo_occ>0], mf.mo_coeff[:,mf.mo_occ==0]
@@ -337,7 +337,7 @@ show(fig)
 
 ## 10 · Separate quadrature from relaxation
 
-Evaluate $E_L[D_2]-E_2[D_2]$ at each level $L$ before optimizing. Only the XC quadrature changes in this difference. The additional shift $E_L[D_L]-E_L[D_2]$ measures the lowering obtained by relaxing on that very grid. Both numbers refer to a fixed basis. Level 2 is a comparison point, with no assumption of exactness.
+Evaluate $`E_L[D_2]-E_2[D_2]`$ at each level $L$ before optimizing. Only the XC quadrature changes in this difference. The additional shift $`E_L[D_L]-E_L[D_2]`$ measures the lowering obtained by relaxing on that very grid. Both numbers refer to a fixed basis. Level 2 is a comparison point, with no assumption of exactness.
 
 ```python
 print('level    points    fixed shift / μEh   relaxation / μEh')
@@ -362,7 +362,7 @@ level    points    fixed shift / μEh   relaxation / μEh
 
 ## 11 · Implement the three r²SCAN exchange partials
 
-So far the enhancement was reconstructed but we used native gradients for the full potential. Derive the remaining chain rule using independent variables $n,\sigma,\tau$. Let $D_\alpha=\tau_U+\eta\tau_W$ and $a=(\tau-\tau_W)/D_\alpha$. Differentiating the quotient at fixed values of the other two inputs gives
+So far the enhancement was reconstructed but we used native gradients for the full potential. Derive the remaining chain rule using independent variables $`n,\sigma,\tau`$. Let $`D_\alpha=\tau_U+\eta\tau_W`$ and $`a=(\tau-\tau_W)/D_\alpha`$. Differentiating the quotient at fixed values of the other two inputs gives
 
 ```math
 a_n=\frac{(1+\eta a)\tau_W-5a\tau_U/3}{nD_\alpha},\quad
@@ -370,14 +370,14 @@ a_\sigma=-\frac{1+\eta a}{8nD_\alpha},\quad
 a_\tau=\frac1{D_\alpha}.
 ```
 
-In particular $\tau$ is an independent input here. Replacing it with its uniform-gas value before differentiating would force an incorrect $a_n$. For the switch $f$ use the derivative of the seventh-degree polynomial in the central interval and ordinary exponential derivatives elsewhere. For $g(p)=1-\exp(-b p^{-1/4})$,
+In particular $`\tau`$ is an independent input here. Replacing it with its uniform-gas value before differentiating would force an incorrect $`a_n`$. For the switch $f$ use the derivative of the seventh-degree polynomial in the central interval and ordinary exponential derivatives elsewhere. For $`g(p)=1-\exp(-b p^{-1/4})`$,
 
 ```math
 g'(p)=-\tfrac b4p^{-5/4}\exp(-b p^{-1/4}),\quad
 h_1'(p)=\frac{k_1^2 x'(p)}{(k_1+x)^2}.
 ```
 
-The sign of $g'$ is negative. The damping $g$ decreases at large $p$. Define $H=h_1+f(h_0-h_1)$, then $F_p=g(1-f)h_1'+Hg'$ and $F_a=g f'(h_0-h_1)$.
+The sign of $g'$ is negative. The damping $g$ decreases at large $p$. Define $`H=h_1+f(h_0-h_1)`$, then $`F_p=g(1-f)h_1'+Hg'`$ and $`F_a=g f'(h_0-h_1)`$.
 
 ```python
 def switch_prime(a):
@@ -409,7 +409,7 @@ def fx_partials(p,a):
 
 ## 12 · Transform to the Libxc representation
 
-Put $L=-C_x n^{4/3}$. Since $p_n=-8p/(3n)$ and $p_\sigma=1/(4k_F^2 n^2)$,
+Put $`L=-C_x n^{4/3}`$. Since $`p_n=-8p/(3n)`$ and $`p_\sigma=1/(4k_F^2 n^2)`$,
 
 ```math
 e_n=L[(4F-8p F_p)/(3n)+F_a a_n],\quad
@@ -417,7 +417,7 @@ e_\sigma=L[F_p p_\sigma+F_a a_\sigma],\quad
 e_\tau=L F_a a_\tau.
 ```
 
-Use the analytic $p_\sigma$ instead of $p/\sigma$ so the uniform limit does not evaluate $0/0$. Follow the exchange record's $10^{-11}$ density cutoff. We test absolute errors separately from scaled errors because $e_\sigma$ can be large in the tail.
+Use the analytic $`p_\sigma`$ instead of $`p/\sigma`$ so the uniform limit does not evaluate $0/0$. Follow the exchange record's $10^{-11}$ density cutoff. We test absolute errors separately from scaled errors because $`e_\sigma`$ can be large in the tail.
 
 ```python
 def exchange_rows(r):
@@ -511,7 +511,7 @@ nr_rks [(1166, 'wv[4] *= .5  # *.5 for 1/2 in tau'), (1170, '_tau_dot_sparse(ao,
 ['J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun,  J. Phys. Chem. Lett. 11, 8208–8215 (2020)', 'J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun,  J. Phys. Chem. Lett. 11, 9248–9248 (2020)']
 ```
 
-**Worked extension.** Under coordinate scaling $\psi_\lambda(\mathbf r)=\lambda^{3/2}\psi(\lambda\mathbf r)$, both $\tau$ and $\tau_W$ scale as $\lambda^5$, just like $\tau_U$. Both $p$ and $a$ remain unchanged at corresponding points. The volume exchange scales as $\lambda^4$, the volume element as $\lambda^{-3}$, and exchange therefore scales linearly.
+**Worked extension.** Under coordinate scaling $`\psi_\lambda(\mathbf r)=\lambda^{3/2}\psi(\lambda\mathbf r)`$, both $`\tau`$ and $`\tau_W`$ scale as $`\lambda^5`$, just like $`\tau_U`$. Both $p$ and $a$ remain unchanged at corresponding points. The volume exchange scales as $`\lambda^4`$, the volume element as $`\lambda^{-3}`$, and exchange therefore scales linearly.
 
 Read [Sun, Ruzsinszky and Perdew (2015)](https://doi.org/10.1103/PhysRevLett.115.036402) for SCAN and [Furness et al. (2020)](https://doi.org/10.1021/acs.jpclett.0c02405) with its [correction](https://doi.org/10.1021/acs.jpclett.0c03077) for the restored expansion. The [open manuscript](https://arxiv.org/abs/2008.03374) includes the construction.
 

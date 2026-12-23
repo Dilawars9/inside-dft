@@ -48,9 +48,9 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Electron number, projection and total spin
 
-A high-spin reference with two excess alpha electrons has $M_S=1$. In PySCF `spin=2` means $N_\alpha-N_\beta=2$. OpenQP requests a reference multiplicity of three. In an unrestricted determinant, fixing this difference does not ensure an eigenstate of $S^2$.
+A high-spin reference with two excess alpha electrons has $`M_S=1`$. In PySCF `spin=2` means $`N_\alpha-N_\beta=2`$. OpenQP requests a reference multiplicity of three. In an unrestricted determinant, fixing this difference does not ensure an eigenstate of $S^2$.
 
-Let $C_c$ contain the doubly occupied orbitals and $C_o$ the two singly occupied orbitals. In the restricted case
+Let $`C_c`$ contain the doubly occupied orbitals and $`C_o`$ the two singly occupied orbitals. In the restricted case
 
 ```math
 D^\beta=C_c C_c^T,\quad D^\alpha=D^\beta+C_o C_o^T,\quad
@@ -58,7 +58,7 @@ D^\sigma S D^\sigma=D^\sigma,\quad
 N_\sigma=\mathrm{Tr}(D^\sigma S).
 ```
 
-The trace follows by integrating $\rho_\sigma(\mathbf r)=\sum_{\mu\nu}D^\sigma_{\mu\nu}\chi_\mu(\mathbf r)\chi_\nu(\mathbf r)$. For UHF and UKS use separate occupied columns and keep the metric.
+The trace follows by integrating $`\rho_\sigma(\mathbf r)=\sum_{\mu\nu}D^\sigma_{\mu\nu}\chi_\mu(\mathbf r)\chi_\nu(\mathbf r)`$. For UHF and UKS use separate occupied columns and keep the metric.
 
 ```python
 from pyscf import scf
@@ -96,14 +96,14 @@ BHHLYP parsed by Libxc ((0, 0, 0), ((np.int32(436), 1),))
 
 ## 2 · Derive the contamination diagnostic
 
-Act with $S_+$ on the determinant. Each occupied beta electron is promoted to the same spatial orbital with alpha spin. Pauli exclusion projects out the occupied alpha component. The surviving norm for beta orbital $j$ is $1-\sum_i|\langle i_\alpha|j_\beta\rangle|^2$. Different beta holes give orthogonal determinants. Using $S^2=S_-S_++S_z(S_z+1)$ gives
+Act with $`S_+`$ on the determinant. Each occupied beta electron is promoted to the same spatial orbital with alpha spin. Pauli exclusion projects out the occupied alpha component. The surviving norm for beta orbital $j$ is $`1-\sum_i|\langle i_\alpha|j_\beta\rangle|^2`$. Different beta holes give orthogonal determinants. Using $`S^2=S_-S_++S_z(S_z+1)`$ gives
 
 ```math
 \langle S^2\rangle=M_S(M_S+1)+N_\beta-\|A^TSB\|_F^2
 =M_S(M_S+1)+\sum_k(1-s_k^2).
 ```
 
-The singular values $s_k$ are cosines of principal angles. The formula assumes $N_\alpha\ge N_\beta$. It diagnoses the **auxiliary determinant** for KS methods. It does not measure the interacting state's spin directly.
+The singular values $`s_k`$ are cosines of principal angles. The formula assumes $`N_\alpha\ge N_\beta`$. It diagnoses the **auxiliary determinant** for KS methods. It does not measure the interacting state's spin directly.
 
 ```python
 def diagnose(calc):
@@ -147,7 +147,7 @@ CH2  UKS      -39.126497995  <S²>=2.0060747  min cos=0.9975893
 
 ## 3 · Does the grid carry the same magnetization?
 
-The spin density is $m=\rho_\alpha-\rho_\beta$. The integrated excess must be two. Local polarization can be negative in UKS, since relaxed beta orbitals can dominate locally. The restricted difference is a sum of two orbital squares. Evaluate the two from separate occupied spaces, integrating on the same grid to distinguish orbital relaxation from quadrature.
+The spin density is $`m=\rho_\alpha-\rho_\beta`$. The integrated excess must be two. Local polarization can be negative in UKS, since relaxed beta orbitals can dominate locally. The restricted difference is a sum of two orbital squares. Evaluate the two from separate occupied spaces, integrating on the same grid to distinguish orbital relaxation from quadrature.
 
 ```python
 grid = mf.grids
@@ -171,13 +171,13 @@ UKS counts [4.9999763 2.9999967] negative spin weight 0.01607242986565442
 
 ## 4 · Why one open-shell orbital-energy list is insufficient
 
-Differentiate the hybrid energy with respect to each spin density matrix. Its Coulomb term depends on the sum, the exchange term on like spins only. Write $c_x$ for the global exact fraction and let $V_{\rm sl}$ include the remaining functional weights.
+Differentiate the hybrid energy with respect to each spin density matrix. Its Coulomb term depends on the sum, the exchange term on like spins only. Write $`c_x`$ for the global exact fraction and let $`V_{\rm sl}`$ include the remaining functional weights.
 
 ```math
 F^\sigma=h+J[D^\alpha+D^\beta]-c_xK[D^\sigma]+V^\sigma_{\rm sl}.
 ```
 
-A common orbital rotation $C\mapsto C e^\kappa$ with $\kappa^T=-\kappa$ implies $\delta D^\sigma=C[\kappa,n^\sigma]C^T$. Its energy derivative for a pair is proportional to $\sum_\sigma(n_p^\sigma-n_q^\sigma)F_{pq}^\sigma$. In a closed–open rotation only beta occupations differ. In an open–virtual rotation only alpha occupations differ. In a closed–virtual rotation both differ. Inspect those three stationarity conditions and the separate spin couplings that remain.
+A common orbital rotation $`C\mapsto C e^\kappa`$ with $`\kappa^T=-\kappa`$ implies $`\delta D^\sigma=C[\kappa,n^\sigma]C^T`$. Its energy derivative for a pair is proportional to $`\sum_\sigma(n_p^\sigma-n_q^\sigma)F_{pq}^\sigma`$. In a closed–open rotation only beta occupations differ. In an open–virtual rotation only alpha occupations differ. In a closed–virtual rotation both differ. Inspect those three stationarity conditions and the separate spin couplings that remain.
 
 ```python
 C = mf.mo_coeff
@@ -210,7 +210,7 @@ Rotate one methylene group at a fixed C–C distance of 1.34 Å. These are const
 S^{AB}_{\mu\nu}=\langle\chi_\mu(R_A)|\chi_\nu(R_B)\rangle .
 ```
 
-For open columns $O_A,O_B$, $L=O_A^TS^{AB}O_B=U\Sigma V^T$. Maximizing $\mathrm{Tr}(LQ)$ over orthogonal $Q$ gives $Q=VU^T$, because each diagonal element of $V^T Q U$ is at most one. This alignment removes arbitrary signs and rotations inside the open space.
+For open columns $`O_A,O_B`$, $`L=O_A^TS^{AB}O_B=U\Sigma V^T`$. Maximizing $`\mathrm{Tr}(LQ)`$ over orthogonal $Q$ gives $Q=VU^T$, because each diagonal element of $V^T Q U$ is at most one. This alignment removes arbitrary signs and rotations inside the open space.
 
 ```python
 def ethylene(angle,pyramid=0.):
@@ -280,7 +280,7 @@ show(fig)
 
 A converged gradient is almost zero. That makes a weak test of a factor of two or of the sign of a rotation. Deliberately rotate the converged CH₂ orbitals into a nonstationary state, keeping each occupation fixed. Rebuild both spin densities and the full hybrid mean field at this new point. Pick the pair with the largest predicted slope in each block.
 
-Let $C_p(\theta)=C_p\cos\theta+C_q\sin\theta$ and $C_q(\theta)=C_q\cos\theta-C_p\sin\theta$. The derivative at zero is
+Let $`C_p(\theta)=C_p\cos\theta+C_q\sin\theta`$ and $`C_q(\theta)=C_q\cos\theta-C_p\sin\theta`$. The derivative at zero is
 
 ```math
 D^{\sigma\prime}=(n_p^\sigma-n_q^\sigma)(C_q C_p^T+C_p C_q^T),\qquad

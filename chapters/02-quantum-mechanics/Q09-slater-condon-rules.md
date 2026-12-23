@@ -47,7 +47,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 Use six spatial orbitals and twelve spin orbitals. Labels 0 through 5 are alpha. Labels 6 through 11 are beta. A determinant is an increasing tuple of occupied spin-orbital labels. An interchange of two entries reverses the determinant sign. PySCF orders occupied strings by their integer bit patterns. Build the same order by assigning weight $2^p$ to occupied spatial orbital $p$.
 
-Fix $N_\alpha=2$ and $N_\beta=1$. The number of possible determinants is $\binom62\binom61=90$. This fixes $M_S=1/2$ but also permits components of higher spin multiplets. We check the ground-state spin after diagonalization.
+Fix $`N_\alpha=2`$ and $`N_\beta=1`$. The number of possible determinants is $`\binom62\binom61=90`$. This fixes $`M_S=1/2`$ but also permits components of higher spin multiplets. We check the ground-state spin after diagonalization.
 
 ```python
 from itertools import combinations
@@ -115,7 +115,7 @@ self term 0.0
 
 Expand both determinants as in Q08. A one-electron operator acts on a chosen coordinate. Integrating the other $N-1$ coordinates supplies $N-1$ orbital overlaps. For orthonormal spin orbitals each overlap is a Kronecker delta. Thus all but at most one orbital must match. A two-electron operator can leave two mismatches. Three or more substitutions give zero for this Hamiltonian.
 
-On a diagonal each one-electron integral occurs once after normalization. For each unordered pair there are two surviving assignments, direct and exchanged, with opposite signs. Writing ordered pairs instead requires a half. In the following expressions first move the differing orbitals to the front of each list, leaving the common tail in identical order. The product of the two permutation signs is $\eta$.
+On a diagonal each one-electron integral occurs once after normalization. For each unordered pair there are two surviving assignments, direct and exchanged, with opposite signs. Writing ordered pairs instead requires a half. In the following expressions first move the differing orbitals to the front of each list, leaving the common tail in identical order. The product of the two permutation signs is $`\eta`$.
 
 ```math
 \begin{aligned}
@@ -131,7 +131,7 @@ For a single substitution the changed electron can interact with any common spec
 
 Compare bra $(0,2,6)$ with ket $(1,2,6)$. Both differing orbitals are already first and the phase is positive. Instead compare bra $(0,1,6)$ with ket $(1,2,6)$. Now 0 is first in the bra, while 2 must move past 1 in the ket. The common tail is $(1,6)$ and the sign is negative.
 
-For several differing labels, if their zero-based original positions are $p_k$ in ascending order, the $k$th label has to move past $p_k-k$ common entries. Count those moves on both sides. The order of the unique labels inside each group must match the corresponding integral indices.
+For several differing labels, if their zero-based original positions are $`p_k`$ in ascending order, the $k$th label has to move past $`p_k-k`$ common entries. Count those moves on both sides. The order of the unique labels inside each group must match the corresponding integral indices.
 
 ```python
 def slater_condon(bra, ket, h, g):
@@ -169,7 +169,7 @@ signed single / Eh -0.0006405672352588765
 
 ## 5 · Assemble the matrix and count structural zeros
 
-For one determinant there are $2(6-2)+1(6-1)=13$ spin-preserving singles. Double substitutions include two alphas or one electron of each spin. Their count is $\binom42+2\cdot4\cdot5=46$. There are 30 triples. Together with the diagonal these sum to 90. Spatial symmetry and cancellations can make additional entries vanish. A small numerical element does not tell us its substitution rank.
+For one determinant there are $2(6-2)+1(6-1)=13$ spin-preserving singles. Double substitutions include two alphas or one electron of each spin. Their count is $`\binom42+2\cdot4\cdot5=46`$. There are 30 triples. Together with the diagonal these sum to 90. Spatial symmetry and cancellations can make additional entries vanish. A small numerical element does not tell us its substitution rank.
 
 ```python
 size = len(dets)
@@ -197,7 +197,7 @@ np.testing.assert_allclose(H[0,0]+mol.energy_nuc(),mf.e_tot,atol=1e-10,rtol=0)
 
 ### Test all columns with a different algorithm
 
-Multiplying by unit vector $e_j$ extracts column $j$. PySCF's `direct_spin1.contract_2e` acts through excitation strings in an alpha-by-beta CI array. Its input uses a special contracted tensor. Fold the one-electron terms into that tensor with `absorb_h1e` and the factor one half expected for this application. Passing the original electron repulsion tensor alone would test a different operator.
+Multiplying by unit vector $`e_j`$ extracts column $j$. PySCF's `direct_spin1.contract_2e` acts through excitation strings in an alpha-by-beta CI array. Its input uses a special contracted tensor. Fold the one-electron terms into that tensor with `absorb_h1e` and the factor one half expected for this application. Passing the original electron repulsion tensor alone would test a different operator.
 
 The comparison checks determinant ordering, spin labels, phases and both diagonal and off-diagonal values. Spectra alone cannot catch a consistent change of determinant signs.
 
@@ -232,9 +232,9 @@ Here full configuration interaction (FCI) means all determinants in the chosen b
 
 ## 6 · Recover a singlet–triplet splitting from the same integrals
 
-As a separate two-electron exercise, keep one electron in each of spatial orbitals 0 and 1. This two-configuration subproblem isolates the exchange contribution. Its splitting is specific to the frozen two-electron model. In the alpha-first convention the determinants are $|0\alpha,1\beta\rangle$ and $|1\alpha,0\beta\rangle$. The diagonal contains $J=(00|11)$ and the off-diagonal is $K=(01|10)$.
+As a separate two-electron exercise, keep one electron in each of spatial orbitals 0 and 1. This two-configuration subproblem isolates the exchange contribution. Its splitting is specific to the frozen two-electron model. In the alpha-first convention the determinants are $`|0\alpha,1\beta\rangle`$ and $`|1\alpha,0\beta\rangle`$. The diagonal contains $J=(00|11)$ and the off-diagonal is $K=(01|10)$.
 
-In the second determinant, reversing the orbital order to list orbital 0 first adds a minus sign. With our convention the symmetric **coefficient** combination therefore has antisymmetric spin and is the singlet. The two eigenvalues are $h_{00}+h_{11}+J\pm K$. The triplet is lower by $2K$.
+In the second determinant, reversing the orbital order to list orbital 0 first adds a minus sign. With our convention the symmetric **coefficient** combination therefore has antisymmetric spin and is the singlet. The two eigenvalues are $`h_{00}+h_{11}+J\pm K`$. The triplet is lower by $2K$.
 
 ```python
 pair = [(0,n+1),(1,n)]

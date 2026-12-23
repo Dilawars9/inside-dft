@@ -90,16 +90,16 @@ D=\frac12\begin{pmatrix}n+m_z&m_x-im_y\\m_x+im_y&n-m_z\end{pmatrix},
 \qquad n_\pm=\tfrac12(n\pm|\mathbf m|).
 ```
 
-Here $m_z=\rho_\alpha-\rho_\beta$ carries **no** factor of one half. For spin-rotation invariant local energy density $e(n,|\mathbf m|)$, let $m=m_z$ and tilt by $x$. At positive $m$, $\sqrt{m^2+x^2}=m+x^2/(2m)+O(x^4)$. Thus the transverse Hessian is $e_m/m$ while the longitudinal Hessian is $e_{mm}$. Evenness in signed $m$ gives the same ratio for negative values.
+Here $`m_z=\rho_\alpha-\rho_\beta`$ carries **no** factor of one half. For spin-rotation invariant local energy density $`e(n,|\mathbf m|)`$, let $`m=m_z`$ and tilt by $x$. At positive $m$, $`\sqrt{m^2+x^2}=m+x^2/(2m)+O(x^4)`$. Thus the transverse Hessian is $`e_m/m`$ while the longitudinal Hessian is $`e_{mm}`$. Evenness in signed $m$ gives the same ratio for negative values.
 
-The kernel acting on an off-diagonal spin density uses twice the transverse Hessian. Indeed $m_x^2+m_y^2=4D_{\alpha\beta}D_{\beta\alpha}$. With Libxc derivatives of energy **per volume**,
+The kernel acting on an off-diagonal spin density uses twice the transverse Hessian. Indeed $`m_x^2+m_y^2=4D_{\alpha\beta}D_{\beta\alpha}`$. With Libxc derivatives of energy **per volume**,
 
 ```math
 W_\perp=2e_m/m=(v_\alpha-v_\beta)/m,\qquad
 2e_{mm}=\tfrac12(f_{\alpha\alpha}-2f_{\alpha\beta}+f_{\beta\beta}).
 ```
 
-They coincide at zero magnetization for a smooth energy. Use a derivative limit to avoid cancellation there. Test the tilt by finite differences of $n\epsilon_{xc}$ at a physical density.
+They coincide at zero magnetization for a smooth energy. Use a derivative limit to avoid cancellation there. Test the tilt by finite differences of $`n\epsilon_{xc}`$ at a physical density.
 
 ```python
 code = 'LDA,VWN'
@@ -125,7 +125,7 @@ check([tilt,stretch],[trans,long],atol=2e-6)
 
 ## 3 · Construct the matrix on a molecular grid
 
-For the spin-lowering branch $\eta_{ia}=\phi_i^\alpha\phi_a^\beta$. The local kernel gives a weighted Gram matrix with signed weights. UKS orbitals in the two channels differ, so use the correct coefficient for each factor.
+For the spin-lowering branch $`\eta_{ia}=\phi_i^\alpha\phi_a^\beta`$. The local kernel gives a weighted Gram matrix with signed weights. UKS orbitals in the two channels differ, so use the correct coefficient for each factor.
 
 ```math
 A^-_{ia,jb}=\delta_{ij}\delta_{ab}(\epsilon_a^\beta-\epsilon_i^\alpha)+
@@ -170,7 +170,7 @@ Error using longitudinal instead 0.029521128424109748
 
 ## 4 · Derive the multicollinear quadrature
 
-Since $e_m(n,0)=0$, integrate the longitudinal Hessian along scaled magnetizations. For LSDA this gives
+Since $`e_m(n,0)=0`$, integrate the longitudinal Hessian along scaled magnetizations. For LSDA this gives
 
 ```math
 2\int_0^1 e_{mm}(n,tm)\,dt=\frac{2}{m}\int_0^m e_{mm}(n,u)\,du=W_\perp.
@@ -219,14 +219,14 @@ assert max(errors[-1])<2e-5
 
 ## 5 · Why the full system has unequal blocks
 
-A spin-lowering excitation couples to a **de-excitation of the opposite flip**. With $J=\mathrm{diag}(I_-,-I_+)$ the dynamical matrix is $J$ times a symmetric Hessian. Therefore $L^T J=JL$,
+A spin-lowering excitation couples to a **de-excitation of the opposite flip**. With $`J=\mathrm{diag}(I_-,-I_+)`$ the dynamical matrix is $J$ times a symmetric Hessian. Therefore $L^T J=JL$,
 
 ```math
 L=\begin{pmatrix}A^-&B\\-B^T&-A^+\end{pmatrix},\qquad
 L\binom{X}{Y}=\omega\binom{X}{Y}.
 ```
 
-Eliminating the lower row gives $[A^- - B(A^++\omega I)^{-1}B^T]X=\omega X$ when the inverse exists. The frequency-dependent term disappears in TDA. A real positive-metric root satisfies $X^T X-Y^T Y=1$ after normalization. Screening on energy sign would discard legitimate negative spin flips. Complex or nearly null-norm modes need separate stability analysis.
+Eliminating the lower row gives $`[A^- - B(A^++\omega I)^{-1}B^T]X=\omega X`$ when the inverse exists. The frequency-dependent term disappears in TDA. A real positive-metric root satisfies $X^T X-Y^T Y=1$ after normalization. Screening on energy sign would discard legitimate negative spin flips. Complex or nearly null-norm modes need separate stability analysis.
 
 ```python
 def full(F,G,H):
@@ -296,9 +296,9 @@ w_ov = lib.einsum('xyr,xria->yria', wfxc*2.0, rho_ov_a2b)
 
 ## From a local kernel to a gradient kernel
 
-A GGA adds the spatial derivatives of each spin density. Work in Cartesian density coordinates $u=(\rho,\partial_x\rho,\partial_y\rho,\partial_z\rho)$, for which PySCF has already differentiated the Libxc gradient invariants. For example $\sigma_{\alpha\alpha}=|\nabla\rho_\alpha|^2$ gives $\partial\sigma_{\alpha\alpha}/\partial(\partial_x\rho_\alpha)=2\partial_x\rho_\alpha$. A second derivative includes the derivative of this factor. Dropping that term while transforming a raw Libxc Hessian is a common error.
+A GGA adds the spatial derivatives of each spin density. Work in Cartesian density coordinates $`u=(\rho,\partial_x\rho,\partial_y\rho,\partial_z\rho)`$, for which PySCF has already differentiated the Libxc gradient invariants. For example $`\sigma_{\alpha\alpha}=|\nabla\rho_\alpha|^2`$ gives $`\partial\sigma_{\alpha\alpha}/\partial(\partial_x\rho_\alpha)=2\partial_x\rho_\alpha`$. A second derivative includes the derivative of this factor. Dropping that term while transforming a raw Libxc Hessian is a common error.
 
-For each scaled magnetization construct $u_\alpha=(u_n+t u_m)/2$ and $u_\beta=(u_n-t u_m)/2$. With $f_{\sigma l,\tau r}$ the Cartesian spin Hessian, the transverse kernel in flip normalization is
+For each scaled magnetization construct $`u_\alpha=(u_n+t u_m)/2`$ and $`u_\beta=(u_n-t u_m)/2`$. With $`f_{\sigma l,\tau r}`$ the Cartesian spin Hessian, the transverse kernel in flip normalization is
 
 ```math
 W_{lr}=\frac12\int_0^1\sum_{\sigma\tau}s_\sigma s_\tau f_{\sigma l,\tau r}(u_\alpha,u_\beta)\,dt,\qquad

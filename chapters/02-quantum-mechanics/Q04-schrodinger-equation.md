@@ -45,9 +45,9 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · From a time equation to boundary conditions
 
-For a time-independent Hamiltonian substitute $\Psi(\mathbf r,t)=\psi(\mathbf r)T(t)$ in $i\partial_t\Psi=\hat H\Psi$. Where division is possible the spatial and temporal sides must equal the same constant $E$. The time equation gives $T(t)=e^{-iEt}$ up to a prefactor. The spatial equation must still satisfy regularity, normalization and boundary conditions.
+For a time-independent Hamiltonian substitute $`\Psi(\mathbf r,t)=\psi(\mathbf r)T(t)`$ in $`i\partial_t\Psi=\hat H\Psi`$. Where division is possible the spatial and temporal sides must equal the same constant $E$. The time equation gives $T(t)=e^{-iEt}$ up to a prefactor. The spatial equation must still satisfy regularity, normalization and boundary conditions.
 
-For a central potential write $\psi=R_\ell(r)Y_{\ell m}(\theta,\phi)$, with the angular function normalized over solid angle. Q05 develops the angular momentum eigenvalue $\ell(\ell+1)$. The radial part of the Laplacian contains $R''+2R'/r$. Put $u=rR$. Differentiating $u$ twice gives $u''=rR''+2R'$. After multiplication by $r$ the first derivative disappears.
+For a central potential write $`\psi=R_\ell(r)Y_{\ell m}(\theta,\phi)`$, with the angular function normalized over solid angle. Q05 develops the angular momentum eigenvalue $`\ell(\ell+1)`$. The radial part of the Laplacian contains $R''+2R'/r$. Put $u=rR$. Differentiating $u$ twice gives $u''=rR''+2R'$. After multiplication by $r$ the first derivative disappears.
 
 ```math
 -\frac{1}{2\mu}u''(r)+
@@ -59,14 +59,14 @@ The radial Jacobian $r^2$ is now inside $|u|^2$. For regular hydrogenic solution
 
 ## 2 · Turn the differential equation into three diagonals
 
-Partition $[0,L]$ into $N+1$ equal intervals of width $h$. Keep only interior radii $r_i=ih$ for $i=1,\ldots,N$. Adding Taylor expansions at $r_i\pm h$ cancels odd powers.
+Partition $[0,L]$ into $N+1$ equal intervals of width $h$. Keep only interior radii $`r_i=ih`$ for $`i=1,\ldots,N`$. Adding Taylor expansions at $`r_i\pm h`$ cancels odd powers.
 
 ```math
 \frac{u_{i+1}-2u_i+u_{i-1}}{h^2}
 =u_i''+\frac{h^2}{12}u_i^{(4)}+O(h^4).
 ```
 
-Multiply by $-1/(2\mu)$. Define $k=1/(2\mu h^2)$. The diagonal is $2k+V_{\rm eff}(r_i)$ and both adjacent entries are $-k$. The first and last rows each omit the known zero boundary value. No division by zero occurs because there is no matrix row at the nucleus.
+Multiply by $`-1/(2\mu)`$. Define $`k=1/(2\mu h^2)`$. The diagonal is $`2k+V_{\rm eff}(r_i)`$ and both adjacent entries are $-k$. The first and last rows each omit the known zero boundary value. No division by zero occurs because there is no matrix row at the nucleus.
 
 ```python
 def radial_diagonals(r, potential, mass=1., ell=0):
@@ -102,7 +102,7 @@ H / Eh on a deliberately coarse grid
  [ 0.         0.        -0.5        0.75     ]]
 ```
 
-A symmetric tridiagonal solver can return just the lowest eigenpairs. We construct the operator ourselves and use SciPy for that linear algebra step. The solver normalizes each discrete column to $\sum_i |v_i|^2=1$. To interpret a column as function values with $h\sum_i|u_i|^2=1$, divide by $\sqrt h$. This formula includes the endpoint trapezoidal rule since both omitted endpoints vanish.
+A symmetric tridiagonal solver can return just the lowest eigenpairs. We construct the operator ourselves and use SciPy for that linear algebra step. The solver normalizes each discrete column to $`\sum_i |v_i|^2=1`$. To interpret a column as function values with $`h\sum_i|u_i|^2=1`$, divide by $`\sqrt h`$. This formula includes the endpoint trapezoidal rule since both omitted endpoints vanish.
 
 ```python
 from scipy.linalg import eigh_tridiagonal
@@ -134,7 +134,7 @@ finite-grid 2s−2p splitting / Eh 4.166574083738772e-06
 
 ## 3 · Check a wavefunction and a spectrum independently
 
-For hydrogen $\mu=1$, $V=-1/r$. The exact ground radial function is $u_{1s}=2r e^{-r}$. Substitution gives $u''=2(r-2)e^{-r}$ and $-u''/2-u/r=-u/2$. This checks both sign and energy scale. The exact energy depends on the principal number $n$ as $-1/(2n^2)$. At fixed $\ell$, $n$ starts at $\ell+1$. A 2s state has one interior radial node. A 2p state has none.
+For hydrogen $`\mu=1`$, $V=-1/r$. The exact ground radial function is $`u_{1s}=2r e^{-r}`$. Substitution gives $u''=2(r-2)e^{-r}$ and $-u''/2-u/r=-u/2$. This checks both sign and energy scale. The exact energy depends on the principal number $n$ as $-1/(2n^2)$. At fixed $`\ell`$, $n$ starts at $`\ell+1`$. A 2s state has one interior radial node. A 2p state has none.
 
 Choose a global sign for each numerical column before plotting. Count sign changes only in a region with significant amplitude. Roundoff far into a decaying tail can create spurious nodes.
 
@@ -209,7 +209,7 @@ The physical 2s and 2p levels are degenerate in this nonrelativistic Coulomb pro
 
 ## 5 · Replace the electron coordinate by a bond length
 
-For two nuclei with masses $m_A,m_B$ let $\mathbf R=\mathbf R_B-\mathbf R_A$ and $\mathbf X$ be their centre of mass. Solving for the two positions and substituting their velocities in the kinetic energy separates translation and relative motion.
+For two nuclei with masses $`m_A,m_B`$ let $`\mathbf R=\mathbf R_B-\mathbf R_A`$ and $`\mathbf X`$ be their centre of mass. Solving for the two positions and substituting their velocities in the kinetic energy separates translation and relative motion.
 
 ```math
 \frac12m_A|\dot{\mathbf R}_A|^2+\frac12m_B|\dot{\mathbf R}_B|^2
@@ -255,7 +255,7 @@ off-knot error / Eh -2.602870652346212e-08
 
 ## 6 · Separate isotope physics from model error
 
-Near the minimum $V(R)-V(R_e)\simeq k(R-R_e)^2/2$, where $k=V''(R_e)$. The harmonic spacing in atomic units is $\sqrt{k/\mu}$. Thus the D₂ to H₂ harmonic ratio is $\sqrt{\mu_H/\mu_D}$. The actual first spacing from the asymmetric curve need not equal the harmonic one. Subtract the **same** electronic minimum before computing both ladders. Only differences between levels enter the vibrational transition.
+Near the minimum $`V(R)-V(R_e)\simeq k(R-R_e)^2/2`$, where $`k=V''(R_e)`$. The harmonic spacing in atomic units is $`\sqrt{k/\mu}`$. Thus the D₂ to H₂ harmonic ratio is $`\sqrt{\mu_H/\mu_D}`$. The actual first spacing from the asymmetric curve need not equal the harmonic one. Subtract the **same** electronic minimum before computing both ladders. Only differences between levels enter the vibrational transition.
 
 Use a second wall position and a coarser potential to assess sensitivity. These checks vary different approximations. The table reports wavenumbers in inverse centimetres, using the energy conversion from SciPy's constants.
 

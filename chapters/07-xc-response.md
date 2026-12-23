@@ -47,7 +47,7 @@ PySCF 2.15.0 Libxc 7.1.2
 
 ## 1 · Define the response problem
 
-The molecular dipole in electronic charge units is $\boldsymbol\mu=\sum_A Z_A\mathbf R_A-\mathrm{Tr}(D\mathbf r)$. An external field $\mathbf F$ adds $-\mathbf F\cdot\boldsymbol\mu$ to the energy. This gives a **positive** electronic perturbation $+F_z z$. In a neutral system a rigid origin shift cancels between nuclear and electronic terms. We put the CO axis along $z$ and use a diffuse polarized basis.
+The molecular dipole in electronic charge units is $`\boldsymbol\mu=\sum_A Z_A\mathbf R_A-\mathrm{Tr}(D\mathbf r)`$. An external field $`\mathbf F`$ adds $`-\mathbf F\cdot\boldsymbol\mu`$ to the energy. This gives a **positive** electronic perturbation $`+F_z z`$. In a neutral system a rigid origin shift cancels between nuclear and electronic terms. We put the CO axis along $z$ and use a diffuse polarized basis.
 
 ```python
 from pyscf import ao2mo, tdscf
@@ -79,7 +79,7 @@ print(mf.e_tot, 'gaps shape',gap.shape,'minimum',gap.min())
 
 ## 2 · Distinguish three derivatives
 
-Write $R=(n,q_x,q_y,q_z)$, $\mathbf q=\nabla n$, $\sigma=\mathbf q^T\mathbf q$ and $e=n\epsilon_{xc}$. The ground-state density map $D\mapsto R$ is linear for a fixed AO basis and grid. The change of variables $R\mapsto(n,\sigma)$ is nonlinear. Finally the Libxc model maps those two invariants to the volume energy.
+Write $`R=(n,q_x,q_y,q_z)`$, $`\mathbf q=\nabla n`$, $`\sigma=\mathbf q^T\mathbf q`$ and $`e=n\epsilon_{xc}`$. The ground-state density map $`D\mapsto R`$ is linear for a fixed AO basis and grid. The change of variables $`R\mapsto(n,\sigma)`$ is nonlinear. Finally the Libxc model maps those two invariants to the volume energy.
 
 ```math
 \delta R=(u,\mathbf v),\qquad
@@ -107,7 +107,7 @@ rho, v, f shapes (4, 22416) (22416,) (3, 22416)
 
 ## 3 · Derive the Cartesian Hessian
 
-Differentiate $e_n$ once and $2e_\sigma\mathbf q$ by the product rule. The latter has both the change of scalar coefficient and the explicit change of the gradient vector. For two directions $(u,\mathbf v)$ and $(a,\mathbf b)$,
+Differentiate $`e_n`$ once and $`2e_\sigma\mathbf q`$ by the product rule. The latter has both the change of scalar coefficient and the explicit change of the gradient vector. For two directions $`(u,\mathbf v)`$ and $`(a,\mathbf b)`$,
 
 ```math
 \delta^2e=e_{nn}ua+2e_{n\sigma}(u\mathbf q^T\mathbf b+a\mathbf q^T\mathbf v)
@@ -115,7 +115,7 @@ Differentiate $e_n$ once and $2e_\sigma\mathbf q$ by the product rule. The latte
 +2e_\sigma\mathbf v^T\mathbf b .
 ```
 
-The last term survives even at $\mathbf q=0$. In block form the point Hessian is
+The last term survives even at $`\mathbf q=0`$. In block form the point Hessian is
 
 ```math
 H=\begin{pmatrix}
@@ -144,7 +144,7 @@ H axes input, input, point (4, 4, 22416)
 
 ## 4 · Design a perturbation that exposes the product rule
 
-At a point with nonzero gradient choose a perpendicular direction $\mathbf v$. Then $\sigma(t)=\sigma(0)+t^2|\mathbf v|^2$ has zero first derivative and nonzero second derivative. The entire curvature is $2e_\sigma|\mathbf v|^2$. A calculation using only Libxc's second derivatives gives zero here.
+At a point with nonzero gradient choose a perpendicular direction $`\mathbf v`$. Then $`\sigma(t)=\sigma(0)+t^2|\mathbf v|^2`$ has zero first derivative and nonzero second derivative. The entire curvature is $`2e_\sigma|\mathbf v|^2`$. A calculation using only Libxc's second derivatives gives zero here.
 
 ```python
 k=np.argmax(abs(vs)*(R[0]>.2)*(np.linalg.norm(q[:2],axis=0)>.05))
@@ -167,13 +167,13 @@ check(fd,2*vs[k],atol=2e-7)
 
 ## 5 · Push the Hessian back to the AO basis
 
-Define $L_{0,\mu\nu}=\chi_\mu\chi_\nu$ and $L_{k,\mu\nu}=\partial_k(\chi_\mu\chi_\nu)$. Applying $L$ to a matrix creates its four density rows. Its quadrature-weighted adjoint assembles the potential. Since $L$ itself is fixed, the kernel action is
+Define $`L_{0,\mu\nu}=\chi_\mu\chi_\nu`$ and $`L_{k,\mu\nu}=\partial_k(\chi_\mu\chi_\nu)`$. Applying $L$ to a matrix creates its four density rows. Its quadrature-weighted adjoint assembles the potential. Since $L$ itself is fixed, the kernel action is
 
 ```math
 \mathcal K_{\rm xc}[d]=\sum_g w_g L_g^T H_g L_g d.
 ```
 
-Here $L_g^T$ acts on the flattened AO-pair space. Avoid storing it by differentiating the two AO factors explicitly. Build a first-order density from an arbitrary rectangular array $Z_{ia}$. The term $2UZ^TO^T$ changes occupied ket coefficients. Its transpose changes the bras.
+Here $`L_g^T`$ acts on the flattened AO-pair space. Avoid storing it by differentiating the two AO factors explicitly. Build a first-order density from an arbitrary rectangular array $`Z_{ia}`$. The term $2UZ^TO^T$ changes occupied ket coefficients. Its transpose changes the bras.
 
 ```python
 def tangent(Z):
@@ -202,7 +202,7 @@ maximum kernel action error 1.3357370765021415e-16
 
 ## 6 · Verify the derivative without calling the kernel
 
-Take an exactly orthonormal path $C(t)=C\exp(tG)$ with an antisymmetric generator. Its occupied derivative is $UZ^T$. For any smooth path with this tangent, the derivative of the XC **potential** is the same. A second derivative of the energy along the path would also include the curvature of $D(t)$.
+Take an exactly orthonormal path $`C(t)=C\exp(tG)`$ with an antisymmetric generator. Its occupied derivative is $UZ^T$. For any smooth path with this tangent, the derivative of the XC **potential** is the same. A second derivative of the energy along the path would also include the curvature of $D(t)$.
 
 ```python
 from scipy.linalg import expm
@@ -239,14 +239,14 @@ omission error 0.006963823925631033
 
 ## 7 · Project the static equation
 
-Differentiate $FC_i=SC_i\epsilon_i$ at fixed overlap and multiply by a virtual bra. The term containing $\delta\epsilon_i$ vanishes by orthogonality. Write $Z_{ia}=\langle a|\partial i/\partial F_z\rangle$, and set occupied–occupied rotations to zero, since they do not change a closed-shell projector.
+Differentiate $`FC_i=SC_i\epsilon_i`$ at fixed overlap and multiply by a virtual bra. The term containing $`\delta\epsilon_i`$ vanishes by orthogonality. Write $`Z_{ia}=\langle a|\partial i/\partial F_z\rangle`$, and set occupied–occupied rotations to zero, since they do not change a closed-shell projector.
 
 ```math
 (\epsilon_a-\epsilon_i)Z_{ia}+
 \langle i|J[d]+\mathcal K_{\rm xc}[d]|a\rangle=-\langle i|z|a\rangle.
 ```
 
-For pure PBE there is no Fock exchange response. On the grid $Ld=4\sum_{ia}Z_{ia}T_{ia}$ where $T_{ia}=(\psi_i\psi_a,\nabla(\psi_i\psi_a))$. One factor of two comes from occupations and one from differentiating both ends. This gives the explicit Hessian in the nonredundant rotation space,
+For pure PBE there is no Fock exchange response. On the grid $`Ld=4\sum_{ia}Z_{ia}T_{ia}`$ where $`T_{ia}=(\psi_i\psi_a,\nabla(\psi_i\psi_a))`$. One factor of two comes from occupations and one from differentiating both ends. This gives the explicit Hessian in the nonredundant rotation space,
 
 ```math
 M_{ia,jb}=\Delta_{ia}\delta_{ij}\delta_{ab}+4(ia|jb)
@@ -255,7 +255,7 @@ M_{ia,jb}=\Delta_{ia}\delta_{ij}\delta_{ab}+4(ia|jb)
 
 ## 8 · Build transition densities in blocks
 
-There are $n_o n_v$ columns. Store only one block of transition densities at a time. Flattening the last two indices in C order makes $a$ vary fastest. The contractions below preserve exactly that order across grid, Coulomb and dipole arrays.
+There are $`n_o n_v`$ columns. Store only one block of transition densities at a time. Flattening the last two indices in C order makes $a$ vary fastest. The contractions below preserve exactly that order across grid, Coulomb and dipole arrays.
 
 ```python
 size=gap.size
@@ -284,7 +284,7 @@ dimension and lowest curvature 203 0.34059996433785394
 
 ## 9 · Obtain the entire polarizability tensor
 
-Stack three field directions into the rows of $P_{x,ia}=\langle i|r_x|a\rangle$. The dipole derivative is $-\mathrm{Tr}(d r_x)$ and the nuclear part stays fixed. Thus
+Stack three field directions into the rows of $`P_{x,ia}=\langle i|r_x|a\rangle`$. The dipole derivative is $`-\mathrm{Tr}(d r_x)`$ and the nuclear part stays fixed. Thus
 
 ```math
 Z=-M^{-1}P^T,\qquad \alpha=-4P Z=4P M^{-1}P^T .
@@ -373,7 +373,7 @@ show(fig)
 
 ## 12 · Resolve the polarizability into orbital channels
 
-The diagonal approximation predicts $4P_{z,ia}^2/\Delta_{ia}$ per transition. After coupling, one useful decomposition is $-4P_{z,ia}Z_{ia,z}$. Its sum is invariant, but individual contributions depend on the canonical orbital convention. An interacting channel can even have the opposite sign to the total because other transitions induce a field opposing its own.
+The diagonal approximation predicts $`4P_{z,ia}^2/\Delta_{ia}`$ per transition. After coupling, one useful decomposition is $`-4P_{z,ia}Z_{ia,z}`$. Its sum is invariant, but individual contributions depend on the canonical orbital convention. An interacting channel can even have the opposite sign to the total because other transitions induce a field opposing its own.
 
 A low gap alone is insufficient. Charge must move in the direction of the perturbation. Compare the largest longitudinal channels with the minimum-gap transition. For degenerate orbitals compare sums over the full multiplet, since rotations of the pair change individual projections.
 
@@ -403,7 +403,7 @@ fraction in largest six channels 0.8180689478558916
 
 ## 13 · Test reciprocity and energy curvature
 
-The second variation of a scalar functional must be symmetric. For two trial density matrices $d_1,d_2$ verify $\mathrm{Tr}(d_1\mathcal K[d_2])=\mathrm{Tr}(d_2\mathcal K[d_1])$. Then independently differentiate the energy along the rotation in section 6. The kernel alone cannot give the whole energy curvature along a curved path.
+The second variation of a scalar functional must be symmetric. For two trial density matrices $`d_1,d_2`$ verify $`\mathrm{Tr}(d_1\mathcal K[d_2])=\mathrm{Tr}(d_2\mathcal K[d_1])`$. Then independently differentiate the energy along the rotation in section 6. The kernel alone cannot give the whole energy curvature along a curved path.
 
 ```math
 \frac{d^2 E_{xc}}{dt^2}=\mathrm{Tr}(D'\mathcal K_{xc}[D'])+\mathrm{Tr}(D'' V_{xc}),\qquad
@@ -440,7 +440,7 @@ kernel and path terms [-0.1409607  2.7149657]
 
 For a global hybrid with exact fraction $c$, the response action adds $-cK[d]/2$ and the semilocal exchange kernel carries weight $1-c$. Recompute the orbitals first. Using PBE gaps and inserting the PBE0 exchange term into the response would not be the derivative of a stationary PBE0 solution. The hybrid comparison also probes how much the exchange kernel changes the response *at fixed hybrid orbitals*.
 
-Construct the matrix by acting on blocks of unit rotations. Each unit column produces the symmetric density $2(|i\rangle\langle a|+|a\rangle\langle i|)$. These blocks are signed tangents and must not be passed as ground-state densities.
+Construct the matrix by acting on blocks of unit rotations. Each unit column produces the symmetric density $`2(|i\rangle\langle a|+|a\rangle\langle i|)`$. These blocks are signed tangents and must not be passed as ground-state densities.
 
 ```python
 hy=model()

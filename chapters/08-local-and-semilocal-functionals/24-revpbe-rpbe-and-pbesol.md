@@ -64,45 +64,45 @@ PBEsol [(116, 1), (133, 1)]
 
 ## 2 · Compare the enhancement factors analytically
 
-For a closed shell put $k_F=(3\pi^2n)^{1/3}$, $s^2=\sigma/(4k_F^2 n^2)$ and $u=\mu s^2/\kappa$. Multiply local exchange $\epsilon_x^{\rm LDA}=-3k_F/(4\pi)$ by one of two functions,
+For a closed shell put $`k_F=(3\pi^2n)^{1/3}`$, $`s^2=\sigma/(4k_F^2 n^2)`$ and $`u=\mu s^2/\kappa`$. Multiply local exchange $`\epsilon_x^{\rm LDA}=-3k_F/(4\pi)`$ by one of two functions,
 
 ```math
 F_{\rm rat}=1+\kappa\frac{u}{1+u},\qquad
 F_{\rm exp}=1+\kappa(1-e^{-u}).
 ```
 
-| Recipe | Exchange | $\kappa$ | $\mu$ | Correlation $\beta$ |
+| Recipe | Exchange | $`\kappa`$ | $`\mu`$ | Correlation $`\beta`$ |
 |---|---|---:|---:|---:|
 | PBE | Rational | 0.804 | 0.21951497… | 0.06672455… |
 | revPBE | Rational | 1.245 | PBE | PBE |
 | RPBE | Exponential | 0.804 | PBE | PBE |
 | PBEsol | Rational | 0.804 | $10/81$ | 0.046 |
 
-Both start at one and saturate at $1+\kappa$. Expand the two forms around zero,
+Both start at one and saturate at $`1+\kappa`$. Expand the two forms around zero,
 
 ```math
 F_{\rm rat}=1+\mu s^2-\frac{\mu^2}{\kappa}s^4+O(s^6),\qquad
 F_{\rm exp}=1+\mu s^2-\frac{\mu^2}{2\kappa}s^4+O(s^6).
 ```
 
-RPBE and PBE have the same limiting value and quadratic coefficient. They differ at fourth order. The RPBE curve lies above PBE for $s\gt0$ since $e^u\gt1+u$. revPBE raises the rational ceiling. At small positive $s$, RPBE initially rises above revPBE because $2(0.804)\gt1.245$. At large $s$ the higher revPBE ceiling wins. We will locate the nonzero crossing.
+RPBE and PBE have the same limiting value and quadratic coefficient. They differ at fourth order. The RPBE curve lies above PBE for $`s\gt0`$ since $`e^u\gt1+u`$. revPBE raises the rational ceiling. At small positive $s$, RPBE initially rises above revPBE because $`2(0.804)\gt1.245`$. At large $s$ the higher revPBE ceiling wins. We will locate the nonzero crossing.
 
 ## 3 · Rebuild correlation and inspect the response constraint
 
-Set $t^2=\pi k_F s^2/4$, $g=(1-\ln2)/\pi^2$ and use chapter 21's modified PW92 local value $\epsilon_0$. The unpolarized PBE correction has the same rational damping pattern as the main PW91 term,
+Set $`t^2=\pi k_F s^2/4`$, $`g=(1-\ln2)/\pi^2`$ and use chapter 21's modified PW92 local value $`\epsilon_0`$. The unpolarized PBE correction has the same rational damping pattern as the main PW91 term,
 
 ```math
 A=\frac{\beta/g}{\exp(-\epsilon_0/g)-1},\quad y=At^2,\quad
 H=g\ln\left[1+\frac{\beta}{g}t^2\frac{1+y}{1+y+y^2}\right].
 ```
 
-At small gradients $H=\beta t^2+O(t^4)$. Adding the leading change of exchange per particle gives
+At small gradients $`H=\beta t^2+O(t^4)`$. Adding the leading change of exchange per particle gives
 
 ```math
 \Delta\epsilon_{xc}=\frac{k_F}{4}\left(\pi\beta-\frac{3\mu}{\pi}\right)s^2+O(s^4).
 ```
 
-The quadratic corrections cancel for $\mu=\pi^2\beta/3$. PBE adopts this response condition. PBEsol restores the second-order exchange gradient coefficient $10/81$ and uses a separately chosen correlation coefficient. Its combined gradient correction need not vanish. For a consistent PBEsol computation replacing exchange alone is insufficient.
+The quadratic corrections cancel for $`\mu=\pi^2\beta/3`$. PBE adopts this response condition. PBEsol restores the second-order exchange gradient coefficient $10/81$ and uses a separately chosen correlation coefficient. Its combined gradient correction need not vanish. For a consistent PBEsol computation replacing exchange alone is insufficient.
 
 ```python
 def pw_unpolarized(n, modified):
@@ -154,7 +154,7 @@ for mu,beta in [(.2195149727645171,.06672455060314922),(10/81,.046)]:
 
 At a fixed density choose the gradient square to give the requested $s$. The ratio to local exchange removes the density prefactor. Bracket the crossing away from zero to avoid selecting the trivial uniform-gas solution. Bisection only needs a sign change and continuity.
 
-To test the implementation independently, send Libxc four rows containing density and its three Cartesian derivatives. The hand-coded recipes use only $n$ and $\sigma$. As in chapter 22, complex steps act on the energy per particle and the product rule supplies the derivative of $n\epsilon$.
+To test the implementation independently, send Libxc four rows containing density and its three Cartesian derivatives. The hand-coded recipes use only $n$ and $`\sigma`$. As in chapter 22, complex steps act on the energy per particle and the product rule supplies the derivative of $`n\epsilon`$.
 
 ```python
 def enhancement(name,s):
@@ -246,9 +246,9 @@ nuclei charges [0 0 0 8 1 1] electrons 10 basis size 36
 
 ## 6 · Assemble each total without retaining HF exchange
 
-For a frozen spin-summed density matrix $D$ define a common part $B=\mathrm{Tr}(Dh)+\tfrac12\mathrm{Tr}(DJ)+E_{NN}$. The RHF energy contains $-\mathrm{Tr}(DK)/4$ in addition to $B$. Check its removal explicitly before adding GGA energies.
+For a frozen spin-summed density matrix $D$ define a common part $`B=\mathrm{Tr}(Dh)+\tfrac12\mathrm{Tr}(DJ)+E_{NN}`$. The RHF energy contains $`-\mathrm{Tr}(DK)/4`$ in addition to $B$. Check its removal explicitly before adding GGA energies.
 
-For each model integrate $E_x$ and $E_c$ separately. Store the vector $(B,E_x,E_c)$ for each system, then subtract the two monomer rows. Never subtract component energies that use different prescriptions for the fragment densities.
+For each model integrate $`E_x`$ and $`E_c`$ separately. Store the vector $`(B,E_x,E_c)`$ for each system, then subtract the two monomer rows. Never subtract component energies that use different prescriptions for the fragment densities.
 
 ```python
 def calculate(refs,level):

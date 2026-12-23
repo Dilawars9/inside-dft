@@ -51,14 +51,14 @@ PySCF 2.15.0   NumPy 2.0.2
 
 ## 1 · A coefficient vector is a function in disguise
 
-Write a molecular orbital (MO) as $\psi_i(\mathbf r)=\sum_\mu C_{\mu i}\chi_\mu(\mathbf r)$ in a fixed atomic orbital (AO) basis. The product of two orbitals integrates to
+Write a molecular orbital (MO) as $`\psi_i(\mathbf r)=\sum_\mu C_{\mu i}\chi_\mu(\mathbf r)`$ in a fixed atomic orbital (AO) basis. The product of two orbitals integrates to
 
 ```math
 \langle\psi_i|\psi_j\rangle=\sum_{\mu\nu} C_{\mu i}^* S_{\mu\nu} C_{\nu j},
 \qquad S_{\mu\nu}=\int\chi_\mu^*(\mathbf r)\chi_\nu(\mathbf r)\,d^3r .
 ```
 
-$S$ is a Gram matrix. For any coefficients $v$, $v^\dagger S v$ is a squared norm and cannot be negative in exact arithmetic. Two individually normalized functions can have substantial overlap. Add them with opposite signs and their spatial cancellation can make the norm small.
+$S$ is a Gram matrix. For any coefficients $v$, $`v^\dagger S v`$ is a squared norm and cannot be negative in exact arithmetic. Two individually normalized functions can have substantial overlap. Add them with opposite signs and their spatial cancellation can make the norm small.
 
 Use a fixed bent H₂O geometry with the oxygen at the origin. The two O–H bonds have opposite y components. Predict which components of the molecular dipole must vanish. The cc-pVDZ basis contains polarization functions, so the calculation tests more than s orbitals.
 
@@ -96,7 +96,7 @@ Euclidean and physical norm squared of the highest occupied MO
 
 ## 2 · Why the overlap appears on the right
 
-Project $\hat f\psi_i=\epsilon_i\psi_i$ onto each basis function. The left side becomes $\sum_\nu F_{\mu\nu} C_{\nu i}$ and the right side $\epsilon_i\sum_\nu S_{\mu\nu} C_{\nu i}$. Equivalently, varying $c^\dagger F c-\epsilon(c^\dagger S c-1)$ at fixed $F$ gives the same stationary equation.
+Project $`\hat f\psi_i=\epsilon_i\psi_i`$ onto each basis function. The left side becomes $`\sum_\nu F_{\mu\nu} C_{\nu i}`$ and the right side $`\epsilon_i\sum_\nu S_{\mu\nu} C_{\nu i}`$. Equivalently, varying $`c^\dagger F c-\epsilon(c^\dagger S c-1)`$ at fixed $F$ gives the same stationary equation.
 
 ```math
 FC=SC\varepsilon,\qquad C^\dagger S C=I.
@@ -134,7 +134,7 @@ Five occupied energies (Eh) [-20.5505983  -1.3364222  -0.6987541  -0.5666431  -0
 
 ## 3 · Density matrices and the trace of an observable
 
-Let $C_o$ collect occupied spatial orbitals. A closed-shell determinant has two electrons in each of them. Its spin-summed density matrix is $D=2C_o C_o^T$. Expanding the square of the occupied orbitals gives
+Let $`C_o`$ collect occupied spatial orbitals. A closed-shell determinant has two electrons in each of them. Its spin-summed density matrix is $`D=2C_o C_o^T`$. Expanding the square of the occupied orbitals gives
 
 ```math
 n(\mathbf r)=\sum_{\mu\nu}D_{\mu\nu}\chi_\mu(\mathbf r)\chi_\nu(\mathbf r).
@@ -147,7 +147,7 @@ The matrix of the identity operator in this basis is $S$. For any spin-independe
 \qquad N=\mathrm{Tr}(DS).
 ```
 
-An important algebraic check follows directly. Substituting $C_o^T S C_o=I$ into $DSD$ gives $2D$. The factor two belongs to the occupation convention. In a single spin block the corresponding relation is $D_s S D_s=D_s$ for integer occupations.
+An important algebraic check follows directly. Substituting $`C_o^T S C_o=I`$ into $DSD$ gives $2D$. The factor two belongs to the occupation convention. In a single spin block the corresponding relation is $`D_s S D_s=D_s`$ for integer occupations.
 
 ```python
 occupied = C[:, ref.mo_occ > 0]
@@ -170,14 +170,14 @@ Occupations [ 2.  2.  2.  2.  2.  0.  0.  0.  0.  0.  0.  0.  0.  0.  0. -0. -0.
 
 ## 4 · Measure the dipole of water two ways
 
-The dipole includes positive nuclei and negative electrons. With origin $\mathbf O$, the vector of AO integrals is $\mathbf r_{\mu\nu}=\langle\chi_\mu|\mathbf r-\mathbf O|\chi_\nu\rangle$. PySCF stores the three components on axis 0.
+The dipole includes positive nuclei and negative electrons. With origin $`\mathbf O`$, the vector of AO integrals is $`\mathbf r_{\mu\nu}=\langle\chi_\mu|\mathbf r-\mathbf O|\chi_\nu\rangle`$. PySCF stores the three components on axis 0.
 
 ```math
 \boldsymbol\mu(\mathbf O)=\sum_A Z_A(\mathbf R_A-\mathbf O)
 -\sum_{\mu\nu}D_{\nu\mu}\mathbf r_{\mu\nu}.
 ```
 
-On translating the origin by $\mathbf a$, the dipole changes by $-Q\mathbf a$, where $Q=\sum_A Z_A-N$. Water is neutral. A sign or occupation error often reveals itself by a spurious origin dependence.
+On translating the origin by $`\mathbf a`$, the dipole changes by $`-Q\mathbf a`$, where $`Q=\sum_A Z_A-N`$. Water is neutral. A sign or occupation error often reveals itself by a spurious origin dependence.
 
 ```python
 def dipole(origin):
@@ -200,7 +200,7 @@ Dipole in e bohr [-0.        -0.         0.8098547]
 Magnitude in debye 2.058445340290589
 ```
 
-**A real-space cross-check.** On a quadrature grid, integrate $n_g$ and $\mathbf r_g n_g$ directly. In `gm,mn,gn->g` the repeated AO indices m and n disappear and the point index g remains. The largest intermediate here is the array of basis values. For a large system, process slices of grid points and add their contributions.
+**A real-space cross-check.** On a quadrature grid, integrate $`n_g`$ and $`\mathbf r_g n_g`$ directly. In `gm,mn,gn->g` the repeated AO indices m and n disappear and the point index g remains. The largest intermediate here is the array of basis values. For a large system, process slices of grid points and add their contributions.
 
 ```python
 from pyscf import dft
@@ -224,7 +224,7 @@ level 3  points  33704  ΔN  1.62e-07  |Δμ| 3.37e-07
 
 ## 5 · Reading a four-index contraction
 
-The chemists' electron repulsion integral $(\mu\nu|\lambda\eta)$ is a Coulomb interaction between two AO products. Coulomb uses both free indices on one electron. Exchange places one free index on each electron.
+The chemists' electron repulsion integral $`(\mu\nu|\lambda\eta)`$ is a Coulomb interaction between two AO products. Coulomb uses both free indices on one electron. Exchange places one free index on each electron.
 
 ```math
 J_{\mu\nu}=\sum_{\lambda\eta}(\mu\nu|\lambda\eta)D_{\lambda\eta},
@@ -253,7 +253,7 @@ Full tensor (MiB) 2.53125
 
 Test canonical orthogonalization in a controlled basis. Add two diffuse s functions on oxygen with nearly equal exponents. Their difference becomes a short vector under the overlap metric. Record the smallest eigenvalue as the exponents approach one another.
 
-For rectangular $X=U_{\rm keep}s_{\rm keep}^{-1/2}$ the retained columns still satisfy $X^T S X=I$. The correct eigenproblem residual is now projected onto the retained space. Deleting a vector changes the variational space, so a small eigenvalue alone does not establish an acceptable energy error.
+For rectangular $`X=U_{\rm keep}s_{\rm keep}^{-1/2}`$ the retained columns still satisfy $X^T S X=I$. The correct eigenproblem residual is now projected onto the retained space. Deleting a vector changes the variational space, so a small eigenvalue alone does not establish an acceptable energy error.
 
 ```python
 ratios = np.logspace(-1,-6,6)
@@ -284,9 +284,9 @@ AO count and retained rank 26 25
 
 ## 7 · Benzene and occupied-space invariance
 
-Use an ideal planar ring with C–C distance 1.397 Å and radial C–H bonds of 1.08 Å. Mix the highest occupied orbital with another occupied orbital of different energy. If $U_o^T U_o=I$, the replacement $C_o\rightarrow C_o U_o$ leaves $D$ unchanged. In contrast, rotating an occupied orbital into an empty one changes the occupied subspace.
+Use an ideal planar ring with C–C distance 1.397 Å and radial C–H bonds of 1.08 Å. Mix the highest occupied orbital with another occupied orbital of different energy. If $`U_o^T U_o=I`$, the replacement $`C_o\rightarrow C_o U_o`$ leaves $D$ unchanged. In contrast, rotating an occupied orbital into an empty one changes the occupied subspace.
 
-We measure the displacement in an orthonormal basis using the Frobenius norm. In this metric, the occupied–virtual rotation of one doubly occupied orbital gives $2\sqrt{2}|\sin\theta|$. Derive this by squaring the difference of two rank-one projectors.
+We measure the displacement in an orthonormal basis using the Frobenius norm. In this metric, the occupied–virtual rotation of one doubly occupied orbital gives $`2\sqrt{2}|\sin\theta|`$. Derive this by squaring the difference of two rank-one projectors.
 
 ```python
 ring = [(atom,(r*np.cos(a),r*np.sin(a),0.))
@@ -334,7 +334,7 @@ Largest occupied rotation error 1.0743265133776846e-15
 
 ## 8 · A derivative is a directional experiment
 
-For a fixed quadrature and a simple exchange model $E[n]=-C_x\sum_g w_g n_g^{4/3}$, a small change in the entire function $n$ has first variation
+For a fixed quadrature and a simple exchange model $`E[n]=-C_x\sum_g w_g n_g^{4/3}`$, a small change in the entire function $n$ has first variation
 
 ```math
 \left.\frac{d E[n+t u]}{dt}\right|_{t=0}
@@ -364,13 +364,13 @@ step 1e-03    derivative 0.526467642    error 3.42e-09
 step 1e-04    derivative 0.526467646    error 4.15e-11
 ```
 
-**Worked extension.** Can a charge-preserving perturbation change the dipole? The nuclear positions are fixed. Differentiate the electronic first moment to obtain $-\sum_g w_g\mathbf r_g u_g$. The sign of its z component follows from moving negative charge toward positive z. A zero integral of $u$ imposes no constraint on this first moment.
+**Worked extension.** Can a charge-preserving perturbation change the dipole? The nuclear positions are fixed. Differentiate the electronic first moment to obtain $`-\sum_g w_g\mathbf r_g u_g`$. The sign of its z component follows from moving negative charge toward positive z. A zero integral of $u$ imposes no constraint on this first moment.
 
 ## 9 · Worked investigation — polarize the density without adding charge
 
 The operator $z$ is unbounded, but the trial displacement uses a bounded function of the real-space coordinate. A small $t$ therefore keeps the perturbed grid density nonnegative. A reader might guess that the density rearrangement cannot alter the dipole because it leaves the integrated charge unchanged. Test that prediction with an actual perturbation.
 
-For a normalized density weight, the z derivative is $-N\,\mathrm{Cov}(r_z,\tanh r_z)$. The covariance of a variable and an increasing function of that variable cannot be negative. The electronic response points toward negative z under our sign convention.
+For a normalized density weight, the z derivative is $`-N\,\mathrm{Cov}(r_z,\tanh r_z)`$. The covariance of a variable and an increasing function of that variable cannot be negative. The electronic response points toward negative z under our sign convention.
 
 ```python
 def first_moment(v):

@@ -191,18 +191,18 @@ Raw dimension 15 pairs [(0, 1), (1, 1), (2, 1), (0, 2), (1, 2), (2, 2), (0, 3), 
 
 ## 3 · Embed the open–open sector
 
-Use $\eta=+1$ for the singlet and $-1$ for the triplet. Retain the native slot $uu$ to stand for the unit column $(e_{uu}-\eta e_{vv})/\sqrt2$. Discard $vv$ in both channels. Only the singlet keeps $uv,vu$, which are doubly occupied configurations. The other columns are unchanged unit vectors. Collect them in $P_\eta$.
+Use $`\eta=+1`$ for the singlet and $-1$ for the triplet. Retain the native slot $uu$ to stand for the unit column $`(e_{uu}-\eta e_{vv})/\sqrt2`$. Discard $vv$ in both channels. Only the singlet keeps $uv,vu$, which are doubly occupied configurations. The other columns are unchanged unit vectors. Collect them in $`P_\eta`$.
 
 ```math
 A_{\rm base}=P_\eta^TA P_\eta,\qquad
 (A_{\rm base})_{DD}=\tfrac12(A_{uu,uu}+A_{vv,vv}-2\eta A_{uu,vv}).
 ```
 
-A coupling between $D$ and a retained ordinary column $k$ instead has one factor of $1/\sqrt2$. The compact dimension drops by one or three. The raw response vector reserves zero slots. Native amplitudes are **already** in the compact diagonal convention, so extract the retained slots directly.
+A coupling between $D$ and a retained ordinary column $k$ instead has one factor of $`1/\sqrt2`$. The compact dimension drops by one or three. The raw response vector reserves zero slots. Native amplitudes are **already** in the compact diagonal convention, so extract the retained slots directly.
 
 ## 4 · Translate the seven integral channels
 
-In `source/tdhf_mrsf_lib.F90`, `mrsfcbc` prepares the aggregate transition density and six additional matrices. `mrsfmntoia` contracts the results back and `mrsfesum` adds Fock terms. Let $E_{pq}$ have a single 1 at row $p$, column $q$. With $s_u=+1,s_v=-1$ and $\bar u=v,\bar v=u$, the first four channels are the separate $vV,uV,Cu,Cv$ pieces of $X$. The two crossed densities are
+In `source/tdhf_mrsf_lib.F90`, `mrsfcbc` prepares the aggregate transition density and six additional matrices. `mrsfmntoia` contracts the results back and `mrsfesum` adds Fock terms. Let $`E_{pq}`$ have a single 1 at row $p$, column $q$. With $`s_u=+1,s_v=-1`$ and $`\bar u=v,\bar v=u`$, the first four channels are the separate $vV,uV,Cu,Cv$ pieces of $X$. The two crossed densities are
 
 ```math
 D_5=-\sum_{pa}s_p X_{pa}E_{a\bar p},\qquad
@@ -215,7 +215,7 @@ Define two contractions of a trial density.
 J[D]_{pt}=\sum_{rs}(pt|rs)D_{rs},\qquad K[D]_{pt}=\sum_{rs}(pr|ts)D_{rs}.
 ```
 
-The first four channels receive $J-K$, channels five and six receive $-K$, and the aggregate receives the ordinary $-K$ already in $A_{\rm base}$. All seven use the exchange fraction here. The triplet changes the sign of the first six. These extra Coulomb-shaped terms come from coupling the two references.
+The first four channels receive $J-K$, channels five and six receive $-K$, and the aggregate receives the ordinary $-K$ already in $`A_{\rm base}`$. All seven use the exchange fraction here. The triplet changes the sign of the first six. These extra Coulomb-shaped terms come from coupling the two references.
 
 ## 5 · Derive each added block
 
@@ -226,13 +226,13 @@ Y^{CO}_{ip}=-s_p(-K[D_6])_{i\bar p},\qquad
 Y^{OV}_{pa}=s_p(-K[D_5])_{\bar p a}.
 ```
 
-Substituting the crossed densities produces two minus signs and the product $s_ps_q$ in each case. Opposite open labels select the ordinary OV to CO channel. For a unit density the two contractions reduce to individual integrals.
+Substituting the crossed densities produces two minus signs and the product $`s_ps_q`$ in each case. Opposite open labels select the ordinary OV to CO channel. For a unit density the two contractions reduce to individual integrals.
 
 ```math
 J[E_{qb}]_{ip}=(ip|qb),\qquad K[E_{qb}]_{ip}=(iq|pb).
 ```
 
-Thus, before multiplying by $\eta c_x$,
+Thus, before multiplying by $`\eta c_x`$,
 
 ```math
 \begin{aligned}
@@ -297,7 +297,7 @@ Largest entry location (np.int64(13), np.int64(13))
 
 ## 6 · Test the contractions through an iterative solver
 
-For a trial block $V$ solve the small matrix $V^T A_\eta V$. Lift its eigenvectors, compute residuals and append the independent directions of $r_k/(\theta_k-\mathrm{diag}(A_\eta))$. Apply the two terms separately. The compact matrices are materialized here to make individual blocks inspectable. OpenQP streams integral contributions to the trial vectors.
+For a trial block $V$ solve the small matrix $`V^T A_\eta V`$. Lift its eigenvectors, compute residuals and append the independent directions of $`r_k/(\theta_k-\mathrm{diag}(A_\eta))`$. Apply the two terms separately. The compact matrices are materialized here to make individual blocks inspectable. OpenQP streams integral contributions to the trial vectors.
 
 ```python
 def davidson(apply,diag,k,tol=1e-9):
@@ -328,7 +328,7 @@ def davidson(apply,diag,k,tol=1e-9):
 
 ## 7 · Validate against the native vectors and disprove an incomplete model
 
-Compute $\|(A_\eta-\omega_k I)x_k\|$ with vectors read from the native job. These residuals survive sign changes and rotations of exactly degenerate states. Compare the same columns with the pairing term removed and with its sign reversed. Small energy changes can hide large wavefunction errors, especially near a degeneracy.
+Compute $`\|(A_\eta-\omega_k I)x_k\|`$ with vectors read from the native job. These residuals survive sign changes and rotations of exactly degenerate states. Compare the same columns with the pairing term removed and with its sign reversed. Small energy changes can hide large wavefunction errors, especially near a degeneracy.
 
 ```python
 def audit(atom,basis,functional,mult,roots=4):
@@ -406,7 +406,7 @@ Target spacings from first of this sector (eV) [0.        1.6682896 1.8064278 5.
 
 ## Independent check · Apply the seven channels literally
 
-The dense formula has already been checked against low-energy roots. To test directions outside them, reconstruct the seven trial densities for an arbitrary vector and contract them with the integral tensor. Here the densities live in the common orthonormal MO basis. For example, a single nonzero entry $X_{iu}$ is copied to the aggregate density and the Cu component, and to the transposed crossed component $D_6$ in slot $(v,i)$. Only the first four components receive the Coulomb contraction.
+The dense formula has already been checked against low-energy roots. To test directions outside them, reconstruct the seven trial densities for an arbitrary vector and contract them with the integral tensor. Here the densities live in the common orthonormal MO basis. For example, a single nonzero entry $`X_{iu}`$ is copied to the aggregate density and the Cu component, and to the transposed crossed component $`D_6`$ in slot $(v,i)$. Only the first four components receive the Coulomb contraction.
 
 This implementation uses matrix operations for the two-electron terms. The earlier pair formula uses scalar lookups. Test every column in a small molecule, including virtual directions with negligible weight in the first roots.
 

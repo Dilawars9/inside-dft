@@ -75,7 +75,7 @@ Grid points 10744    PBE total energy (Eh) -1.1619043740635837
 
 ## 1 · From Gaussian primitives to atomic orbitals
 
-The four basis functions here are contracted $s$ functions. At a center $\mathbf R_A$,
+The four basis functions here are contracted $s$ functions. At a center $`\mathbf R_A`$,
 
 ```math
 g_p(\mathbf r)=\left(\frac{2\alpha_p}{\pi}\right)^{3/4}
@@ -83,9 +83,9 @@ g_p(\mathbf r)=\left(\frac{2\alpha_p}{\pi}\right)^{3/4}
 \chi_\mu(\mathbf r)=\sum_p d_{\mu p}g_p(\mathbf r).
 ```
 
-The basis supplies exponents $\alpha_p$ and contraction coefficients $d_{\mu p}$. SCF determines a different set of coefficients $C_{\mu i}$, mixing these contracted functions into molecular orbitals. Higher angular momentum needs angular factors too.
+The basis supplies exponents $`\alpha_p`$ and contraction coefficients $`d_{\mu p}`$. SCF determines a different set of coefficients $`C_{\mu i}`$, mixing these contracted functions into molecular orbitals. Higher angular momentum needs angular factors too.
 
-The integration grid has coordinates $\mathbf r_g$ in bohr and weights $w_g$ in bohr³. PySCF combines atom-centered radial and angular grids and partitions their contributions. Here we reproduce the first AO on the entire grid.
+The integration grid has coordinates $`\mathbf r_g`$ in bohr and weights $`w_g`$ in bohr³. PySCF combines atom-centered radial and angular grids and partitions their contributions. Here we reproduce the first AO on the entire grid.
 
 ```python
 A = numint.eval_ao(mol, xyz)  # A[g, mu]
@@ -110,14 +110,14 @@ Largest AO error 1.1102230246251565e-16
 
 ## 2 · How orbitals become density
 
-In an AO basis the Kohn–Sham equation is $FC=SC\varepsilon$, where $S_{\mu\nu}=\int\chi_\mu\chi_\nu\,d^3r$ and $C^TSC=I$. Each **column** of $C$ represents one MO. Each **row** of $A$ contains the AO values at one point.
+In an AO basis the Kohn–Sham equation is $`FC=SC\varepsilon`$, where $`S_{\mu\nu}=\int\chi_\mu\chi_\nu\,d^3r`$ and $C^TSC=I$. Each **column** of $C$ represents one MO. Each **row** of $A$ contains the AO values at one point.
 
 ```math
 \psi_i(\mathbf r_g)=\sum_\mu A_{g\mu} C_{\mu i},
 \qquad n_g=\sum_i f_i |\psi_i(\mathbf r_g)|^2.
 ```
 
-Here $f_i$ counts electrons in spatial orbital $i$. In H₂ the occupations are $(2,0,0,0)$, so $n_g=2|\psi_1(\mathbf r_g)|^2$. Within an MO we add amplitudes **before** squaring. Across MOs we add occupied densities. Expanding the square explains the density matrix,
+Here $`f_i`$ counts electrons in spatial orbital $i$. In H₂ the occupations are $(2,0,0,0)$, so $`n_g=2|\psi_1(\mathbf r_g)|^2`$. Within an MO we add amplitudes **before** squaring. Across MOs we add occupied densities. Expanding the square explains the density matrix,
 
 ```math
 n_g=\sum_{\mu\nu} A_{g\mu}
@@ -162,7 +162,7 @@ Maximum density difference 2.220446049250313e-16
 Tr(D) = 0.727243272    Tr(DS) = 2.000000000    grid integral = 1.999999944
 ```
 
-**Why $\mathrm{Tr}(DS)$?** Integrating the product of two AOs gives $S_{\mu\nu}$. Thus $N=\int n\,d^3r=\sum_{\mu\nu}D_{\mu\nu}S_{\nu\mu}$. The grid integral has a small quadrature error.
+**Why $`\mathrm{Tr}(DS)`$?** Integrating the product of two AOs gives $`S_{\mu\nu}`$. Thus $`N=\int n\,d^3r=\sum_{\mu\nu}D_{\mu\nu}S_{\nu\mu}`$. The grid integral has a small quadrature error.
 
 ### One point you can calculate by hand
 
@@ -224,7 +224,7 @@ display(Image(data=buf.getvalue()))
 
 ## 4 · What a GGA and a meta-GGA need
 
-For a primitive $s$ Gaussian, $\nabla g_p=-2\alpha_p(\mathbf r-\mathbf R_A)g_p$. The MO coefficients are independent of position. Differentiate the AOs and reuse $C$,
+For a primitive $s$ Gaussian, $`\nabla g_p=-2\alpha_p(\mathbf r-\mathbf R_A)g_p`$. The MO coefficients are independent of position. Differentiate the AOs and reuse $C$,
 
 ```math
 \nabla\psi_i=\sum_\mu C_{\mu i}\nabla\chi_\mu,\quad
@@ -232,9 +232,9 @@ For a primitive $s$ Gaussian, $\nabla g_p=-2\alpha_p(\mathbf r-\mathbf R_A)g_p$.
 \sigma=\nabla n\cdot\nabla n.
 ```
 
-The factor 2 here comes from differentiating a square. Occupations still appear. A common meta-GGA input is the positive kinetic energy density $\tau=\tfrac12\sum_i f_i|\nabla\psi_i|^2$. It depends on the orbital gradients individually.
+The factor 2 here comes from differentiating a square. Occupations still appear. A common meta-GGA input is the positive kinetic energy density $`\tau=\tfrac12\sum_i f_i|\nabla\psi_i|^2`$. It depends on the orbital gradients individually.
 
-`eval_ao(deriv=1)` stacks the value and three Cartesian derivatives. PySCF passes the four rows $[n,n_x,n_y,n_z]$ to the GGA evaluator, which can form $\sigma$.
+`eval_ao(deriv=1)` stacks the value and three Cartesian derivatives. PySCF passes the four rows $`[n,n_x,n_y,n_z]`$ to the GGA evaluator, which can form $`\sigma`$.
 
 ```python
 ao1 = numint.eval_ao(mol, xyz, deriv=1)
@@ -261,15 +261,15 @@ AO kinetic energy (Eh) 1.145292714381151
 
 ## 5 · A complete first functional, Dirac LDA exchange
 
-The [uniform electron gas exchange formula](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.108.052803) supplies a local estimate. For spin-unpolarized density let $C_x=\frac34(3/\pi)^{1/3}$.
+The [uniform electron gas exchange formula](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.108.052803) supplies a local estimate. For spin-unpolarized density let $`C_x=\frac34(3/\pi)^{1/3}`$.
 
 | Quantity | Formula | Role |
 |---|---|---|
-| Energy per electron | $\epsilon_x=-C_x n^{1/3}$ | `exc` at each point |
-| Energy per volume | $e_x=n\epsilon_x=-C_x n^{4/3}$ | integrand |
-| Potential | $v_x=de_x/dn=-\frac43 C_x n^{1/3}$ | `vrho` |
+| Energy per electron | $`\epsilon_x=-C_x n^{1/3}`$ | `exc` at each point |
+| Energy per volume | $`e_x=n\epsilon_x=-C_x n^{4/3}`$ | integrand |
+| Potential | $`v_x=de_x/dn=-\frac43 C_x n^{1/3}`$ | `vrho` |
 
-For each ordered AO pair, $\partial n_g/\partial D_{\mu\nu}=A_{g\mu}A_{g\nu}$. The chain rule gives
+For each ordered AO pair, $`\partial n_g/\partial D_{\mu\nu}=A_{g\mu}A_{g\nu}`$. The chain rule gives
 
 ```math
 E_x=\sum_g w_g n_g\epsilon_{x,g},\qquad
@@ -304,7 +304,7 @@ LDA exchange matrix (Eh)
 
 ## 6 · PBE exchange adds a dimensionless gradient
 
-A GGA evaluates $e(n,\sigma)=n\epsilon(n,\sigma)$. [Perdew, Burke and Ernzerhof](https://www.chem.uci.edu/~kieron/dft/pubs/PBE96.pdf) multiply local exchange by an enhancement factor. Write $q=s^2$ to avoid differentiating a square root at zero gradient.
+A GGA evaluates $`e(n,\sigma)=n\epsilon(n,\sigma)`$. [Perdew, Burke and Ernzerhof](https://www.chem.uci.edu/~kieron/dft/pubs/PBE96.pdf) multiply local exchange by an enhancement factor. Write $q=s^2$ to avoid differentiating a square root at zero gradient.
 
 ```math
 k_F=(3\pi^2 n)^{1/3},\quad q=\frac{\sigma}{4 k_F^2 n^2},\quad
@@ -312,13 +312,13 @@ F(q)=1+\kappa-\frac{\kappa}{1+\mu q/\kappa},\qquad
 \epsilon_x=-C_x n^{1/3}F(q).
 ```
 
-At constant density in space, $q=0$ and $F=1$. At large $q$ it saturates at $1+\kappa$. Because $q\propto \sigma n^{-8/3}$,
+At constant density in space, $q=0$ and $F=1$. At large $q$ it saturates at $`1+\kappa`$. Because $`q\propto \sigma n^{-8/3}`$,
 
 ```math
 F'=\frac{\mu}{(1+\mu q/\kappa)^2},\quad q_n=-\frac{8q}{3n},\quad q_\sigma=\frac1{4 k_F^2 n^2}.
 ```
 
-Differentiate the **energy per volume** $e_x=-C_x n^{4/3}F$ with each other variable fixed,
+Differentiate the **energy per volume** $`e_x=-C_x n^{4/3}F`$ with each other variable fixed,
 
 ```math
 v_n^x=-C_x n^{1/3}\left(\frac43 F-\frac83 qF'\right),
@@ -352,7 +352,7 @@ Q=2a\left(b_1\sqrt{r_s}+b_2r_s+b_3r_s^{3/2}+b_4r_s^2\right),
 u=-2a(1+a_1r_s)\ln(1+1/Q).
 ```
 
-[The PBE gradient correction](https://www.chem.uci.edu/~kieron/dft/pubs/PBE96.pdf) uses a different scale from exchange. With $\gamma=(1-\ln 2)/\pi^2$, $B=\beta/\gamma$,
+[The PBE gradient correction](https://www.chem.uci.edu/~kieron/dft/pubs/PBE96.pdf) uses a different scale from exchange. With $`\gamma=(1-\ln 2)/\pi^2`$, $`B=\beta/\gamma`$,
 
 ```math
 k_s^2=4k_F/\pi,\quad y=t^2=\frac{\sigma}{4k_s^2 n^2},\qquad
@@ -366,7 +366,7 @@ R(z)=\frac{1+z}{1+z+z^2},\qquad H=\gamma\ln(1+B y R),\qquad
 
 At zero gradient $H=0$. As the reduced gradient becomes very large $H$ approaches $-u$. The correction therefore cancels the uniform-gas correlation in this limit.
 
-**Chain rule for the code below.** For either variable $p=n,\sigma$,
+**Chain rule for the code below.** For either variable $`p=n,\sigma`$,
 
 ```math
 r_{s,n}=-r_s/(3n),\qquad
@@ -383,7 +383,7 @@ R'=-\frac{z(2+z)}{(1+z+z^2)^2},\qquad
 H_p=\frac{\beta(R y_p+y R'z_p)}{1+B y R}.
 ```
 
-Finally, $v_n^c=\epsilon_c+n(u_n+H_n)$ and $v_\sigma^c=nH_\sigma$. The function returns the energy per electron followed by these two partial derivatives.
+Finally, $`v_n^c=\epsilon_c+n(u_n+H_n)`$ and $`v_\sigma^c=nH_\sigma`$. The function returns the energy per electron followed by these two partial derivatives.
 
 ```python
 def pbe_c(n, sigma):
@@ -417,7 +417,7 @@ def pbe_c(n, sigma):
 
 ## 8 · Check the pointwise formulas before integration
 
-Use a few densities and gradients, including a locally flat density. Compare each derivative separately with `libxc.eval_xc` and with a central difference of $n\epsilon$. We vary $\sigma$ only where it is positive. At very low densities the analytical expressions contain large intermediate factors. The teaching implementation skips $n\le10^{-14}$ on the molecular grid.
+Use a few densities and gradients, including a locally flat density. Compare each derivative separately with `libxc.eval_xc` and with a central difference of $`n\epsilon`$. We vary $`\sigma`$ only where it is positive. At very low densities the analytical expressions contain large intermediate factors. The teaching implementation skips $`n\le10^{-14}`$ on the molecular grid.
 
 ```python
 nt = np.array([0.02, 0.10, 0.25, 0.5])
@@ -458,15 +458,15 @@ PBE exchange -0.647549240413   correlation -0.043166524626   sum -0.690715765039
 
 ## 9 · How derivatives become the GGA matrix
 
-For $e=n\epsilon_{xc}(n,\sigma)$, the first variation is
+For $`e=n\epsilon_{xc}(n,\sigma)`$, the first variation is
 
 ```math
 \delta E_{xc}=\int [v_n\,\delta n +2v_\sigma\nabla n\cdot\nabla\delta n]\,d^3r.
 ```
 
-Here $v_n=\partial e/\partial n$ and $v_\sigma=\partial e/\partial\sigma$. Integrating by parts with a vanishing boundary term gives the real-space potential $v_{xc}=v_n-\nabla\cdot(2v_\sigma\nabla n)$. **Using only `vrho` would miss the gradient term.**
+Here $`v_n=\partial e/\partial n`$ and $`v_\sigma=\partial e/\partial\sigma`$. Integrating by parts with a vanishing boundary term gives the real-space potential $`v_{xc}=v_n-\nabla\cdot(2v_\sigma\nabla n)`$. **Using only `vrho` would miss the gradient term.**
 
-For AO matrix elements we can work directly with the first variation. Substitute $\delta n=\chi_\mu\chi_\nu\,\delta D_{\mu\nu}$ for one ordered pair and expand the product derivative,
+For AO matrix elements we can work directly with the first variation. Substitute $`\delta n=\chi_\mu\chi_\nu\,\delta D_{\mu\nu}`$ for one ordered pair and expand the product derivative,
 
 ```math
 V^{xc}_{\mu\nu}=\sum_g w_g\left[
@@ -476,7 +476,7 @@ V^{xc}_{\mu\nu}=\sum_g w_g\left[
  \right]_g.
 ```
 
-`eval_xc_eff` converts the $\sigma$ derivative into Cartesian derivatives $2v_\sigma\nabla n$. Below, `T + T.T` supplies both product-rule terms. PySCF performs analogous contractions in blocks.
+`eval_xc_eff` converts the $`\sigma`$ derivative into Cartesian derivatives $`2v_\sigma\nabla n`$. Below, `T + T.T` supplies both product-rule terms. PySCF performs analogous contractions in blocks.
 
 ```python
 def integrate(rho, xc):
@@ -526,7 +526,7 @@ E_{\rm tot}=\mathrm{Tr}(Dh)+\tfrac12\mathrm{Tr}(DJ)+E_{xc}+
 \sum_{A \lt B}\frac{Z_A Z_B}{R_{AB}}.
 ```
 
-The half prevents counting each Coulomb pair twice. $E_{xc}$ comes from the energy integral. For example, $\mathrm{Tr}(D V_x^{\rm LDA})=4 E_x^{\rm LDA}/3$, so a trace with the potential would give the wrong exchange energy. We can afford all four-index integrals here because there are only four AOs.
+The half prevents counting each Coulomb pair twice. $`E_{xc}`$ comes from the energy integral. For example, $`\mathrm{Tr}(D V_x^{\rm LDA})=4 E_x^{\rm LDA}/3`$, so a trace with the potential would give the wrong exchange energy. We can afford all four-index integrals here because there are only four AOs.
 
 ```python
 hcore = mol.intor('int1e_kin') + mol.intor('int1e_nuc')
@@ -563,7 +563,7 @@ Total                -1.161904374064 Eh
 
 ## 11 · Where did the first MOs come from?
 
-For our own loop we first solve $hC^{(0)}=SC^{(0)}\varepsilon^{(0)}$. Then we fill the lowest orbital with two electrons, construct $D$, recompute $F[D]$, and solve $FC=SC\varepsilon$ again. The generalized eigenproblem accounts for AO overlap. Equivalently, diagonalize $S^{-1/2}FS^{-1/2}$ and transform the eigenvectors back with $S^{-1/2}$.
+For our own loop we first solve $`hC^{(0)}=SC^{(0)}\varepsilon^{(0)}`$. Then we fill the lowest orbital with two electrons, construct $D$, recompute $F[D]$, and solve $`FC=SC\varepsilon`$ again. The generalized eigenproblem accounts for AO overlap. Equivalently, diagonalize $S^{-1/2}FS^{-1/2}$ and transform the eigenvectors back with $S^{-1/2}$.
 
 Here we use plain iteration, which works for this small example. PySCF also offers atomic guesses and convergence accelerators such as DIIS. Each printed energy belongs to the density **entering** that iteration. We compare density matrices to avoid arbitrary MO signs.
 
@@ -638,9 +638,9 @@ Largest density matrix difference 8.026912468039882e-12
 
 ## 12 · Install the formula as a PySCF callback
 
-Now let PySCF run its own SCF driver. `define_xc_` installs a Python function on this calculation's numerical integrator. It receives a block of grid values and returns `exc, vxc, fxc, kxc`. For a spin-unpolarized GGA, `vxc` is the pair $(v_n,v_\sigma)$. PySCF supplies the weights and assembles the matrix outside the callback.
+Now let PySCF run its own SCF driver. `define_xc_` installs a Python function on this calculation's numerical integrator. It receives a block of grid values and returns `exc, vxc, fxc, kxc`. For a spin-unpolarized GGA, `vxc` is the pair $`(v_n,v_\sigma)`$. PySCF supplies the weights and assembles the matrix outside the callback.
 
-This implementation supports unpolarized ground-state energies and first derivatives. A response calculation requiring the XC kernel also needs second derivatives. For unrestricted spin one needs $n_\alpha,n_\beta$ and the three gradient products $\sigma_{\alpha\alpha},\sigma_{\alpha\beta},\sigma_{\beta\beta}$, along with spin-dependent formulas.
+This implementation supports unpolarized ground-state energies and first derivatives. A response calculation requiring the XC kernel also needs second derivatives. For unrestricted spin one needs $`n_\alpha,n_\beta`$ and the three gradient products $`\sigma_{\alpha\alpha},\sigma_{\alpha\beta},\sigma_{\beta\beta}`$, along with spin-dependent formulas.
 
 ```python
 def my_pbe(xc_code, rho, spin=0, relativity=0, deriv=1, omega=None, verbose=None):
@@ -728,9 +728,9 @@ These locations refer to PySCF 2.15.0, checkout `deb0662`. The numerical example
 
 ## 15 · Challenge — test an off-diagonal matrix element
 
-A correct integrated energy can hide an incorrect derivative. Test $V^{xc}_{01}$ without using the matrix assembly procedure a second time.
+A correct integrated energy can hide an incorrect derivative. Test $`V^{xc}_{01}`$ without using the matrix assembly procedure a second time.
 
-Pick a real symmetric direction $P$ with $P_{01}=P_{10}=1$ and zeros elsewhere. Both entries vary when we evaluate $D\pm hP$. Predict the slope before you run the test. Should it be $V^{xc}_{01}$ or twice that value?
+Pick a real symmetric direction $P$ with $`P_{01}=P_{10}=1`$ and zeros elsewhere. Both entries vary when we evaluate $`D\pm hP`$. Predict the slope before you run the test. Should it be $`V^{xc}_{01}`$ or twice that value?
 
 ```math
 \frac{E_{xc}[D+hP]-E_{xc}[D-hP]}{2h}

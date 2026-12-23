@@ -51,9 +51,9 @@ PySCF 2.15.0   NumPy 2.0.2
 
 ## 1 · Why Gaussians are useful
 
-A hydrogenic 1s orbital decays as $\exp(-\zeta r)$ and has a nonzero radial slope at its nucleus. A finite sum of centered s Gaussians has zero radial slope there and decays too rapidly far away. Contractions let us approximate the important intermediate radii while exploiting an unusually simple product rule.
+A hydrogenic 1s orbital decays as $`\exp(-\zeta r)`$ and has a nonzero radial slope at its nucleus. A finite sum of centered s Gaussians has zero radial slope there and decays too rapidly far away. Contractions let us approximate the important intermediate radii while exploiting an unusually simple product rule.
 
-Normalize $g_a(\mathbf r)=N_a\exp[-a|\mathbf r-\mathbf A|^2]$ by requiring $N_a^2(\pi/2a)^{3/2}=1$. For a Cartesian Gaussian multiply the exponential by $(x-A_x)^l(y-A_y)^m(z-A_z)^n$ and change the normalization. A shell groups functions with fixed total angular momentum $L=l+m+n$.
+Normalize $`g_a(\mathbf r)=N_a\exp[-a|\mathbf r-\mathbf A|^2]`$ by requiring $`N_a^2(\pi/2a)^{3/2}=1`$. For a Cartesian Gaussian multiply the exponential by $`(x-A_x)^l(y-A_y)^m(z-A_z)^n`$ and change the normalization. A shell groups functions with fixed total angular momentum $L=l+m+n$.
 
 Cartesian shells have $(L+1)(L+2)/2$ components. Pure spherical shells have $2L+1$. For d functions the extra Cartesian trace is proportional to $r^2$. It has s angular symmetry. Count both representations before comparing AO indices across software packages.
 
@@ -87,7 +87,7 @@ Shell    center    L    primitives   contractions    AO range
 
 ## 2 · Complete the square once
 
-Expand both squared distances. Match the coefficients of $\mathbf r^2$ and $\mathbf r$ to $p|\mathbf r-\mathbf P|^2$. The leftover scalar depends only on the center separation.
+Expand both squared distances. Match the coefficients of $`\mathbf r^2`$ and $`\mathbf r`$ to $`p|\mathbf r-\mathbf P|^2`$. The leftover scalar depends only on the center separation.
 
 ```math
 p=a+b,\qquad \mathbf P=\frac{a\mathbf A+b\mathbf B}{p},\qquad \mu=ab/p ,
@@ -98,7 +98,7 @@ a|\mathbf r-\mathbf A|^2+b|\mathbf r-\mathbf B|^2
 =p|\mathbf r-\mathbf P|^2+\mu|\mathbf A-\mathbf B|^2 .
 ```
 
-Define $K_{ab}=N_a N_b\exp(-\mu R_{AB}^2)$. The product is now a single Gaussian times $K_{ab}$. Separating three one-dimensional integrals gives the overlap. For the kinetic energy, twice differentiating the ket gives $-\nabla^2 g_b/2=(3b-2b^2|\mathbf r-\mathbf B|^2)g_b$. Its product-weighted mean square distance is $3/(2p)+|\mathbf P-\mathbf B|^2$.
+Define $`K_{ab}=N_a N_b\exp(-\mu R_{AB}^2)`$. The product is now a single Gaussian times $`K_{ab}`$. Separating three one-dimensional integrals gives the overlap. For the kinetic energy, twice differentiating the ket gives $`-\nabla^2 g_b/2=(3b-2b^2|\mathbf r-\mathbf B|^2)g_b`$. Its product-weighted mean square distance is $`3/(2p)+|\mathbf P-\mathbf B|^2`$.
 
 ```math
 S_{ab}=K_{ab}(\pi/p)^{3/2},\qquad
@@ -137,7 +137,7 @@ Overlap and kinetic integral 0.30708570595368656 0.08346771259497773
 
 ## 3 · Turning a Coulomb singularity into a Boys function
 
-Use $1/r=(2/\sqrt\pi)\int_0^\infty\exp(-u^2r^2)\,du$. The new factor is another Gaussian. Integrate the product over space and substitute $t=u/\sqrt{p+u^2}$ for the attraction integral. This maps the semi-infinite interval to $[0,1]$.
+Use $`1/r=(2/\sqrt\pi)\int_0^\infty\exp(-u^2r^2)\,du`$. The new factor is another Gaussian. Integrate the product over space and substitute $`t=u/\sqrt{p+u^2}`$ for the attraction integral. This maps the semi-infinite interval to $[0,1]$.
 
 ```math
 F_m(T)=\int_0^1 t^{2m}e^{-Tt^2}dt,\quad
@@ -169,7 +169,7 @@ for t in [0.,1e-12,1e-5,.5,10.,100.]:
      1e+02   F0 0.088622692545   error 0.00e+00
 ```
 
-The attractive operator carries a minus sign. The repulsive interaction between electron clouds carries a positive sign. With the analogous second pair $(q,\mathbf Q,K_{cd})$, integration over both spatial variables gives
+The attractive operator carries a minus sign. The repulsive interaction between electron clouds carries a positive sign. With the analogous second pair $`(q,\mathbf Q,K_{cd})`$, integration over both spatial variables gives
 
 ```math
 V_{ab}=-K_{ab}\frac{2\pi}{p}\sum_C Z_C F_0(p|\mathbf P-\mathbf R_C|^2),
@@ -180,7 +180,7 @@ V_{ab}=-K_{ab}\frac{2\pi}{p}\sum_C Z_C F_0(p|\mathbf P-\mathbf R_C|^2),
 F_0\left(\frac{pq}{p+q}|\mathbf P-\mathbf Q|^2\right).
 ```
 
-A simple limit catches a missing normalization factor. For four copies of a normalized s primitive with exponent $a$ on one center, substitution gives $2\sqrt{a/\pi}$.
+A simple limit catches a missing normalization factor. For four copies of a normalized s primitive with exponent $a$ on one center, substitution gives $`2\sqrt{a/\pi}`$.
 
 ```python
 def nuclear(ab,molecule):
@@ -204,9 +204,9 @@ One-center self-repulsion (Eh) 0.94406974388263
 
 ## 4 · Contract the actual O–H basis functions
 
-An AO $\chi_i=\sum_a d_{ia}g_a$ has one coefficient for each normalized primitive. A one-electron matrix element is bilinear in these coefficients. The repulsion integral is multilinear in four coefficient vectors. PySCF's `bas_ctr_coeff` exposes the weights for normalized primitives. Using the raw internal environment array here would require tracking the library's radial and angular normalization separately.
+An AO $`\chi_i=\sum_a d_{ia}g_a`$ has one coefficient for each normalized primitive. A one-electron matrix element is bilinear in these coefficients. The repulsion integral is multilinear in four coefficient vectors. PySCF's `bas_ctr_coeff` exposes the weights for normalized primitives. Using the raw internal environment array here would require tracking the library's radial and angular normalization separately.
 
-Choose the most diffuse contracted s shell on oxygen and the first contracted s shell on each hydrogen. In this basis the outer oxygen shell has only one primitive. For a stronger test use the oxygen **valence contraction just inside it** and evaluate a mixed-center integral $(O H_1|O H_2)$.
+Choose the most diffuse contracted s shell on oxygen and the first contracted s shell on each hydrogen. In this basis the outer oxygen shell has only one primitive. For a stronger test use the oxygen **valence contraction just inside it** and evaluate a mixed-center integral $`(O H_1|O H_2)`$.
 
 ```python
 def shells(atom,L):
@@ -245,9 +245,9 @@ Mixed ERI 0.04402357076816764   primitive quartets 81
 
 ## 5 · Reach a p function by differentiating a center
 
-Move the bra center along z while holding the ket fixed. $\partial g_a/\partial A_z=2a(z-A_z)g_a$. The normalized Cartesian p primitive is $2\sqrt{a}(z-A_z)g_a$. Hence $S_{p_z b}=(\partial S_{ab}/\partial A_z)/\sqrt{a}$ when the starting s primitive is normalized. The scale factor depends on the exponent, so differentiate each primitive **before** contracting.
+Move the bra center along z while holding the ket fixed. $`\partial g_a/\partial A_z=2a(z-A_z)g_a`$. The normalized Cartesian p primitive is $`2\sqrt{a}(z-A_z)g_a`$. Hence $`S_{p_z b}=(\partial S_{ab}/\partial A_z)/\sqrt{a}`$ when the starting s primitive is normalized. The scale factor depends on the exponent, so differentiate each primitive **before** contracting.
 
-For $S_{ab}$ the analytical derivative is $-2\mu(A_z-B_z)S_{ab}$. Compare a finite displacement, this derivative, and a library shell block. The oxygen p function points along z. A p function pointing out of the molecular yz plane gives zero overlap with a hydrogen s orbital by symmetry.
+For $`S_{ab}`$ the analytical derivative is $`-2\mu(A_z-B_z)S_{ab}`$. Compare a finite displacement, this derivative, and a library shell block. The oxygen p function points along z. A p function pointing out of the molecular yz plane gives zero overlap with a hydrogen s orbital by symmetry.
 
 ```python
 pi = shells(0,1)[0]
@@ -273,7 +273,7 @@ Analytical and finite displacement 0.1761800162993503 0.17618001629771823
 
 ## 6 · Density fitting is a projection in a Coulomb metric
 
-Take pyramidal ammonia in a fixed illustrative geometry. Hold the RHF density fixed to isolate the integral approximation. Let $B_{\mu\nu P}=(\mu\nu|P)$ and $M_{PQ}=(P|Q)$ for auxiliary functions $P,Q$. For density $\rho$ minimize the Coulomb norm of $\rho-\sum_P c_P P$.
+Take pyramidal ammonia in a fixed illustrative geometry. Hold the RHF density fixed to isolate the integral approximation. Let $`B_{\mu\nu P}=(\mu\nu|P)`$ and $`M_{PQ}=(P|Q)`$ for auxiliary functions $P,Q$. For density $`\rho`$ minimize the Coulomb norm of $`\rho-\sum_P c_P P`$.
 
 ```math
 L(c)=(\rho|\rho)-2c^Tb+c^TMc,\qquad
@@ -383,7 +383,7 @@ C10H8 def2-svp 180 894 GiB for dense ERIs and three-index B [7.8213215 0.2158105
 C10H8 def2-tzvp 358 894 GiB for dense ERIs and three-index B [122.3833181   0.8536772]
 ```
 
-Each real double costs eight bytes. Compare $8N^4$ to $8N^2N_{\rm aux}$. Eightfold permutation symmetry, integral screening, blocked algorithms and recomputation can change actual peak memory. The fitting estimate here omits the metric and work arrays.
+Each real double costs eight bytes. Compare $8N^4$ to $`8N^2N_{\rm aux}`$. Eightfold permutation symmetry, integral screening, blocked algorithms and recomputation can change actual peak memory. The fitting estimate here omits the metric and work arrays.
 
 ```python
 fig = Figure(figsize=(10,3.6),layout='constrained')

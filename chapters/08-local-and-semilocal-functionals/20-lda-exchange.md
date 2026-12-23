@@ -45,7 +45,7 @@ PySCF 2.15.0 Libxc 7.1.2 NumPy 2.5.5
 
 ## 1 · Count states before counting pairs
 
-Place the electrons in a periodic box of volume $\Omega=L^3$. A normalized spin orbital has spatial part $\Omega^{-1/2}e^{i\mathbf k\cdot\mathbf r}$ with allowed components $2\pi m/L$. One state of **one** spin occupies momentum volume $(2\pi)^3/\Omega$. Fill the lowest kinetic energies through the sphere of radius $K_\sigma$.
+Place the electrons in a periodic box of volume $`\Omega=L^3`$. A normalized spin orbital has spatial part $`\Omega^{-1/2}e^{i\mathbf k\cdot\mathbf r}`$ with allowed components $`2\pi m/L`$. One state of **one** spin occupies momentum volume $`(2\pi)^3/\Omega`$. Fill the lowest kinetic energies through the sphere of radius $`K_\sigma`$.
 
 ```math
 n_\sigma=\frac{N_\sigma}{\Omega}=
@@ -53,11 +53,11 @@ n_\sigma=\frac{N_\sigma}{\Omega}=
 =\frac{K_\sigma^3}{6\pi^2}.
 ```
 
-For equal populations $n_\sigma=n/2$ and $K_\sigma=k_F=(3\pi^2n)^{1/3}$. The two spin populations enter separately in exchange because a spin overlap between opposite spins vanishes. We consider the thermodynamic limit with the neutralizing background understood. A single zero momentum transfer requires special handling in a finite periodic sum. The continuum integral below is locally integrable.
+For equal populations $`n_\sigma=n/2`$ and $`K_\sigma=k_F=(3\pi^2n)^{1/3}`$. The two spin populations enter separately in exchange because a spin overlap between opposite spins vanishes. We consider the thermodynamic limit with the neutralizing background understood. A single zero momentum transfer requires special handling in a finite periodic sum. The continuum integral below is locally integrable.
 
 ## 2 · Reduce six momentum dimensions to one
 
-The Coulomb Fourier transform in atomic units is $4\pi/q^2$. Each exchange pair contributes a minus sign and a factor one half to avoid counting both orders. For one spin, with $B_K$ the occupied ball,
+The Coulomb Fourier transform in atomic units is $`4\pi/q^2`$. Each exchange pair contributes a minus sign and a factor one half to avoid counting both orders. For one spin, with $`B_K`$ the occupied ball,
 
 ```math
 \frac{E_{x\sigma}}{\Omega}=-\frac{1}{2(2\pi)^6}
@@ -65,7 +65,7 @@ The Coulomb Fourier transform in atomic units is $4\pi/q^2$. Each exchange pair 
 \frac{4\pi}{|\mathbf k-\mathbf k'|^2}.
 ```
 
-Change variables to $\mathbf q=\mathbf k-\mathbf k'$. The Jacobian is one. For fixed $\mathbf q$ the allowed $\mathbf k$ lie inside both the original ball and its translated copy. Their overlap is two spherical caps of height $h=K-q/2$ for $q\le2K$. Integrating disks in one cap gives
+Change variables to $`\mathbf q=\mathbf k-\mathbf k'`$. The Jacobian is one. For fixed $`\mathbf q`$ the allowed $`\mathbf k`$ lie inside both the original ball and its translated copy. Their overlap is two spherical caps of height $h=K-q/2$ for $`q\le2K`$. Integrating disks in one cap gives
 
 ```math
 V_{\rm cap}=\pi\int_{K-h}^K(K^2-z^2)\,dz
@@ -73,7 +73,7 @@ V_{\rm cap}=\pi\int_{K-h}^K(K^2-z^2)\,dz
 V(q)=\frac{\pi}{12}(4K+q)(2K-q)^2.
 ```
 
-For larger separation the overlap vanishes. The spherical volume factor $4\pi q^2\,dq$ cancels the Coulomb denominator. Integrating the overlap polynomial gives $\int_0^{2K}V(q)dq=\pi K^4$. We obtain
+For larger separation the overlap vanishes. The spherical volume factor $`4\pi q^2\,dq`$ cancels the Coulomb denominator. Integrating the overlap polynomial gives $`\int_0^{2K}V(q)dq=\pi K^4`$. We obtain
 
 ```math
 \frac{E_{x\sigma}}{\Omega}=-\frac{16\pi^2}{2(2\pi)^6}\pi K^4
@@ -110,7 +110,7 @@ K, integral divided by πK⁴, exchange density 2.5 1.0 -0.1574781954746069
 
 ## 3 · Replace the constant density by a local field
 
-Substitute $K_\sigma=(6\pi^2n_\sigma)^{1/3}$. The fourth power produces an energy **per volume** proportional to $n_\sigma^{4/3}$. The local spin density approximation uses this uniform-gas result independently at every position.
+Substitute $`K_\sigma=(6\pi^2n_\sigma)^{1/3}`$. The fourth power produces an energy **per volume** proportional to $`n_\sigma^{4/3}`$. The local spin density approximation uses this uniform-gas result independently at every position.
 
 ```math
 \begin{aligned}
@@ -120,7 +120,7 @@ v_{x\sigma}&=\partial f_x/\partial n_\sigma=-(6n_\sigma/\pi)^{1/3},\\
 \end{aligned}
 ```
 
-Here the second argument of $\epsilon_x$ is spin polarization. At fixed $n$ a fully polarized gas has an exchange magnitude larger by $2^{1/3}$. Differentiating the homogeneous energy gives the identity $\sum_\sigma n_\sigma v_{x\sigma}=4f_x/3$. A zero-density channel contributes zero potential without a division by its population.
+Here the second argument of $`\epsilon_x`$ is spin polarization. At fixed $n$ a fully polarized gas has an exchange magnitude larger by $2^{1/3}$. Differentiating the homogeneous energy gives the identity $`\sum_\sigma n_\sigma v_{x\sigma}=4f_x/3`$. A zero-density channel contributes zero potential without a division by its population.
 
 ```python
 def dirac_exchange(up, down):
@@ -151,9 +151,9 @@ unpolarized and polarized at n=1 -0.7385587663820223 -0.9305257363491
 
 ## 4 · Use a molecular density without refitting the constant
 
-For each H₂ geometry use the occupied RHF orbital $\phi=\chi c$ in cc-pVDZ. Its one-spin density is $|\phi|^2$ and the spin-summed AO matrix is $D=2cc^T$. We compare exchange expressions on the same state to isolate the functional error from orbital relaxation.
+For each H₂ geometry use the occupied RHF orbital $`\phi=\chi c`$ in cc-pVDZ. Its one-spin density is $`|\phi|^2`$ and the spin-summed AO matrix is $D=2cc^T$. We compare exchange expressions on the same state to isolate the functional error from orbital relaxation.
 
-For a doubly occupied orbital define $J_{11}=(11|11)$. The Hartree term is $2J_{11}$. Fock exchange subtracts one $J_{11}$, leaving one opposite-spin repulsion. We evaluate this integral directly and compare with the local integral $\sum_g w_g f_{x,g}$.
+For a doubly occupied orbital define $`J_{11}=(11|11)`$. The Hartree term is $`2J_{11}`$. Fock exchange subtracts one $`J_{11}`$, leaving one opposite-spin repulsion. We evaluate this integral directly and compare with the local integral $`\sum_g w_g f_{x,g}`$.
 
 ```python
 def hydrogen(R):
@@ -183,14 +183,14 @@ H₂ at 1.4 bohr, LDA and Fock exchange / Eh -0.56609005010921 -0.65868576603930
 
 ## 5 · Turn the potential into an AO matrix
 
-For a real closed shell a variation $\delta D$ changes each spin density by half the total variation. Since the spin potentials are identical, adding both channels cancels the half. Write $X_{g\mu}=\chi_\mu(\mathbf r_g)$. The chain rule gives
+For a real closed shell a variation $`\delta D`$ changes each spin density by half the total variation. Since the spin potentials are identical, adding both channels cancels the half. Write $`X_{g\mu}=\chi_\mu(\mathbf r_g)`$. The chain rule gives
 
 ```math
 \delta E_x=\mathrm{Tr}(V_x\delta D),\qquad
 V_x=X^T\mathrm{diag}(w_g v_{x,g})X .
 ```
 
-First compare the integrated result and each matrix entry against `nr_rks`. Next rotate the occupied MO towards a virtual MO in the direction with the largest exchange matrix coupling. A real rotation through angle $t$ has $\dot D=2(c_a c_i^T+c_i c_a^T)$ at zero. The predicted slope is $4c_a^T V_x c_i$.
+First compare the integrated result and each matrix entry against `nr_rks`. Next rotate the occupied MO towards a virtual MO in the direction with the largest exchange matrix coupling. A real rotation through angle $t$ has $`\dot D=2(c_a c_i^T+c_i c_a^T)`$ at zero. The predicted slope is $`4c_a^T V_x c_i`$.
 
 ```python
 w = grid.weights
@@ -226,7 +226,7 @@ charge and largest matrix error 1.9999999888037743 1.1102230246251565e-16
 
 ## 6 · What remains for one electron?
 
-Remove one electron while freezing the orbital as a controlled H₂⁺ trial state. Its Hartree energy is now $J_{11}/2$. Exact exchange cancels it for **any** normalized one-electron orbital. With LDA exchange, changing from two equally occupied spins to one occupied spin halves the exchange at every point. Thus the residual is $(J_{11}+E_x^{\rm LDA}[\mathrm H_2])/2$. This is a self-interaction test at a specified density. It does not predict a relaxed ionization energy.
+Remove one electron while freezing the orbital as a controlled H₂⁺ trial state. Its Hartree energy is now $`J_{11}/2`$. Exact exchange cancels it for **any** normalized one-electron orbital. With LDA exchange, changing from two equally occupied spins to one occupied spin halves the exchange at every point. Thus the residual is $`(J_{11}+E_x^{\rm LDA}[\mathrm H_2])/2`$. This is a self-interaction test at a specified density. It does not predict a relaxed ionization energy.
 
 ```python
 one = w@dirac_exchange(a,0.)[0]
@@ -286,8 +286,8 @@ display(widgets.interactive(exchange_view,
 
 **What if you count both spins twice?** Using the total density in each spin channel changes the number of occupied states and makes the magnitude of exchange too large by $2^{4/3}$ for an unpolarized sample. A separate count of electrons on the molecular grid reveals the mistake.
 
-**Can a spin swap alter the energy?** Exchanging alpha and beta leaves $f_x$ unchanged and swaps the two potentials. Chapter 21 tests this symmetry when each correlation potential depends on both densities.
+**Can a spin swap alter the energy?** Exchanging alpha and beta leaves $`f_x`$ unchanged and swaps the two potentials. Chapter 21 tests this symmetry when each correlation potential depends on both densities.
 
-**Reading and source tour.** Start with [Dirac on exchange](https://doi.org/10.1017/S0305004100016108), then follow [Libxc's LDA exchange expression](https://gitlab.com/libxc/libxc/-/blob/7.1.2/maple/lda_exc/lda_x.mpl), [PySCF's Libxc wrapper](https://pyscf.org/_modules/pyscf/dft/libxc.html#eval_xc) and [the restricted numerical integrator](https://pyscf.org/_modules/pyscf/dft/numint.html#nr_rks). Compare T06's two-electron hole derivation with the direct $J_{11}$ calculation here.
+**Reading and source tour.** Start with [Dirac on exchange](https://doi.org/10.1017/S0305004100016108), then follow [Libxc's LDA exchange expression](https://gitlab.com/libxc/libxc/-/blob/7.1.2/maple/lda_exc/lda_x.mpl), [PySCF's Libxc wrapper](https://pyscf.org/_modules/pyscf/dft/libxc.html#eval_xc) and [the restricted numerical integrator](https://pyscf.org/_modules/pyscf/dft/numint.html#nr_rks). Compare T06's two-electron hole derivation with the direct $`J_{11}`$ calculation here.
 
 [← 19](https://github.com/Dilawars9/inside-dft/blob/main/chapters/19-soc-xas.md) · [Learning guide](https://github.com/Dilawars9/inside-dft/blob/main/LEARNING.md) · [Theory](https://github.com/Dilawars9/inside-dft/blob/main/THEORY.md) · [Python](https://github.com/Dilawars9/inside-dft/blob/main/src/insidedft/semilocal/__init__.py) · [21 →](https://github.com/Dilawars9/inside-dft/blob/main/chapters/08-local-and-semilocal-functionals/21-vwn-and-pw92.md)

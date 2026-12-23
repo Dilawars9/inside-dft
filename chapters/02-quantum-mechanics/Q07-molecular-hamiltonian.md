@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Account for every particle and pair
 
-Let $i,j$ denote electrons, $A,B$ nuclei, and $M_A$ a nuclear mass in electron masses. Ignore external fields, relativity and spin-dependent interactions. Before separating any motion the laboratory-frame Hamiltonian is
+Let $i,j$ denote electrons, $A,B$ nuclei, and $`M_A`$ a nuclear mass in electron masses. Ignore external fields, relativity and spin-dependent interactions. Before separating any motion the laboratory-frame Hamiltonian is
 
 ```math
 \begin{aligned}
@@ -61,7 +61,7 @@ Only pairs of identical particle types need an ordering restriction. The electro
 
 ## 2 · Where the Born–Oppenheimer approximation enters
 
-For each nuclear configuration solve $\hat H_e\phi_k=E_k^e\phi_k$ and normalize over electronic variables. Expand the whole state as $\Psi=\sum_k \chi_k(\mathbf R)\phi_k(\mathbf r;\mathbf R)$. The nuclear gradients act on both factors.
+For each nuclear configuration solve $`\hat H_e\phi_k=E_k^e\phi_k`$ and normalize over electronic variables. Expand the whole state as $`\Psi=\sum_k \chi_k(\mathbf R)\phi_k(\mathbf r;\mathbf R)`$. The nuclear gradients act on both factors.
 
 ```math
 \nabla_A^2(\chi_k\phi_k)=
@@ -69,7 +69,7 @@ For each nuclear configuration solve $\hat H_e\phi_k=E_k^e\phi_k$ and normalize 
 +\chi_k\nabla_A^2\phi_k.
 ```
 
-Project onto electronic state $j$ at fixed geometry. Define $\mathbf d_{jk}^A=\langle\phi_j|\nabla_A\phi_k\rangle_e$ and $\tau_{jk}^A=\langle\phi_j|\nabla_A^2\phi_k\rangle_e$. The resulting nuclear equations are coupled.
+Project onto electronic state $j$ at fixed geometry. Define $`\mathbf d_{jk}^A=\langle\phi_j|\nabla_A\phi_k\rangle_e`$ and $`\tau_{jk}^A=\langle\phi_j|\nabla_A^2\phi_k\rangle_e`$. The resulting nuclear equations are coupled.
 
 ```math
 (\hat T_N+E_j^e+V_{NN})\chi_j
@@ -77,11 +77,11 @@ Project onto electronic state $j$ at fixed geometry. Define $\mathbf d_{jk}^A=\l
 =E\chi_j.
 ```
 
-In the single-surface approximation used here we omit these derivative terms and follow one electronic root. The potential is $U_j=E_j^e+V_{NN}$. Nuclear kinetic energy is still needed for vibrations. The inverse masses help suppress derivative terms but a small electronic gap can make state mixing important. This chapter computes the potential and its slope. Q04 solves a nuclear problem on such a curve.
+In the single-surface approximation used here we omit these derivative terms and follow one electronic root. The potential is $`U_j=E_j^e+V_{NN}`$. Nuclear kinetic energy is still needed for vibrations. The inverse masses help suppress derivative terms but a small electronic gap can make state mixing important. This chapter computes the potential and its slope. Q04 solves a nuclear problem on such a curve.
 
 ## 3 · A two-function molecular Hamiltonian from atomic 1s orbitals
 
-Use normalized atomic exponentials $A=e^{-r_A}/\sqrt\pi$ and $B=e^{-r_B}/\sqrt\pi$ at proton separation $R$. The isolated hydrogen equation for $A$ gives $\hat h A=-A/2-A/r_B$. By symmetry $h_{AA}=h_{BB}=a$ and $h_{AB}=h_{BA}=b$.
+Use normalized atomic exponentials $`A=e^{-r_A}/\sqrt\pi`$ and $`B=e^{-r_B}/\sqrt\pi`$ at proton separation $R$. The isolated hydrogen equation for $A$ gives $`\hat h A=-A/2-A/r_B`$. By symmetry $`h_{AA}=h_{BB}=a`$ and $`h_{AB}=h_{BA}=b`$.
 
 ```math
 S=\langle A|B\rangle,\qquad
@@ -93,7 +93,7 @@ We define $J,K$ as positive one-electron attraction magnitudes. Q09 uses the sam
 
 ### Evaluate the diagonal attraction
 
-About nucleus A a spherical shell of radius $r$ has probability $4r^2e^{-2r}\,dr$. The angular average of the inverse distance to B is $1/\max(r,R)$ from Q06. Split at the second nucleus.
+About nucleus A a spherical shell of radius $r$ has probability $`4r^2e^{-2r}\,dr`$. The angular average of the inverse distance to B is $`1/\max(r,R)`$ from Q06. Split at the second nucleus.
 
 ```math
 J(R)=\frac{4}{R}\int_0^R r^2e^{-2r}\,dr+
@@ -103,9 +103,9 @@ J(R)=\frac{4}{R}\int_0^R r^2e^{-2r}\,dr+
 
 ### Evaluate overlap and the off-diagonal attraction
 
-Use prolate spheroidal coordinates $\xi=(r_A+r_B)/R$, $\eta=(r_A-r_B)/R$ and azimuth $\varphi$. Then $r_A=R(\xi+\eta)/2$, $r_B=R(\xi-\eta)/2$. The triangle inequalities give $\xi\ge1$ and $-1\le\eta\le1$. In cylindrical coordinates $z=R\xi\eta/2$ and $\rho^2=R^2(\xi^2-1)(1-\eta^2)/4$. Taking the determinant for $(\rho^2/2,z)$ yields the volume element $R^3(\xi^2-\eta^2)d\xi\,d\eta\,d\varphi/8$.
+Use prolate spheroidal coordinates $`\xi=(r_A+r_B)/R`$, $`\eta=(r_A-r_B)/R`$ and azimuth $`\varphi`$. Then $`r_A=R(\xi+\eta)/2`$, $`r_B=R(\xi-\eta)/2`$. The triangle inequalities give $`\xi\ge1`$ and $`-1\le\eta\le1`$. In cylindrical coordinates $`z=R\xi\eta/2`$ and $`\rho^2=R^2(\xi^2-1)(1-\eta^2)/4`$. Taking the determinant for $`(\rho^2/2,z)`$ yields the volume element $`R^3(\xi^2-\eta^2)d\xi\,d\eta\,d\varphi/8`$.
 
-The product $AB=e^{-R\xi}/\pi$ depends on only one coordinate. Integrating azimuth gives a factor $2\pi$. For $S$, integrate $\xi^2-\eta^2$ over $\eta$. For $K$, division by $r_A$ leaves a factor proportional to $\xi-\eta$ whose odd term vanishes.
+The product $`AB=e^{-R\xi}/\pi`$ depends on only one coordinate. Integrating azimuth gives a factor $`2\pi`$. For $S$, integrate $`\xi^2-\eta^2`$ over $`\eta`$. For $K$, division by $`r_A`$ leaves a factor proportional to $`\xi-\eta`$ whose odd term vanishes.
 
 ```math
 \begin{aligned}
@@ -147,9 +147,9 @@ for R in [1.,2.,4.]:
 
 ## 4 · Solve the secular equation and differentiate it
 
-M07 gives the symmetric and antisymmetric roots $(a\pm b)/(1\pm S)$. Add $1/R$ once. The symmetric root is lower here. At large distance $J\sim1/R$ while $S,K$ decay exponentially. Thus the attraction to the distant proton cancels its nuclear repulsion at leading order. The limit is the hydrogen 1s energy.
+M07 gives the symmetric and antisymmetric roots $`(a\pm b)/(1\pm S)`$. Add $1/R$ once. The symmetric root is lower here. At large distance $`J\sim1/R`$ while $S,K$ decay exponentially. Thus the attraction to the distant proton cancels its nuclear repulsion at leading order. The limit is the hydrogen 1s energy.
 
-For the symmetric branch $\epsilon=(a+b)/(1+S)$ differentiate the quotient.
+For the symmetric branch $`\epsilon=(a+b)/(1+S)`$ differentiate the quotient.
 
 ```math
 U'=\frac{a'+b'-\epsilon S'}{1+S}-\frac1{R^2},
@@ -214,7 +214,7 @@ model depth / Eh 0.0648309923708077
 
 ## 6 · A separate force calculation in a moving Gaussian basis
 
-Differentiate $Hc=Sc\epsilon$ and left-multiply by $c^\dagger$. Hermiticity cancels the terms involving $c'$, and $c^\dagger S c=1$ leaves
+Differentiate $`Hc=Sc\epsilon`$ and left-multiply by $`c^\dagger`$. Hermiticity cancels the terms involving $c'$, and $`c^\dagger S c=1`$ leaves
 
 ```math
 \epsilon'=c^\dagger(H'-\epsilon S')c.
@@ -255,7 +255,7 @@ assert abs(incomplete-full)>1e-3
 slopes without metric, full, relaxed FD, PySCF 0.2603495741332643 0.0022029669505101435 0.0022029661428391023 0.002202966629235137
 ```
 
-The factor of one half in the analytic gradient contraction comes from moving the two nuclei by $\mp dR/2$. These Gaussian calculations and the unscaled Slater calculation use different trial spaces. Their minima need not agree.
+The factor of one half in the analytic gradient contraction comes from moving the two nuclei by $`\mp dR/2`$. These Gaussian calculations and the unscaled Slater calculation use different trial spaces. Their minima need not agree.
 
 ## 7 · Explore the energy and force
 

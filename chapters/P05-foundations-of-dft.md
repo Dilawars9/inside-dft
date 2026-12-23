@@ -51,9 +51,9 @@ PySCF 2.15.0   NumPy 2.0.2
 
 ## 1 · Why three spatial variables can be enough
 
-Integrating the squared wavefunction over all spin variables and over the coordinates of all but one electron gives a nonnegative number density $n(\mathbf r)$ with integral $N$. In a local external potential, its coupling to the electrons is exactly $\int v(\mathbf r)n(\mathbf r)d^3r$. Kinetic energy and pair repulsion still have to be determined.
+Integrating the squared wavefunction over all spin variables and over the coordinates of all but one electron gives a nonnegative number density $`n(\mathbf r)`$ with integral $N$. In a local external potential, its coupling to the electrons is exactly $`\int v(\mathbf r)n(\mathbf r)d^3r`$. Kinetic energy and pair repulsion still have to be determined.
 
-A starting approximation is the uniform Fermi gas. Fill momentum states inside a sphere, with two spin projections and one state per volume $(2\pi)^3$ of phase space in atomic units. Integrating $1$ and $k^2/2$ over the sphere gives
+A starting approximation is the uniform Fermi gas. Fill momentum states inside a sphere, with two spin projections and one state per volume $`(2\pi)^3`$ of phase space in atomic units. Integrating $1$ and $k^2/2$ over the sphere gives
 
 ```math
 n=\frac{k_F^3}{3\pi^2},\qquad
@@ -85,7 +85,7 @@ F[n]=\min_{\Psi\to n}\langle\Psi|\hat T+\hat V_{ee}|\Psi\rangle,
 
 The admissible set is important. **N-representable** means that an allowed state has the specified density. **Ground-state v-representable** means it comes from a ground state of some allowed external potential. The constrained search makes the first condition central. For ensembles the inner minimization can instead range over density operators.
 
-Introduce a noninteracting kinetic functional $T_s[n]$ by minimizing the kinetic energy over noninteracting reference states producing $n$. Use fractional occupations where the ensemble construction requires them. Define
+Introduce a noninteracting kinetic functional $`T_s[n]`$ by minimizing the kinetic energy over noninteracting reference states producing $n$. Use fractional occupations where the ensemble construction requires them. Define
 
 ```math
 E_H[n]=\frac12\iint\frac{n(\mathbf r)n(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3r\,d^3r',
@@ -93,18 +93,18 @@ E_H[n]=\frac12\iint\frac{n(\mathbf r)n(\mathbf r')}{|\mathbf r-\mathbf r'|}\,d^3
 E_{xc}[n]=F[n]-T_s[n]-E_H[n].
 ```
 
-Correlation includes a **kinetic** contribution because the interacting and reference kinetic energies can differ even when the densities agree. The total energy at fixed nuclei includes $E_{\rm nuc}$ in addition to the electronic minimum.
+Correlation includes a **kinetic** contribution because the interacting and reference kinetic energies can differ even when the densities agree. The total energy at fixed nuclei includes $`E_{\rm nuc}`$ in addition to the electronic minimum.
 
 ### Where the exchange–correlation hole enters
 
-For a state with a fixed number of electrons $N$, let $P(\mathbf r,\mathbf r')$ count ordered electron pairs. Fix one electron at a point where $n(\mathbf r)>0$. Divide the pair density by $n(\mathbf r)$ to obtain the conditional density of the remaining electrons. Subtracting the full density gives the exchange–correlation hole,
+For a state with a fixed number of electrons $N$, let $`P(\mathbf r,\mathbf r')`$ count ordered electron pairs. Fix one electron at a point where $`n(\mathbf r)>0`$. Divide the pair density by $`n(\mathbf r)`$ to obtain the conditional density of the remaining electrons. Subtracting the full density gives the exchange–correlation hole,
 
 ```math
 h_{xc}(\mathbf r,\mathbf r')=P(\mathbf r,\mathbf r')/n(\mathbf r)-n(\mathbf r'),
 \qquad \int h_{xc}(\mathbf r,\mathbf r')\,d^3r'=-1 .
 ```
 
-The conditional density integrates to $N-1$. Its difference from $n$ integrates to $-1$. The physical hole yields the interaction correction. For the full XC energy introduce $F_\lambda[n]$ by replacing $\hat V_{ee}$ with $\lambda\hat V_{ee}$ in the constrained search. Along the density-preserving path the energy derivative is the interaction expectation at that coupling. Integrating from zero to one gives the adiabatic connection,
+The conditional density integrates to $N-1$. Its difference from $n$ integrates to $-1$. The physical hole yields the interaction correction. For the full XC energy introduce $`F_\lambda[n]`$ by replacing $`\hat V_{ee}`$ with $`\lambda\hat V_{ee}`$ in the constrained search. Along the density-preserving path the energy derivative is the interaction expectation at that coupling. Integrating from zero to one gives the adiabatic connection,
 
 ```math
 E_{xc}[n]=\int_0^1\left(\langle\hat V_{ee}\rangle_{\lambda,n}-E_H[n]\right)d\lambda .
@@ -114,14 +114,14 @@ Thus the coupling-constant averaged hole carries the kinetic correction as well.
 
 ## 3 · Derive the Kohn–Sham operator
 
-Vary the two densities in the Hartree expression. Symmetry under swapping the two positions cancels its one-half. If the XC approximation is local, $E_{xc}=\int e(n)d^3r$ gives $v_{xc}=de/dn$. For a GGA let $\sigma=\nabla n\cdot\nabla n$.
+Vary the two densities in the Hartree expression. Symmetry under swapping the two positions cancels its one-half. If the XC approximation is local, $`E_{xc}=\int e(n)d^3r`$ gives $`v_{xc}=de/dn`$. For a GGA let $`\sigma=\nabla n\cdot\nabla n`$.
 
 ```math
 \delta E_{xc}=\int\left(e_n\delta n+2e_\sigma\nabla n\cdot\nabla\delta n\right)d^3r,
 \quad v_{xc}=e_n-\nabla\cdot(2e_\sigma\nabla n).
 ```
 
-The last equality follows by integration by parts for variations with vanishing boundary term. Now set $n=\sum_i f_i|\phi_i|^2$. Varying the orbital energy under orthonormality constraints and diagonalizing the Hermitian multiplier matrix yields the canonical equations for a multiplicative potential,
+The last equality follows by integration by parts for variations with vanishing boundary term. Now set $`n=\sum_i f_i|\phi_i|^2`$. Varying the orbital energy under orthonormality constraints and diagonalizing the Hermitian multiplier matrix yields the canonical equations for a multiplicative potential,
 
 ```math
 \left[-\frac12\nabla^2+v_{\rm ext}(\mathbf r)+
@@ -129,9 +129,9 @@ The last equality follows by integration by parts for variations with vanishing 
 =\epsilon_i\phi_i .
 ```
 
-To see where the density enters, take one real orbital variation $\delta\phi_i$. Then $\delta n=2f_i\phi_i\delta\phi_i$. The kinetic variation is $2f_i\langle\delta\phi_i|-\nabla^2/2|\phi_i\rangle$ by Hermiticity. All three potential terms combine into $2f_i\langle\delta\phi_i|v_{\rm eff}|\phi_i\rangle$. The factor $2f_i$ cancels for equally occupied orbitals against the corresponding orthonormality multipliers. This is the same constrained variation used in P04 with a different operator.
+To see where the density enters, take one real orbital variation $`\delta\phi_i`$. Then $`\delta n=2f_i\phi_i\delta\phi_i`$. The kinetic variation is $`2f_i\langle\delta\phi_i|-\nabla^2/2|\phi_i\rangle`$ by Hermiticity. All three potential terms combine into $`2f_i\langle\delta\phi_i|v_{\rm eff}|\phi_i\rangle`$. The factor $`2f_i`$ cancels for equally occupied orbitals against the corresponding orthonormality multipliers. This is the same constrained variation used in P04 with a different operator.
 
-In a finite basis this is $FC=SC\varepsilon$. A generalized Kohn–Sham formulation can include orbital-dependent operators such as nonlocal exchange. For PBE0 the exact-exchange part is a nonlocal matrix in addition to the semilocal terms. The orbital energies therefore have to be interpreted with the operator in mind.
+In a finite basis this is $`FC=SC\varepsilon`$. A generalized Kohn–Sham formulation can include orbital-dependent operators such as nonlocal exchange. For PBE0 the exact-exchange part is a nonlocal matrix in addition to the semilocal terms. The orbital energies therefore have to be interpreted with the operator in mind.
 
 | Ingredients | Example | Extra computational requirement |
 |---|---|---|
@@ -143,9 +143,9 @@ In a finite basis this is $FC=SC\varepsilon$. A generalized Kohn–Sham formulat
 
 ## 4 · Compute three kinetic energies on the same water density
 
-For a real, doubly occupied single spatial orbital, substituting $\phi=\sqrt{n/2}$ into the kinetic integral yields the von Weizsäcker expression $T_W=\int |\nabla n|^2/(8n)$. In a many-orbital system the Cauchy–Schwarz inequality bounds it by the orbital kinetic energy. No comparable universal ordering is assumed here for Thomas–Fermi.
+For a real, doubly occupied single spatial orbital, substituting $`\phi=\sqrt{n/2}`$ into the kinetic integral yields the von Weizsäcker expression $`T_W=\int |\nabla n|^2/(8n)`$. In a many-orbital system the Cauchy–Schwarz inequality bounds it by the orbital kinetic energy. No comparable universal ordering is assumed here for Thomas–Fermi.
 
-Use the same occupied orbitals for every grid. To isolate the quadrature error, compare the numerical integral of $\tau$ with the analytical kinetic matrix trace. The low-density mask removes far-tail divisions by very small numbers.
+Use the same occupied orbitals for every grid. To isolate the quadrature error, compare the numerical integral of $`\tau`$ with the analytical kinetic matrix trace. The low-density mask removes far-tail divisions by very small numbers.
 
 ```python
 from pyscf import dft
@@ -192,11 +192,11 @@ Grid    electrons        integral tau        TF            W
   3    10.00000016      76.01363871     69.095629     57.579981
 ```
 
-The residual $T_s-T_W$ for this determinant reflects orbital structure. Grid refinement can improve the numerical integration of a fixed approximate expression. It cannot supply the shape information absent from a local kinetic approximation.
+The residual $`T_s-T_W`$ for this determinant reflects orbital structure. Grid refinement can improve the numerical integration of a fixed approximate expression. It cannot supply the shape information absent from a local kinetic approximation.
 
 ### A second route to the total energy
 
-For this pure GGA, summing the occupied eigenvalues gives $\mathrm{Tr}(Dh)+2E_H+\mathrm{Tr}(D V^{xc})$. To undo the double counting, subtract $E_H$ and the potential expectation, add back $E_{xc}$ and finally add nuclear repulsion. Use the same integration grid as the SCF calculation.
+For this pure GGA, summing the occupied eigenvalues gives $`\mathrm{Tr}(Dh)+2E_H+\mathrm{Tr}(D V^{xc})`$. To undo the double counting, subtract $`E_H`$ and the potential expectation, add back $`E_{xc}`$ and finally add nuclear repulsion. Use the same integration grid as the SCF calculation.
 
 ```python
 _,Exc,Vxc = ks._numint.nr_rks(water,ks.grids,ks.xc,D)
@@ -221,9 +221,9 @@ Corrected total and SCF total -76.33345762425901 -76.33345762425898
 
 ## 5 · Hydrogen and exact self-interaction cancellation
 
-One electron has no partner. $E_H+E_{xc}=0$ must hold at integer occupation. Compute the lowest eigenstate of the one-electron Hamiltonian in aug-cc-pVTZ. Holding that orbital fixed keeps finite-basis error separate from the failure to cancel self-interaction. Work with a spin-up density and an empty spin-down block.
+One electron has no partner. $`E_H+E_{xc}=0`$ must hold at integer occupation. Compute the lowest eigenstate of the one-electron Hamiltonian in aug-cc-pVTZ. Holding that orbital fixed keeps finite-basis error separate from the failure to cancel self-interaction. Work with a spin-up density and an empty spin-down block.
 
-For fractional occupation $q$ let $D_\alpha=qcc^T$. Then $E_H(q)=q^2 E_H(1)$. The exact zero-to-one ensemble in the given potential has energy $q E(1)$. Compare both the residual relative to the one-electron reference and the bowing relative to each approximation's own endpoints.
+For fractional occupation $q$ let $`D_\alpha=qcc^T`$. Then $`E_H(q)=q^2 E_H(1)`$. The exact zero-to-one ensemble in the given potential has energy $q E(1)$. Compare both the residual relative to the one-electron reference and the bowing relative to each approximation's own endpoints.
 
 ```python
 H = gto.M(atom='H 0 0 0',basis='aug-cc-pvtz',spin=1,verbose=0)
@@ -278,7 +278,7 @@ The HF label here denotes exact exchange for this single occupied spin orbital. 
 
 ## 6 · H₂⁺ — convert fractional charge into a bond problem
 
-For the one-electron molecular ion, diagonalization of $h$ gives bonding $g$ and antibonding $u$ orbitals. Build $L=(g+u)/\sqrt2$, a state localized on one side at long distance. The sign selects a side in this symmetric system. The exact one-body penalty for localization is $(\epsilon_u-\epsilon_g)/2$. Nuclear repulsion cancels at fixed distance.
+For the one-electron molecular ion, diagonalization of $h$ gives bonding $g$ and antibonding $u$ orbitals. Build $`L=(g+u)/\sqrt2`$, a state localized on one side at long distance. The sign selects a side in this symmetric system. The exact one-body penalty for localization is $`(\epsilon_u-\epsilon_g)/2`$. Nuclear repulsion cancels at fixed distance.
 
 Compare the energy of $L$ with $g$ using the same orbitals for all methods. A positive excess penalty favors spreading the electron too strongly. We retain the exact orbital splitting at each finite separation instead of assuming perfect degeneracy. The localized trial state is meaningful as a fragment model only at large separation.
 
@@ -376,17 +376,17 @@ Neutral beta gap 0.89476 eV   difference 13.11832 eV
 
 ## 8 · How to diagnose a disagreement
 
-**Worked exercise.** Your water electron count is stable to six decimals but the Thomas–Fermi estimate differs from the orbital result. Should you double the grid again? Compare $T_{\rm grid}$ with the AO trace first. Their agreement at a common density checks quadrature. The remaining difference from Thomas–Fermi is a model difference.
+**Worked exercise.** Your water electron count is stable to six decimals but the Thomas–Fermi estimate differs from the orbital result. Should you double the grid again? Compare $`T_{\rm grid}`$ with the AO trace first. Their agreement at a common density checks quadrature. The remaining difference from Thomas–Fermi is a model difference.
 
 **Independent investigation.** Repeat the fluorine calculation with aug-cc-pVTZ and then vary only grid level. Record $I$ and $A$ separately, the spin populations, orbital ordering and energy convergence. An anion can be sensitive to diffuse functions and an apparently converged finite-basis calculation does not establish binding in the complete basis. Neither an optical excitation nor a vibrational correction is included in these gaps.
 
-The next chapter opens the pointwise PBE evaluator and builds the actual AO potential. Keep the distinction between $e$, $\epsilon=e/n$ and the functional derivative close at hand.
+The next chapter opens the pointwise PBE evaluator and builds the actual AO potential. Keep the distinction between $e$, $`\epsilon=e/n`$ and the functional derivative close at hand.
 
 ## 9 · Worked investigation — derive a scaling constraint
 
-For $\gamma>0$ define $n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)$. Compressing all coordinates by the same factor preserves particle number. Substitute $\mathbf u=\gamma\mathbf r$ in the integrals. The volume element contributes $\gamma^{-3}$ and the density gradient contributes $\gamma^4$. Thus $T_{\rm TF}$ and $T_W$ scale as $\gamma^2$, while Dirac exchange scales as $\gamma$. The reduced gradient $s=|\nabla n|/(2k_F n)$ is invariant at corresponding points because $k_F$ scales linearly.
+For $`\gamma>0`$ define $`n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r)`$. Compressing all coordinates by the same factor preserves particle number. Substitute $`\mathbf u=\gamma\mathbf r`$ in the integrals. The volume element contributes $`\gamma^{-3}`$ and the density gradient contributes $`\gamma^4`$. Thus $`T_{\rm TF}`$ and $`T_W`$ scale as $`\gamma^2`$, while Dirac exchange scales as $`\gamma`$. The reduced gradient $`s=|\nabla n|/(2k_F n)`$ is invariant at corresponding points because $`k_F`$ scales linearly.
 
-Use the **original** grid points as the transformed coordinates and divide the volume weights by $\gamma^3$. This tests the change of variables algebraically at the same quadrature accuracy. Keep the original tail mask so the retained domain also scales.
+Use the **original** grid points as the transformed coordinates and divide the volume weights by $`\gamma^3`$. This tests the change of variables algebraically at the same quadrature accuracy. Keep the original tail mask so the retained domain also scales.
 
 ```python
 grad2 = dx**2+dy**2+dz**2

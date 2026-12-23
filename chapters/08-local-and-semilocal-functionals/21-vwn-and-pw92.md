@@ -45,9 +45,9 @@ PySCF 2.15.0 Libxc 7.1.2 NumPy 2.5.5
 
 ## 1 · Trade two densities for a length and a polarization
 
-Let $n=n_\alpha+n_\beta$ and $\zeta=(n_\alpha-n_\beta)/n$. Solve $(4\pi/3) r_s^3 n=1$ for the electron-gas radius $r_s$. The inverse map is $n_{\alpha,\beta}=n(1\pm\zeta)/2$. The uniform gas has no distinguished spin direction, so $\epsilon_c(r_s,\zeta)=\epsilon_c(r_s,-\zeta)$.
+Let $`n=n_\alpha+n_\beta`$ and $`\zeta=(n_\alpha-n_\beta)/n`$. Solve $`(4\pi/3) r_s^3 n=1`$ for the electron-gas radius $`r_s`$. The inverse map is $`n_{\alpha,\beta}=n(1\pm\zeta)/2`$. The uniform gas has no distinguished spin direction, so $`\epsilon_c(r_s,\zeta)=\epsilon_c(r_s,-\zeta)`$.
 
-A fit needs the unpolarized energy $e_0$, the fully polarized value $e_1$ and information about the cost of weak polarization. Define the stiffness $\alpha_c=\partial_\zeta^2\epsilon_c|_0$ at fixed density. For the exchange-inspired interpolation factor,
+A fit needs the unpolarized energy $`e_0`$, the fully polarized value $`e_1`$ and information about the cost of weak polarization. Define the stiffness $`\alpha_c=\partial_\zeta^2\epsilon_c|_0`$ at fixed density. For the exchange-inspired interpolation factor,
 
 ```math
 F(z)=\frac{(1+z)^{4/3}+(1-z)^{4/3}-2}{2^{4/3}-2},\qquad
@@ -61,11 +61,11 @@ Binomial expansion cancels the linear terms and gives $F(z)=Dz^2/2+O(z^4)$. Both
 (1-\zeta^4)\frac{\alpha_c}{D}+\zeta^4(e_1-e_0)\right].
 ```
 
-At zero polarization only $e_0$ remains. At either endpoint $F=1$ and the stiffness term disappears. The leading departure at small $\zeta$ is $\alpha_c\zeta^2/2$. Interpolating directly with $F(e_1-e_0)$ would impose a curvature determined entirely by the endpoints.
+At zero polarization only $`e_0`$ remains. At either endpoint $F=1$ and the stiffness term disappears. The leading departure at small $`\zeta`$ is $`\alpha_c\zeta^2/2`$. Interpolating directly with $`F(e_1-e_0)`$ would impose a curvature determined entirely by the endpoints.
 
 ## 2 · Read the radial fits as three curves each
 
-Set $x=\sqrt{r_s}$. VWN uses a quadratic $X(x)=x^2+bx+c$. Completing the square yields $4X=(2x+b)^2+Q^2$ with $Q=\sqrt{4c-b^2}$. Define $\theta=2\arctan[Q/(2x+b)]/Q$. Differentiation gives $d\theta/dx=-1/X$. This explains why logarithms and an arctangent appear together in the integrated rational form.
+Set $`x=\sqrt{r_s}`$. VWN uses a quadratic $X(x)=x^2+bx+c$. Completing the square yields $4X=(2x+b)^2+Q^2$ with $`Q=\sqrt{4c-b^2}`$. Define $`\theta=2\arctan[Q/(2x+b)]/Q`$. Differentiation gives $`d\theta/dx=-1/X`$. This explains why logarithms and an arctangent appear together in the integrated rational form.
 
 ```math
 G_{\rm VWN}=A\left[
@@ -83,7 +83,7 @@ PW92 instead uses a polynomial $P(x)=b x+c x^2+d x^3+e x^4$,
 G_{\rm PW}=-2A(1+a r_s)\ln\left(1+\frac{1}{2A P(x)}\right).
 ```
 
-As $r_s$ tends to zero, $P$ behaves as $b\sqrt{r_s}$, producing a leading $A\ln r_s$ term. At large $r_s$ the logarithm is small and $G$ decays as $-a/(e r_s)$. The third PW fit represents **minus** the stiffness. The implementation converts both families to a common convention. PW92 uses the rounded denominator 1.709921 from Libxc. PW_MOD retains extra digits here and changes the three leading constants.
+As $`r_s`$ tends to zero, $P$ behaves as $`b\sqrt{r_s}`$, producing a leading $`A\ln r_s`$ term. At large $`r_s`$ the logarithm is small and $G$ decays as $`-a/(e r_s)`$. The third PW fit represents **minus** the stiffness. The implementation converts both families to a common convention. PW92 uses the rounded denominator 1.709921 from Libxc. PW_MOD retains extra digits here and changes the three leading constants.
 
 ```python
 def local_correlation(n, z, model):
@@ -138,7 +138,7 @@ PW_MOD LDA_C_PW_MOD energies at rs=2 [-0.0447595 -0.0447595 -0.0407396 -0.023909
 
 ## 3 · Derive the spin potentials and check them independently
 
-For $f_c=n\epsilon_c$, the two partial derivatives with respect to the original spin densities are coupled. At fixed opposite spin, $dr_s/dn_\sigma=-r_s/(3n)$, $d\zeta/dn_\alpha=(1-\zeta)/n$ and $d\zeta/dn_\beta=-(1+\zeta)/n$. Therefore
+For $`f_c=n\epsilon_c`$, the two partial derivatives with respect to the original spin densities are coupled. At fixed opposite spin, $`dr_s/dn_\sigma=-r_s/(3n)`$, $`d\zeta/dn_\alpha=(1-\zeta)/n`$ and $`d\zeta/dn_\beta=-(1+\zeta)/n`$. Therefore
 
 ```math
 \begin{aligned}
@@ -147,9 +147,9 @@ v_\beta&=\epsilon_c-\frac{r_s}{3}\epsilon_{c,r_s}-(1+\zeta)\epsilon_{c,\zeta}.
 \end{aligned}
 ```
 
-The difference is $2\epsilon_{c,\zeta}$. A spin swap must exchange the potentials. A common density displacement probes the radial derivative as well.
+The difference is $`2\epsilon_{c,\zeta}`$. A spin swap must exchange the potentials. A common density displacement probes the radial derivative as well.
 
-To avoid maintaining six long derivative expressions use a complex step on the radial and spin variables separately. For a real analytic function $g$, Taylor expansion gives $\mathrm{Im}\,g(x+ih)/h=g'(x)+O(h^2)$. There is no subtraction of nearly equal real values. The perturbation must propagate through every operation. Clipping or taking absolute values of a perturbed argument would invalidate the method. Here $n\epsilon_{c,n}$ equals $-r_s\epsilon_{c,r_s}/3$ at fixed spin polarization. Use interior spin points for the derivative comparison.
+To avoid maintaining six long derivative expressions use a complex step on the radial and spin variables separately. For a real analytic function $g$, Taylor expansion gives $`\mathrm{Im}\,g(x+ih)/h=g'(x)+O(h^2)`$. There is no subtraction of nearly equal real values. The perturbation must propagate through every operation. Clipping or taking absolute values of a perturbed argument would invalidate the method. Here $`n\epsilon_{c,n}`$ equals $`-r_s\epsilon_{c,r_s}/3`$ at fixed spin polarization. Use interior spin points for the derivative comparison.
 
 ```python
 def spin_parts(n,z,model):
@@ -180,7 +180,7 @@ PW_MOD max energy and potential errors 4.163336342344337e-17 1.6653345369377348e
 
 ## 4 · Obtain molecular spin densities
 
-Use the 1.20752 Å bond length of triplet oxygen. PySCF uses `spin` equal to $N_\alpha-N_\beta=2$. Sixteen electrons give nine alpha and seven beta occupations. In ROHF the spatial orbitals are shared, so all occupied columns contribute to alpha and only the doubly occupied ones to beta. For each spin, $P_\sigma=C_\sigma C_\sigma^T$ and $n_{\sigma g}=\sum_i |(X C_\sigma)_{gi}|^2$.
+Use the 1.20752 Å bond length of triplet oxygen. PySCF uses `spin` equal to $`N_\alpha-N_\beta=2`$. Sixteen electrons give nine alpha and seven beta occupations. In ROHF the spatial orbitals are shared, so all occupied columns contribute to alpha and only the doubly occupied ones to beta. For each spin, $`P_\sigma=C_\sigma C_\sigma^T`$ and $`n_{\sigma g}=\sum_i |(X C_\sigma)_{gi}|^2`$.
 
 An AO overlap trace tests the occupations. The molecular quadrature tests the sampling independently. Remove only negligible tails from the hand evaluation. Denote the remaining polarization by `pol`.
 
@@ -213,7 +213,7 @@ counts on grid 9.000000015098657 7.000000182840241
 
 ## 5 · Project both potentials and measure the polarization cost
 
-A density change in one spin channel has a matrix derivative $V_\sigma=X^T\mathrm{diag}(w v_\sigma)X$. There is no factor of two. The two density matrices vary independently. For each model evaluate $E_c[n,\zeta]-E_c[n,0]$ using the same total density. The zero-polarization comparison is a diagnostic field and has no claim to be a self-consistent molecular singlet.
+A density change in one spin channel has a matrix derivative $`V_\sigma=X^T\mathrm{diag}(w v_\sigma)X`$. There is no factor of two. The two density matrices vary independently. For each model evaluate $`E_c[n,\zeta]-E_c[n,0]`$ using the same total density. The zero-polarization comparison is a diagnostic field and has no claim to be a self-consistent molecular singlet.
 
 ```python
 for model,code in models.items():
@@ -236,7 +236,7 @@ PW_MOD Ec -1.1052260242 Eh  spin cost 7.989761 mEh matrix error 6.64746035994312
 
 ## 6 · A fixed-charge magnetic variation
 
-Vary the polarization field as $\zeta_g(t)=(1+t)\zeta_g$. This changes spin populations at constant total density. Differentiating gives $\dot n_\alpha=n\zeta/2=-\dot n_\beta$. A central difference must therefore reproduce $\sum_g w_g n_g\zeta_g(v_{\alpha g}-v_{\beta g})/2$. Restrict the test to points comfortably inside the interpolation domain.
+Vary the polarization field as $`\zeta_g(t)=(1+t)\zeta_g`$. This changes spin populations at constant total density. Differentiating gives $`\dot n_\alpha=n\zeta/2=-\dot n_\beta`$. A central difference must therefore reproduce $`\sum_g w_g n_g\zeta_g(v_{\alpha g}-v_{\beta g})/2`$. Restrict the test to points comfortably inside the interpolation domain.
 
 ```python
 use = abs(pol)<.98
@@ -258,11 +258,11 @@ magnetic slope and central difference 0.01607019909906975 0.0160701991014367
 
 The saved O₂ calculation gives correlation energies of roughly $-1.11037$ hartree for VWN and $-1.10523$ hartree for PW92. Their difference is about 5.14 millihartree. The PW92 spin cost is about 7.99 millihartree, while changing only the PW92 constant convention changes the energy by about 0.004 millihartree.
 
-The polarization slope near the physical field is approximately 16.07 millihartree. Why is it almost twice the cost? For a quadratic approximation $\Delta E(\lambda)=A\lambda^2$ with $\zeta\mapsto\lambda\zeta$, the difference between zero and unit polarization scale is $A$ while the slope at one is $2A$. Higher-order terms and the small mask difference in the slope test limit this estimate. A total energy splitting between two electronic states would additionally involve exchange and orbital relaxation.
+The polarization slope near the physical field is approximately 16.07 millihartree. Why is it almost twice the cost? For a quadratic approximation $`\Delta E(\lambda)=A\lambda^2`$ with $`\zeta\mapsto\lambda\zeta`$, the difference between zero and unit polarization scale is $A$ while the slope at one is $2A$. Higher-order terms and the small mask difference in the slope test limit this estimate. A total energy splitting between two electronic states would additionally involve exchange and orbital relaxation.
 
 ## 7 · Explore the two fits
 
-Change $r_s$ independently of $\zeta$. The first panel shows the even energy curve for both fits. The second panel follows two spin derivatives for one selected fit. Inspect where they cross and how they transform under reversal. The controls avoid differentiating exactly at a vanishing spin density.
+Change $`r_s`$ independently of $`\zeta`$. The first panel shows the even energy curve for both fits. The second panel follows two spin derivatives for one selected fit. Inspect where they cross and how they transform under reversal. The controls avoid differentiating exactly at a vanishing spin density.
 
 ```python
 def correlation_view(radius,polarization,model):
@@ -298,7 +298,7 @@ display(widgets.interactive(correlation_view,
 
 **Why retain two PW versions?** A small systematic difference in the local term survives grid refinement. Check the unpolarized gas at one density before blaming the molecular grid. Chapter 23 uses the original rounded coefficients and chapter 24 uses the modified values. The examples compare against the exact component identifiers in each recipe.
 
-**Why does a local correlation potential depend on the other spin?** Changing one population changes $r_s$ and $\zeta$ simultaneously. The two derivatives are coupled even though the energy uses no neighboring grid points.
+**Why does a local correlation potential depend on the other spin?** Changing one population changes $`r_s`$ and $`\zeta`$ simultaneously. The two derivatives are coupled even though the energy uses no neighboring grid points.
 
 **Reading and source tour.** See [Vosko, Wilk and Nusair](https://doi.org/10.1139/p80-159), [Perdew and Wang](https://doi.org/10.1103/PhysRevB.45.13244) and [NIST oxygen](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1000). Compare the Libxc [VWN constants](https://gitlab.com/libxc/libxc/-/blob/7.1.2/maple/vwn.mpl), [VWN interpolation](https://gitlab.com/libxc/libxc/-/blob/7.1.2/maple/lda_exc/lda_c_vwn.mpl) and [PW expression](https://gitlab.com/libxc/libxc/-/blob/7.1.2/maple/lda_exc/lda_c_pw.mpl) with [PySCF's unrestricted integrator](https://pyscf.org/_modules/pyscf/dft/numint.html#nr_uks).
 

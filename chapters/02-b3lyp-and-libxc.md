@@ -74,7 +74,7 @@ B3LYP alias in this session ((0, 0, 0), ((402, 1),))
 Reference for 402 P. J. Stephens, F. J. Devlin, C. F. Chabalowski, and M. J. Frisch,  J. Phys. Chem. 98, 11623 (1994)
 ```
 
-**The three parameters.** Start with local exchange and local correlation. Replace a fraction $a_0=0.20$ of local exchange by exact exchange. Add $a_x=0.72$ of the Becke gradient correction and replace $a_c=0.81$ of local correlation by LYP.
+**The three parameters.** Start with local exchange and local correlation. Replace a fraction $`a_0=0.20`$ of local exchange by exact exchange. Add $`a_x=0.72`$ of the Becke gradient correction and replace $`a_c=0.81`$ of local correlation by LYP.
 
 ```math
 \begin{aligned}
@@ -118,15 +118,15 @@ The parser sees a single composite ID for `target`. Its explicit HF term in the 
 
 ## 2 · One point with no molecule
 
-Set $n=0.1$ and $\nabla n=(0.1,0.1,0.1)$. Then $\sigma=|\nabla n|^2=0.03$. The PySCF GGA wrapper accepts a $(4,N)$ array with one column per point. The C interface takes $n$ and $\sigma$ separately.
+Set $n=0.1$ and $`\nabla n=(0.1,0.1,0.1)`$. Then $`\sigma=|\nabla n|^2=0.03`$. The PySCF GGA wrapper accepts a $(4,N)$ array with one column per point. The C interface takes $n$ and $`\sigma`$ separately.
 
-Write $e(n,\sigma)=n\epsilon(n,\sigma)$ for the semilocal energy **per volume**. The following arrays refer to the grid part of the hybrid.
+Write $`e(n,\sigma)=n\epsilon(n,\sigma)`$ for the semilocal energy **per volume**. The following arrays refer to the grid part of the hybrid.
 
 | Python output | Meaning at a point |
 |---|---|
-| `exc` | $\epsilon$, energy per electron |
-| `vxc` | $(e_n,e_\sigma)$, first partial derivatives of $e$ |
-| `fxc` | $(e_{nn},e_{n\sigma},e_{\sigma\sigma})$, the independent elements of its Hessian |
+| `exc` | $`\epsilon`$, energy per electron |
+| `vxc` | $`(e_n,e_\sigma)`$, first partial derivatives of $e$ |
+| `fxc` | $`(e_{nn},e_{n\sigma},e_{\sigma\sigma})`$, the independent elements of its Hessian |
 | `kxc` | Third derivatives when requested and supported |
 
 `fxc` gives ingredients for a response calculation. The assembled response also requires the chain rule, integration and the separate nonlocal exchange contribution for a hybrid.
@@ -222,11 +222,11 @@ PySCF     [-0.33180433 -0.40048107 -0.04399258  0.2       ]
 
 ## 4 · Rebuild the four semilocal formulas in NumPy
 
-The expressions below are for **unpolarized** density $n>0$. They return energy per electron. For the general spin expressions see the [functional equations](https://www.molpro.com/manual/doku.php?id=density_functional_descriptions) and references returned by `xc.xc_reference`.
+The expressions below are for **unpolarized** density $`n>0`$. They return energy per electron. For the general spin expressions see the [functional equations](https://www.molpro.com/manual/doku.php?id=density_functional_descriptions) and references returned by `xc.xc_reference`.
 
 ### Slater exchange and Becke 1988 exchange
 
-For each spin, $n_s=n/2$ and $|\nabla n_s|=\sqrt{\sigma}/2$. Becke's reduced gradient is therefore $x=2^{1/3}\sqrt{\sigma}/n^{4/3}$. With $\beta=0.0042$,
+For each spin, $`n_s=n/2`$ and $`|\nabla n_s|=\sqrt{\sigma}/2`$. Becke's reduced gradient is therefore $`x=2^{1/3}\sqrt{\sigma}/n^{4/3}`$. With $`\beta=0.0042`$,
 
 ```math
 \epsilon_x^{\rm LDA}=-\frac34(3n/\pi)^{1/3},\qquad
@@ -250,7 +250,7 @@ check(b88(.1, 0), slater(.1, 0))
 
 ### Vosko–Wilk–Nusair correlation
 
-Let $r_s=(3/(4\pi n))^{1/3}$, $x=\sqrt{r_s}$, $X(x)=x^2+bx+c$, $Q=\sqrt{4c-b^2}$ and $T=\arctan[Q/(2x+b)]$. For the unpolarized branch,
+Let $`r_s=(3/(4\pi n))^{1/3}`$, $`x=\sqrt{r_s}`$, $X(x)=x^2+bx+c$, $`Q=\sqrt{4c-b^2}`$ and $`T=\arctan[Q/(2x+b)]`$. For the unpolarized branch,
 
 ```math
 \epsilon_c=A\left[\ln\frac{x^2}{X(x)}+\frac{2b}{Q}T
@@ -275,7 +275,7 @@ def vwn(n, sigma, variant=8):
 
 ### Lee–Yang–Parr correlation
 
-Substitute $n_\alpha=n_\beta=n/2$ and $\sigma_{\alpha\alpha}=\sigma_{\alpha\beta}=\sigma_{\beta\beta}=\sigma/4$ into the gradient form of LYP. Define
+Substitute $`n_\alpha=n_\beta=n/2`$ and $`\sigma_{\alpha\alpha}=\sigma_{\alpha\beta}=\sigma_{\beta\beta}=\sigma/4`$ into the gradient form of LYP. Define
 
 ```math
 t=n^{-1/3},\quad Z=1+dt,\quad \omega=\frac{\exp(-ct)n^{-11/3}}{Z},\quad
@@ -287,7 +287,7 @@ t=n^{-1/3},\quad Z=1+dt,\quad \omega=\frac{\exp(-ct)n^{-11/3}}{Z},\quad
 \left[C_F n^{14/3}-\frac{3+7\delta}{72}n^2\sigma\right].
 ```
 
-At fixed $n$ the energy is linear in $\sigma$ in this unpolarized representation. Predict the value of $e_{\sigma\sigma}$ before running the cell.
+At fixed $n$ the energy is linear in $`\sigma`$ in this unpolarized representation. Predict the value of $`e_{\sigma\sigma}`$ before running the cell.
 
 ```python
 def lyp(n, sigma):
@@ -329,14 +329,14 @@ ID 402   maximum |Δε| = 2.220e-16
 
 ## 5 · Test the derivatives independently
 
-What happens if you differentiate `exc` alone? The product rule gives $e_n=\epsilon+n\epsilon_n$ and $e_\sigma=n\epsilon_\sigma$. We differentiate $e=n\epsilon$ from our own NumPy formulas and compare with `vxc` and `fxc`. With $\mathbf u=(n,\sigma)$ and unit vectors $\mathbf e_i$,
+What happens if you differentiate `exc` alone? The product rule gives $`e_n=\epsilon+n\epsilon_n`$ and $`e_\sigma=n\epsilon_\sigma`$. We differentiate $`e=n\epsilon`$ from our own NumPy formulas and compare with `vxc` and `fxc`. With $`\mathbf u=(n,\sigma)`$ and unit vectors $`\mathbf e_i`$,
 
 ```math
 e_i'\simeq\frac{e(\mathbf u+h\mathbf e_i)-e(\mathbf u-h\mathbf e_i)}{2h},\qquad
 e_{ii}''\simeq\frac{e(\mathbf u+h\mathbf e_i)-2e(\mathbf u)+e(\mathbf u-h\mathbf e_i)}{h^2}.
 ```
 
-The mixed derivative uses all four sign combinations. A finite step introduces both rounding and truncation errors. This test uses a point away from $n=0$ and $\sigma=0$.
+The mixed derivative uses all four sign combinations. A finite step introduces both rounding and truncation errors. This test uses a point away from $n=0$ and $`\sigma=0`$.
 
 ```python
 def e(n,s):
@@ -367,7 +367,7 @@ Second derivatives
 
 ## 6 · Build a reusable mixer from the Libxc components
 
-`eval_xc` returns fewer arrays for an LDA because it is independent of $\sigma$. Pad its gradient derivatives with zeros. For a weighted sum, energy and every derivative combine with the same weights. We return six rows in the order $\epsilon,e_n,e_\sigma,e_{nn},e_{n\sigma},e_{\sigma\sigma}$ when `deriv=2`.
+`eval_xc` returns fewer arrays for an LDA because it is independent of $`\sigma`$. Pad its gradient derivatives with zeros. For a weighted sum, energy and every derivative combine with the same weights. We return six rows in the order $`\epsilon,e_n,e_\sigma,e_{nn},e_{n\sigma},e_{\sigma\sigma}`$ when `deriv=2`.
 
 This cell evaluates each component individually. Compare the result with a single call to 402. This is how you can test a new mixture before running any molecular calculation.
 
@@ -412,7 +412,7 @@ Grid sum -0.33180432501650103
 
 ## 7 · From five occupied water orbitals to one density
 
-Water has ten electrons. Five doubly occupied spatial orbitals contribute to the density. We first obtain a converged reference so that every comparison uses the same orbitals. Let $A_{g\mu}=\chi_\mu(\mathbf r_g)$.
+Water has ten electrons. Five doubly occupied spatial orbitals contribute to the density. We first obtain a converged reference so that every comparison uses the same orbitals. Let $`A_{g\mu}=\chi_\mu(\mathbf r_g)`$.
 
 ```math
 \psi_{gi}=\sum_\mu A_{g\mu}C_{\mu i},\quad
@@ -471,7 +471,7 @@ B3LYP total energy -76.3849452739159 Eh
 
 ## 8 · Assemble the hybrid by hand
 
-First integrate each semilocal energy $E_j=\sum_g w_g n_g\epsilon_{j,g}$. For the spin-summed RKS density,
+First integrate each semilocal energy $`E_j=\sum_g w_g n_g\epsilon_{j,g}`$. For the spin-summed RKS density,
 
 ```math
 K_{\mu\nu}=\sum_{\lambda\eta}D_{\lambda\eta}(\mu\lambda|\nu\eta),
@@ -512,14 +512,14 @@ Grid XC -7.569915327315    Full XC -9.361483794925    Total -76.384945273916 Eh
 
 ### The matrix has a different exact-exchange factor
 
-For a density variation, $\delta\sigma=2\nabla n\cdot\nabla\delta n$. Inserting $\delta n=\chi_\mu\chi_\nu\,\delta D_{\mu\nu}$ for each ordered pair gives
+For a density variation, $`\delta\sigma=2\nabla n\cdot\nabla\delta n`$. Inserting $`\delta n=\chi_\mu\chi_\nu\,\delta D_{\mu\nu}`$ for each ordered pair gives
 
 ```math
 V^g_{\mu\nu}=\sum_g w_g\left[e_n\chi_\mu\chi_\nu+
 2e_\sigma\nabla n\cdot(\chi_\mu\nabla\chi_\nu+\chi_\nu\nabla\chi_\mu)\right]_g.
 ```
 
-Because $K$ itself is linear in $D$, differentiating $-\tfrac14\mathrm{Tr}(DK[D])$ gives $-\tfrac12 K$. The RKS matrix is $F=h+J+V^g-0.10K$. Compare the grid terms with `nr_rks` and the complete result with `get_fock`.
+Because $K$ itself is linear in $D$, differentiating $`-\tfrac14\mathrm{Tr}(DK[D])`$ gives $`-\tfrac12 K`$. The RKS matrix is $F=h+J+V^g-0.10K$. Compare the grid terms with `nr_rks` and the complete result with `get_fock`.
 
 ```python
 Vlocal = np.einsum('g,gm,gn->mn',w*vn,A,A)
@@ -544,7 +544,7 @@ Total energy difference = 0.000e+00 Eh
 
 Compare the composite ID, an explicit string and a custom Python callback built only from the four separate Libxc ingredients. The callback returns the grid quantities. `hyb=.20` asks PySCF to include the exact-exchange operator.
 
-Then change only the VWN ingredient. Separate the immediate change at fixed orbitals from the effect of reoptimizing them. At fixed density the expected shift is $0.19(E_c^{7}-E_c^{8})$.
+Then change only the VWN ingredient. Separate the immediate change at fixed orbitals from the effect of reoptimizing them. At fixed density the expected shift is $`0.19(E_c^{7}-E_c^{8})`$.
 
 ```python
 def b3_callback(xc_code,rho,spin=0,relativity=0,deriv=1,omega=None,verbose=None):
@@ -583,7 +583,7 @@ Additional orbital relaxation -0.0000001833 Eh
 
 ## 10 · Experiment with the amount of exact exchange
 
-Hold the B88 **gradient correction** and correlation fixed. Change $a_0$ from 0 to 0.28, so that the Slater coefficient becomes $0.28-a_0$. The result is standard B3LYP only at $a_0=0.20$. At the original density $D_*$ the energy is a straight line,
+Hold the B88 **gradient correction** and correlation fixed. Change $`a_0`$ from 0 to 0.28, so that the Slater coefficient becomes $`0.28-a_0`$. The result is standard B3LYP only at $`a_0=0.20`$. At the original density $`D_*`$ the energy is a straight line,
 
 ```math
 E(a;D_*)=E(0.20;D_*)+(a-0.20)(E_x^{\rm HF}[D_*]-E_x^{\rm LDA}[D_*]).
@@ -641,7 +641,7 @@ display(Image(data=buf.getvalue()))
 
 ## 11 · Spin-polarized Libxc in ten lines
 
-The PySCF flag `spin=1` in `xc.eval_xc` means two density channels. It is independent of the molecular `mol.spin`, which specifies $N_\alpha-N_\beta$ in a collinear calculation. For a spin GGA the input has shape $(2,4,N)$, ordered by spin, density/gradient row and point.
+The PySCF flag `spin=1` in `xc.eval_xc` means two density channels. It is independent of the molecular `mol.spin`, which specifies $`N_\alpha-N_\beta`$ in a collinear calculation. For a spin GGA the input has shape $(2,4,N)$, ordered by spin, density/gradient row and point.
 
 ```math
 \sigma_{\alpha\alpha}=\nabla n_\alpha\cdot\nabla n_\alpha,\qquad
@@ -673,7 +673,7 @@ Alpha fraction 0.7   exc -0.3383975345
   vsigma (1, 3) [-0.07627337  0.03195879 -0.16140839]   [aa, ab, bb]
 ```
 
-For the equal split, each spin gradient is half the total gradient. All three invariants therefore equal $\sigma/4$, so $e_\sigma=(e_{\sigma_{\alpha\alpha}}+e_{\sigma_{\alpha\beta}}+e_{\sigma_{\beta\beta}})/4$ along the unpolarized path. The custom RKS callback in section 9 deliberately rejects two-channel input.
+For the equal split, each spin gradient is half the total gradient. All three invariants therefore equal $`\sigma/4`$, so $`e_\sigma=(e_{\sigma_{\alpha\alpha}}+e_{\sigma_{\alpha\beta}}+e_{\sigma_{\beta\beta}})/4`$ along the unpolarized path. The custom RKS callback in section 9 deliberately rejects two-channel input.
 
 ## 12 · Where to read the code next
 
@@ -697,7 +697,7 @@ For the external library, start with the [Libxc API manual](https://libxc.gitlab
 
 ## 13 · Challenge — recover the exchange slope from relaxed energies
 
-At a stationary solution, the first-order energy change from a variation of the orbitals vanishes under the orthonormality constraints. Along a smooth branch of converged solutions, this leaves just the explicit parameter derivative. With $a_x$ and $a_c$ fixed,
+At a stationary solution, the first-order energy change from a variation of the orbitals vanishes under the orthonormality constraints. Along a smooth branch of converged solutions, this leaves just the explicit parameter derivative. With $`a_x`$ and $`a_c`$ fixed,
 
 ```math
 \frac{dE_\mathrm{SCF}}{da_0}\bigg|_{0.20}

@@ -45,18 +45,18 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · A derivative is a local measurement
 
-Take a scalar function $f(x,y,z)$. To measure its x slope, keep y and z fixed and divide the change by a small displacement. The limit gives $\partial_x f$. Collect all three slopes into the gradient. The leading change along a vector $u$ follows by adding the three coordinate changes.
+Take a scalar function $f(x,y,z)$. To measure its x slope, keep y and z fixed and divide the change by a small displacement. The limit gives $`\partial_x f`$. Collect all three slopes into the gradient. The leading change along a vector $u$ follows by adding the three coordinate changes.
 
 ```math
 f(\mathbf r+h u)-f(\mathbf r)=h\sum_k u_k\partial_k f+O(h^2),
 \qquad D_u f=u\cdot\nabla f.
 ```
 
-For a unit vector the dot product is largest when $u$ points along the gradient. If the gradient vanishes, inspect curvature. The Laplacian $\nabla^2 f=\partial_{xx}f+\partial_{yy}f+\partial_{zz}f$ sums three curvatures. On a bond axis there can be nonzero transverse curvature even where both transverse slopes vanish.
+For a unit vector the dot product is largest when $u$ points along the gradient. If the gradient vanishes, inspect curvature. The Laplacian $`\nabla^2 f=\partial_{xx}f+\partial_{yy}f+\partial_{zz}f`$ sums three curvatures. On a bond axis there can be nonzero transverse curvature even where both transverse slopes vanish.
 
 ## 2 · Convert a spatial integral into a radial integral
 
-Let $r$ be distance from the nucleus, $\theta$ the angle from the positive z axis and $\phi$ the azimuth. A small spherical box has edge lengths $dr$, $r\,d\theta$ and $r\sin\theta\,d\phi$. Their product gives the local volume. Integrating over direction gives $\int_0^\pi\sin\theta\,d\theta=2$ and $\int_0^{2\pi}d\phi=2\pi$.
+Let $r$ be distance from the nucleus, $`\theta`$ the angle from the positive z axis and $`\phi`$ the azimuth. A small spherical box has edge lengths $dr$, $`r\,d\theta`$ and $`r\sin\theta\,d\phi`$. Their product gives the local volume. Integrating over direction gives $`\int_0^\pi\sin\theta\,d\theta=2`$ and $`\int_0^{2\pi}d\phi=2\pi`$.
 
 ```math
 d^3r=r^2\sin\theta\,dr\,d\theta\,d\phi,\qquad
@@ -65,7 +65,7 @@ d^3r=r^2\sin\theta\,dr\,d\theta\,d\phi,\qquad
 
 The reduced expression applies directly to a spherically symmetric function. A molecular density usually depends on direction too. We will use a full atom-centred integration grid for H₂.
 
-Take $\psi(r)=A e^{-\zeta r}$ with positive inverse length $\zeta$. Squaring doubles the exponent. To normalize it, define $I_n(a)=\int_0^\infty r^n e^{-ar}dr$. Integration by parts gives $I_0=1/a$ and $I_n=n I_{n-1}/a$ for positive integer $n$, since the boundary term vanishes. Hence $I_2=2/a^3$.
+Take $`\psi(r)=A e^{-\zeta r}`$ with positive inverse length $`\zeta`$. Squaring doubles the exponent. To normalize it, define $`I_n(a)=\int_0^\infty r^n e^{-ar}dr`$. Integration by parts gives $`I_0=1/a`$ and $`I_n=n I_{n-1}/a`$ for positive integer $n$, since the boundary term vanishes. Hence $`I_2=2/a^3`$.
 
 ```math
 1=4\pi A^2\frac{2}{(2\zeta)^3},\quad
@@ -73,7 +73,7 @@ A=\sqrt{\zeta^3/\pi},\quad
 P(r)=4\pi r^2|\psi(r)|^2=4\zeta^3r^2e^{-2\zeta r}.
 ```
 
-$P(r)dr$ is the probability of a thin shell. It has one power of inverse length in $P$, versus three in $\rho$. Differentiating gives $P'(r)=8\zeta^3r(1-\zeta r)e^{-2\zeta r}$. The positive maximum is at $1/\zeta$, while the mean is $4\zeta^3 I_3(2\zeta)=3/(2\zeta)$. Hydrogen's exact nonrelativistic 1s orbital for a fixed proton has $\zeta=1$ in atomic units. Other slider settings describe scaled trial functions.
+$P(r)dr$ is the probability of a thin shell. It has one power of inverse length in $P$, versus three in $`\rho`$. Differentiating gives $`P'(r)=8\zeta^3r(1-\zeta r)e^{-2\zeta r}`$. The positive maximum is at $`1/\zeta`$, while the mean is $`4\zeta^3 I_3(2\zeta)=3/(2\zeta)`$. Hydrogen's exact nonrelativistic 1s orbital for a fixed proton has $`\zeta=1`$ in atomic units. Other slider settings describe scaled trial functions.
 
 ```python
 def radial(r,zeta):
@@ -94,7 +94,7 @@ maximum shell probability per unit radius at 1.0 bohr
 
 ## 3 · Derive a quadrature rule from three samples
 
-Approximate the integrand over two equal intervals by a parabola. About the centre let $p(t)=a+bt+ct^2$. At $-h,0,h$ we know $p_-,p_0,p_+$. Adding the outer two values eliminates $b$ and gives $c=(p_-+p_+-2p_0)/(2h^2)$. The odd term integrates to zero.
+Approximate the integrand over two equal intervals by a parabola. About the centre let $p(t)=a+bt+ct^2$. At $-h,0,h$ we know $`p_-,p_0,p_+`$. Adding the outer two values eliminates $b$ and gives $`c=(p_-+p_+-2p_0)/(2h^2)`$. The odd term integrates to zero.
 
 ```math
 \int_{-h}^h p(t)\,dt=2ha+\frac{2h^3}{3}c
@@ -124,7 +124,7 @@ integral, mean radius 1.00000000266624 1.4999999986672279
 
 ### Separate the tail error from the panel error
 
-No finite grid reaches infinity. Integrate by parts twice from the last point $R$ to infinity. With $x=2\zeta R$ the missing probability is $e^{-x}(1+x+x^2/2)$. This exact tail lets us compare a numerical integral with the correct finite-domain value. A smaller step cannot restore a missing tail.
+No finite grid reaches infinity. Integrate by parts twice from the last point $R$ to infinity. With $`x=2\zeta R`$ the missing probability is $e^{-x}(1+x+x^2/2)$. This exact tail lets us compare a numerical integral with the correct finite-domain value. A smaller step cannot restore a missing tail.
 
 ```python
 def tail(R,zeta):
@@ -160,7 +160,7 @@ For a smooth function the leading composite Simpson error is proportional to $h^
 
 Build neutral H₂ at 1.4 bohr with a cc-pVDZ restricted Hartree–Fock calculation. Hold the nuclei and the resulting spin-summed density matrix fixed. We differentiate with respect to the position of an observation point. Nuclear motion in M09 will require a different derivative.
 
-For real basis functions and a symmetric $D$, let $f$ be the column of AO values at a point, $f_k=\partial_k f$ and $f_{kk}=\partial_k^2 f$. Expand the derivative of $f^T D f$. The two terms are equal by symmetry.
+For real basis functions and a symmetric $D$, let $f$ be the column of AO values at a point, $`f_k=\partial_k f`$ and $`f_{kk}=\partial_k^2 f`$. Expand the derivative of $f^T D f$. The two terms are equal by symmetry.
 
 ```math
 \begin{aligned}
@@ -171,7 +171,7 @@ For real basis functions and a symmetric $D$, let $f$ be the column of AO values
 \end{aligned}
 ```
 
-The last term survives even when the orbital Laplacians are small. In the usual positive kinetic energy density convention $\tau=\tfrac12\sum_k f_k^T D f_k$, this term equals $4\tau$. The factor of two from the product rule is separate from the occupation already stored in $D$.
+The last term survives even when the orbital Laplacians are small. In the usual positive kinetic energy density convention $`\tau=\tfrac12\sum_k f_k^T D f_k`$, this term equals $`4\tau`$. The factor of two from the product rule is separate from the occupation already stored in $D$.
 
 ```python
 from pyscf import dft
@@ -220,7 +220,7 @@ columns are ρ, ∂x, ∂y, ∂z, Laplacian, τ
 
 ## 5 · Test the derivatives without derivative integrals
 
-Rebuild only the AO **values** at displaced points and form the orbital density directly. Taylor expansions at opposite displacements give $(f_+-f_-)/(2h)$ for the first derivative and $(f_+-2f_0+f_-)/h^2$ for the second. Both have a leading $h^2$ truncation error. The second difference amplifies noise more strongly.
+Rebuild only the AO **values** at displaced points and form the orbital density directly. Taylor expansions at opposite displacements give $`(f_+-f_-)/(2h)`$ for the first derivative and $`(f_+-2f_0+f_-)/h^2`$ for the second. Both have a leading $h^2$ truncation error. The second difference amplifies noise more strongly.
 
 ```python
 def density_at(coords):
@@ -314,9 +314,9 @@ display(widgets.interactive(calculus_view,
 
 ## 7 · Worked checks and sources
 
-**Double the exponent.** The peak radius halves and the density at zero increases eightfold. The factor $\zeta^3$ compensates for the shrinking volume. Compare with uniform coordinate scaling in P05.
+**Double the exponent.** The peak radius halves and the density at zero increases eightfold. The factor $`\zeta^3`$ compensates for the shrinking volume. Compare with uniform coordinate scaling in P05.
 
-**Why avoid a finite difference exactly at the proton in the analytic atom?** The function $e^{-\zeta|x|}$ has unequal one-sided slopes at zero. Symmetric differences return zero there even though a Cartesian derivative does not exist. The finite Gaussian expansion used for H₂ is smooth at a nucleus. It cannot reproduce that cusp exactly.
+**Why avoid a finite difference exactly at the proton in the analytic atom?** The function $`e^{-\zeta|x|}`$ has unequal one-sided slopes at zero. Symmetric differences return zero there even though a Cartesian derivative does not exist. The finite Gaussian expansion used for H₂ is smooth at a nucleus. It cannot reproduce that cusp exactly.
 
 Review the volume element in [OpenStax, Calculus III](https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates), the hydrogen radial distribution in [MIT 5.111 lecture 6](https://ocw.mit.edu/courses/5-111-principles-of-chemical-science-fall-2008/8a0da0346f1d611fbbd5c31a54865c2d_lecnotes06.pdf) and [Becke's multicentre integration paper](https://doi.org/10.1063/1.454033). Open [PySCF numerical integration](https://pyscf.org/_modules/pyscf/dft/numint.html) and locate the second-derivative channels in `eval_ao` and the MGGA branch of `eval_rho`. Chapter 04 uses the kinetic density built from those same first derivatives.
 

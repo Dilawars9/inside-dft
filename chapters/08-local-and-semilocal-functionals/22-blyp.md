@@ -62,21 +62,21 @@ B3LYP hybrid parameters (0, 0, 0) components [(402, 1)]
 
 ## 2 · Reduce B88 to two scalar inputs
 
-Let $n$ be total electron density, $\sigma=\nabla n\cdot\nabla n$ and $y=\sigma n^{-8/3}$. The B88 correction to exchange per volume uses a separate dimensionless gradient $x_s=|\nabla n_s|/n_s^{4/3}$ for each spin. In the conventional notation $\beta=0.0042$,
+Let $n$ be total electron density, $`\sigma=\nabla n\cdot\nabla n`$ and $`y=\sigma n^{-8/3}`$. The B88 correction to exchange per volume uses a separate dimensionless gradient $`x_s=|\nabla n_s|/n_s^{4/3}`$ for each spin. In the conventional notation $`\beta=0.0042`$,
 
 ```math
 \Delta f_x=-\beta\sum_{s=\alpha,\beta} n_s^{4/3}
 \frac{x_s^2}{1+6\beta x_s\operatorname{asinh}(x_s)} .
 ```
 
-In a closed shell $n_s=n/2$ and $\nabla n_s=\nabla n/2$, so $x_s^2=2^{2/3}y$. The two equal contributions divided by $n$ yield
+In a closed shell $`n_s=n/2`$ and $`\nabla n_s=\nabla n/2`$, so $`x_s^2=2^{2/3}y`$. The two equal contributions divided by $n$ yield
 
 ```math
 \epsilon_x^{\rm B88}=-\frac34(3n/\pi)^{1/3}
 -\beta(n/2)^{1/3}\frac{x^2}{1+6\beta x\operatorname{asinh}(x)}.
 ```
 
-For small $x$, $x\operatorname{asinh}x=x^2+O(x^4)$, making the leading correction proportional to the squared gradient. In an exponential tail, $\operatorname{asinh}x\sim\ln(2x)$ softens the growth of the numerator. This concerns the energy density. A claim about the functional derivative would need an additional variation.
+For small $x$, $`x\operatorname{asinh}x=x^2+O(x^4)`$, making the leading correction proportional to the squared gradient. In an exponential tail, $`\operatorname{asinh}x\sim\ln(2x)`$ softens the growth of the numerator. This concerns the energy density. A claim about the functional derivative would need an additional variation.
 
 ## 3 · Collect the terms of LYP
 
@@ -87,7 +87,7 @@ L=1+dr,\quad \delta=r(c+d/L),\quad
 C_F=\frac3{10}(3\pi^2)^{2/3}.
 ```
 
-The exponential weight has $-r\,d\ln[\exp(-cr)/L]/dr=\delta$. In the spin expression, set $\zeta=0$ and both squared spin gradients to $2^{2/3}y$. The local contribution is $-1/L$ inside the prefactor $a$. The kinetic-like term inside the exponential weight is $-C_F$. The four remaining gradient coefficients, in the order of the gradient terms in the Libxc expression, combine as
+The exponential weight has $`-r\,d\ln[\exp(-cr)/L]/dr=\delta`$. In the spin expression, set $`\zeta=0`$ and both squared spin gradients to $2^{2/3}y$. The local contribution is $-1/L$ inside the prefactor $a$. The kinetic-like term inside the exponential weight is $`-C_F`$. The four remaining gradient coefficients, in the order of the gradient terms in the Libxc expression, combine as
 
 ```math
 \frac{1+7\delta}{72}
@@ -104,7 +104,7 @@ In the last term the equal-spin products and the cross-density products combine 
 b e^{-cr}\left(-C_F+\frac{3+7\delta}{72}y\right)\right].
 ```
 
-The constants are $a=0.04918$, $b=0.132$, $c=0.2533$ and $d=0.349$. At fixed density LYP is affine in $\sigma$. Its second partial with respect to $\sigma$ vanishes. Other second derivatives need not vanish.
+The constants are $a=0.04918$, $b=0.132$, $c=0.2533$ and $d=0.349$. At fixed density LYP is affine in $`\sigma`$. Its second partial with respect to $`\sigma`$ vanishes. Other second derivatives need not vanish.
 
 ```python
 def blyp_parts(n, sigma):
@@ -140,14 +140,14 @@ second differences for B88 and LYP [0.0000255 0.0000762 0.0001768] [-0.  0.  0.]
 
 ## 4 · Differentiate the volume energy
 
-Libxc returns $\epsilon=f/n$ but its `vrho` and `vsigma` differentiate $f$. For $\epsilon=\epsilon_x+\epsilon_c$ the required arrays are
+Libxc returns $`\epsilon=f/n`$ but its `vrho` and `vsigma` differentiate $f$. For $`\epsilon=\epsilon_x+\epsilon_c`$ the required arrays are
 
 ```math
 f_n=\epsilon+n\,\partial_n\epsilon,\qquad
 f_\sigma=n\,\partial_\sigma\epsilon .
 ```
 
-Differentiate the explicit NumPy formulas with a complex step. Taylor expansion leaves $\mathrm{Im}\,\epsilon(x+ih)/h=\epsilon'(x)+O(h^2)$. No perturbed values are sent to Libxc. The B88 combination $x\operatorname{asinh}x$ has a regular series in $x^2$ at zero. Verify the zero-gradient limit **and** a spread of finite gradients. A direct check of LYP alone follows from $\partial_\sigma y=n^{-8/3}$.
+Differentiate the explicit NumPy formulas with a complex step. Taylor expansion leaves $`\mathrm{Im}\,\epsilon(x+ih)/h=\epsilon'(x)+O(h^2)`$. No perturbed values are sent to Libxc. The B88 combination $`x\operatorname{asinh}x`$ has a regular series in $x^2$ at zero. Verify the zero-gradient limit **and** a spread of finite gradients. A direct check of LYP alone follows from $`\partial_\sigma y=n^{-8/3}`$.
 
 ```python
 def gga_partials(recipe,n,sigma):
@@ -187,7 +187,7 @@ GGA_C_LYP vsigma max scaled difference 1.6470697737732428e-15
 
 ## 5 · Install a restricted GGA callback
 
-The driver delivers rows $(n,n_x,n_y,n_z)$ in blocks. Form $\sigma$ by summing the last three squares at each point. Return the energy per electron and two **unweighted** partials. PySCF contracts these with the AO products and gradients. If we passed the weights too, quadrature would be applied twice.
+The driver delivers rows $`(n,n_x,n_y,n_z)`$ in blocks. Form $`\sigma`$ by summing the last three squares at each point. Return the energy per electron and two **unweighted** partials. PySCF contracts these with the AO products and gradients. If we passed the weights too, quadrature would be applied twice.
 
 Exclude densities below $10^{-14}$ to keep negative powers away from vacuum. This explicit convention has negligible effect here and must be reconsidered for diffuse systems. Reject unsupported spin and derivative orders. Response theory would need second derivatives.
 
@@ -288,7 +288,7 @@ distance and energy above sampled minimum / mEh
 
 At the reference geometry the B88 exchange term is about $-14.14822$ hartree and LYP correlation about $-0.54040$ hartree. Summing them with the one-electron, Hartree and nuclear terms gives about $-114.43429$ hartree. In the saved run the independently converged densities agree to better than $10^{-10}$ in the largest matrix entry.
 
-The lowest sampled total occurs at 1.24 Å. The neighboring energies at 1.20 and 1.28 Å are respectively 2.868 and 1.401 millihartree above it. A three-point estimate of the curvature is $(0.002868+0.001401)/(0.04)^2\approx2.67$ hartree per square ångström. The unequal heights also suggest the fitted minimum would lie a little beyond 1.24 Å. Before interpreting that displacement, refine both the scan spacing and the quadrature.
+The lowest sampled total occurs at 1.24 Å. The neighboring energies at 1.20 and 1.28 Å are respectively 2.868 and 1.401 millihartree above it. A three-point estimate of the curvature is $`(0.002868+0.001401)/(0.04)^2\approx2.67`$ hartree per square ångström. The unequal heights also suggest the fitted minimum would lie a little beyond 1.24 Å. Before interpreting that displacement, refine both the scan spacing and the quadrature.
 
 ## 7 · Explore a carbonyl stretch
 

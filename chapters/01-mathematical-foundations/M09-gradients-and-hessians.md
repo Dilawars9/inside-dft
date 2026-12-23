@@ -45,7 +45,7 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Choose a coordinate map
 
-Let $q=(r,\theta)$ denote a common O–H length in bohr and the full H–O–H angle in radians. Fix oxygen at the origin and place the bisector along x. With $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$ the two hydrogen vectors are
+Let $`q=(r,\theta)`$ denote a common O–H length in bohr and the full H–O–H angle in radians. Fix oxygen at the origin and place the bisector along x. With $`c=\cos(\theta/2)`$ and $`s=\sin(\theta/2)`$ the two hydrogen vectors are
 
 ```math
 R_\pm=(rc,\pm rs,0).
@@ -94,7 +94,7 @@ The cache holds scalar energies at exact coordinate tuples. Displacements are ne
 
 ## 2 · Build a quadratic model from first principles
 
-Along a line $q+\lambda d$ the first derivative is $g^T d$ and the second is $d^T H d$. Taylor expansion around $\lambda=0$ gives
+Along a line $`q+\lambda d`$ the first derivative is $g^T d$ and the second is $d^T H d$. Taylor expansion around $`\lambda=0`$ gives
 
 ```math
 E(q+d)=E(q)+g_r d_r+g_\theta d_\theta+
@@ -102,18 +102,18 @@ E(q+d)=E(q)+g_r d_r+g_\theta d_\theta+
 \frac12 H_{\theta\theta}d_\theta^2+O(\|d\|^3).
 ```
 
-Mixed partials agree for a smooth energy. The factor of one half disappears from the mixed term because both $r\theta$ and $\theta r$ occur in the matrix product. The negative Cartesian gradient is the force. The negative angular derivative is a generalized force, measured here in hartree per radian.
+Mixed partials agree for a smooth energy. The factor of one half disappears from the mixed term because both $`r\theta`$ and $`\theta r`$ occur in the matrix product. The negative Cartesian gradient is the force. The negative angular derivative is a generalized force, measured here in hartree per radian.
 
 ### Construct central differences
 
-Let $u=h_i e_i$ and $v=h_j e_j$ with one step for each coordinate unit vector. Subtract opposite displacements to remove even powers. Add them to remove odd powers. The centre energy must be subtracted twice for the curvature.
+Let $`u=h_i e_i`$ and $`v=h_j e_j`$ with one step for each coordinate unit vector. Subtract opposite displacements to remove even powers. Add them to remove odd powers. The centre energy must be subtracted twice for the curvature.
 
 ```math
 g_i\simeq\frac{E(q+u)-E(q-u)}{2h_i},\qquad
 H_{ii}\simeq\frac{E(q+u)-2E(q)+E(q-u)}{h_i^2}.
 ```
 
-For the mixed derivative use the four corners of a small rectangle. Weight each energy by the product of its two displacement signs. Constants, slopes and pure quadratic terms cancel. Each mixed term contributes $+h_i h_j H_{ij}$ after weighting.
+For the mixed derivative use the four corners of a small rectangle. Weight each energy by the product of its two displacement signs. Constants, slopes and pure quadratic terms cancel. Each mixed term contributes $`+h_i h_j H_{ij}`$ after weighting.
 
 ```math
 H_{ij}\simeq\frac{E(q+u+v)-E(q+u-v)-E(q-u+v)+E(q-u-v)}{4h_i h_j}.
@@ -163,7 +163,7 @@ Hessian
 
 ## 3 · The second chain rule
 
-Stack the nine Cartesian coordinates into $x(q)$. Use an index $a$ for a Cartesian component and $i,j$ for the two internal coordinates. Define the Jacobian $J_{ai}=\partial x_a/\partial q_i$ and the map curvature $B_{aij}=\partial^2 x_a/\partial q_i\partial q_j$. Lowercase $g_x$ and uppercase $H_x$ below are derivatives with respect to Cartesian coordinates.
+Stack the nine Cartesian coordinates into $x(q)$. Use an index $a$ for a Cartesian component and $i,j$ for the two internal coordinates. Define the Jacobian $`J_{ai}=\partial x_a/\partial q_i`$ and the map curvature $`B_{aij}=\partial^2 x_a/\partial q_i\partial q_j`$. Lowercase $`g_x`$ and uppercase $`H_x`$ below are derivatives with respect to Cartesian coordinates.
 
 ```math
 (g_q)_i=\sum_a (g_x)_a J_{ai}.
@@ -179,7 +179,7 @@ Differentiate this product. Differentiating the gradient gives the Cartesian Hes
 
 The second term vanishes for an affine coordinate map or a stationary Cartesian geometry. A bend follows a curved path. At our displaced geometry both ingredients are present. In particular a zero derivative along a constrained coordinate need not imply that all Cartesian forces vanish.
 
-For each hydrogen write $u_\pm=(c,\pm s,0)$ and $v_\pm=(-s,\pm c,0)$. The factors of one half come from using the full angle as coordinate.
+For each hydrogen write $`u_\pm=(c,\pm s,0)`$ and $`v_\pm=(-s,\pm c,0)`$. The factors of one half come from using the full angle as coordinate.
 
 ```math
 \begin{aligned}
@@ -254,11 +254,11 @@ full Hessian
 errors in bending curvature, projected and full 0.10452898842210034 1.3601271747765153e-07
 ```
 
-The pure stretch correction vanishes because positions depend linearly on the bond length at fixed angle. The bend correction has a simple cross-check. Since $B_{\theta\theta}=-(r/4)J_r$, the missing angular curvature equals $-r g_r/4$. A radial force contributes to a bending second derivative even though the path holds the bond length fixed.
+The pure stretch correction vanishes because positions depend linearly on the bond length at fixed angle. The bend correction has a simple cross-check. Since $`B_{\theta\theta}=-(r/4)J_r`$, the missing angular curvature equals $`-r g_r/4`$. A radial force contributes to a bending second derivative even though the path holds the bond length fixed.
 
 ## 5 · Select the step using evidence
 
-Decreasing the step reduces the leading $h^2$ bias but makes the numerator of each second difference smaller. An energy error of order $\epsilon$ can be amplified to order $\epsilon/h^2$. Repeat the bend alone and examine both regimes. The best step depends on the energy convergence and the coordinate scale.
+Decreasing the step reduces the leading $h^2$ bias but makes the numerator of each second difference smaller. An energy error of order $`\epsilon`$ can be amplified to order $`\epsilon/h^2`$. Repeat the bend alone and examine both regimes. The best step depends on the energy convergence and the coordinate scale.
 
 ```python
 np.testing.assert_allclose(correction[1,1],-q0[0]*g[0]/4,atol=1e-13)
@@ -325,7 +325,7 @@ display(widgets.interactive(bend_model,offset=widgets.IntSlider(
 
 ## 7 · Worked extensions
 
-**Switch to degrees.** Let $\theta=(\pi/180)\alpha$. The angular gradient gains one factor of $\pi/180$, the angular curvature two, and the mixed length–angle derivative only one. The predicted energy for the same physical displacement is unchanged. Use both coordinates so the test also exercises the off-diagonal terms.
+**Switch to degrees.** Let $`\theta=(\pi/180)\alpha`$. The angular gradient gains one factor of $`\pi/180`$, the angular curvature two, and the mixed length–angle derivative only one. The predicted energy for the same physical displacement is unchanged. Use both coordinates so the test also exercises the off-diagonal terms.
 
 ```python
 scale = np.diag([1.,np.pi/180])

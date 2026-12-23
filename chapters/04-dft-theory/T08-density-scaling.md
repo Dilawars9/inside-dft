@@ -45,14 +45,14 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Derive the dilation and its Jacobian
 
-For $\gamma\gt0$ scale all spatial coordinates about the origin while leaving spin unchanged,
+For $`\gamma\gt0`$ scale all spatial coordinates about the origin while leaving spin unchanged,
 
 ```math
 \Psi_\gamma(\mathbf r_1,\ldots,\mathbf r_N)=
 \gamma^{3N/2}\Psi(\gamma\mathbf r_1,\ldots,\gamma\mathbf r_N).
 ```
 
-The squared amplitude gains $\gamma^{3N}$ while the volume element loses that factor on changing variables to $\mathbf u_i=\gamma\mathbf r_i$. Integrating out $N-1$ positions leaves three powers in the one-body density.
+The squared amplitude gains $`\gamma^{3N}`$ while the volume element loses that factor on changing variables to $`\mathbf u_i=\gamma\mathbf r_i`$. Integrating out $N-1$ positions leaves three powers in the one-body density.
 
 ```math
 n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r),\qquad
@@ -60,13 +60,13 @@ n_\gamma(\mathbf r)=\gamma^3 n(\gamma\mathbf r),\qquad
 \sigma_\gamma(\mathbf r)=\gamma^8\sigma(\gamma\mathbf r).
 ```
 
-A point originally at $\mathbf u$ moves to $\mathbf u/\gamma$. Its new weight is $w/\gamma^3$. Compression by two gives eight times the density at the corresponding point. A second spatial moment such as $\int r^2 n$ decreases by four.
+A point originally at $`\mathbf u`$ moves to $`\mathbf u/\gamma`$. Its new weight is $`w/\gamma^3`$. Compression by two gives eight times the density at the corresponding point. A second spatial moment such as $`\int r^2 n`$ decreases by four.
 
-The reduced gradient $s=|\nabla n|/[2(3\pi^2)^{1/3}n^{4/3}]$ is invariant at corresponding points. The local radius $r_s=(3/4\pi n)^{1/3}$ shrinks by $1/\gamma$. This difference will matter for correlation.
+The reduced gradient $`s=|\nabla n|/[2(3\pi^2)^{1/3}n^{4/3}]`$ is invariant at corresponding points. The local radius $`r_s=(3/4\pi n)^{1/3}`$ shrinks by $`1/\gamma`$. This difference will matter for correlation.
 
 ## 2 · Build the reference water state and differentiate it
 
-Use the same 6-31G frame as T05, with O at the origin. The restricted one-particle matrix is $D=2C_o C_o^T$. For AO row $\chi$ and its derivative $\chi_k$, symmetry gives $n=\chi D\chi^T$ and $n_k=2\chi_k D\chi^T$. The first factor of two is occupancy. The second comes from differentiating the two AO factors.
+Use the same 6-31G frame as T05, with O at the origin. The restricted one-particle matrix is $`D=2C_o C_o^T`$. For AO row $`\chi`$ and its derivative $`\chi_k`$, symmetry gives $`n=\chi D\chi^T`$ and $`n_k=2\chi_k D\chi^T`$. The first factor of two is occupancy. The second comes from differentiating the two AO factors.
 
 ```python
 from pyscf import dft
@@ -128,11 +128,11 @@ for gamma in (.5,1.,2.):
 2.0 N 9.999998855241188 second moment ratio 0.25 old weights give 79.9999908419295
 ```
 
-At $\gamma=2$ the wrong quadrature gives about 80 electrons. Rescaling that array back to ten on the old grid would just restore the original sampled field. The coordinate labels belong to the data.
+At $`\gamma=2`$ the wrong quadrature gives about 80 electrons. Rescaling that array back to ten on the old grid would just restore the original sampled field. The coordinate labels belong to the data.
 
 ## 4 · Construct the scaled molecule directly
 
-For a primitive with angular degree $\ell$ the normalized radial prefactor scales as $\alpha^{(2\ell+3)/4}$. Replace $\alpha$ by $\gamma^2\alpha$ and its centre $\mathbf A$ by $\mathbf A/\gamma$. The polynomial at the new point loses $\gamma^\ell$ and the exponential is unchanged. The net factor is $\gamma^{3/2}$ for every AO. Overlaps are unchanged, so the same MO coefficient array now represents the transformed state. All primitives in a contraction must be scaled together.
+For a primitive with angular degree $`\ell`$ the normalized radial prefactor scales as $`\alpha^{(2\ell+3)/4}`$. Replace $`\alpha`$ by $`\gamma^2\alpha`$ and its centre $`\mathbf A`$ by $`\mathbf A/\gamma`$. The polynomial at the new point loses $`\gamma^\ell`$ and the exponential is unchanged. The net factor is $`\gamma^{3/2}`$ for every AO. Overlaps are unchanged, so the same MO coefficient array now represents the transformed state. All primitives in a contraction must be scaled together.
 
 This code assumes the ordinary nonrelativistic shells returned by PySCF for 6-31G. It preserves the contraction coefficients and shell order.
 
@@ -163,7 +163,7 @@ for gamma in (.5,1.,2.):
 
 ## 5 · Verify the scaling powers in the integral engine
 
-A Laplacian acting on a scaled orbital brings two factors of $\gamma$. A Coulomb denominator contains a single distance and contributes one factor. Thus $T[\Psi_\gamma]=\gamma^2 T[\Psi]$ and $\langle W\rangle_{\Psi_\gamma}=\gamma\langle W\rangle_\Psi$. For the one-determinant state, direct and exchange terms separately scale linearly. With the spin-summed matrix,
+A Laplacian acting on a scaled orbital brings two factors of $`\gamma`$. A Coulomb denominator contains a single distance and contributes one factor. Thus $`T[\Psi_\gamma]=\gamma^2 T[\Psi]`$ and $`\langle W\rangle_{\Psi_\gamma}=\gamma\langle W\rangle_\Psi`$. For the one-determinant state, direct and exchange terms separately scale linearly. With the spin-summed matrix,
 
 ```math
 E_H=\tfrac12\sum D_{\mu\nu}D_{\lambda\sigma}(\mu\nu|\lambda\sigma),\qquad
@@ -206,11 +206,11 @@ F_\lambda[n_\gamma]=\gamma^2 F_{\lambda/\gamma}[n],\qquad
 E_c[n_\gamma]=\gamma^2 E_c^{1/\gamma}[n].
 ```
 
-Here $E_c^\lambda=F_\lambda-T_s-\lambda(E_H+E_x)$. The identity follows because $T_s$ scales quadratically and $E_H+E_x$ scales linearly. The superscript is a coupling strength. At $\gamma\ge1$ concavity of $E_c^\lambda$ and $E_c^0=0$ imply $E_c[n_\gamma]\ge\gamma E_c[n]$. For $0\lt\gamma\le1$ the inequality reverses, assuming the search exists beyond unit coupling.
+Here $`E_c^\lambda=F_\lambda-T_s-\lambda(E_H+E_x)`$. The identity follows because $`T_s`$ scales quadratically and $`E_H+E_x`$ scales linearly. The superscript is a coupling strength. At $`\gamma\ge1`$ concavity of $`E_c^\lambda`$ and $`E_c^0=0`$ imply $`E_c[n_\gamma]\ge\gamma E_c[n]`$. For $`0\lt\gamma\le1`$ the inequality reverses, assuming the search exists beyond unit coupling.
 
-Differentiating at one gives $dE_c[n_\gamma]/d\gamma|_1=2E_c-U_c=E_c+T_c$. An approximate functional's slope gives a corresponding estimate. We have no exact interacting water state here against which to identify its kinetic correlation.
+Differentiating at one gives $`dE_c[n_\gamma]/d\gamma|_1=2E_c-U_c=E_c+T_c`$. An approximate functional's slope gives a corresponding estimate. We have no exact interacting water state here against which to identify its kinetic correlation.
 
-For PBE exchange the volume energy is $-C_x n^{4/3}F(s^2)$. The enhancement stays fixed. Four powers from density minus three from the volume give linear scaling. Correlation depends separately on the density scale. Test the inequalities numerically for this family, keeping a common set of physically significant points.
+For PBE exchange the volume energy is $`-C_x n^{4/3}F(s^2)`$. The enhancement stays fixed. Four powers from density minus three from the volume give linear scaling. Correlation depends separately on the density scale. Test the inequalities numerically for this family, keeping a common set of physically significant points.
 
 ```python
 def pbe_x_partials(rho, sigma):
@@ -267,9 +267,9 @@ step 0.0001 PBE estimate of Tc 0.27359156806068163
 
 ### Read the signed scaling test
 
-At $\gamma=2$, linear scaling predicts exchange of about $-17.86927$ hartree. Correlation would reach $-0.65774$ hartree if it obeyed the same linear rule. The computed PBE value is only $-0.36104$ hartree. Its difference from the linear prediction is positive, as the compression inequality requires. Expansion to $\gamma=0.5$ changes the sign of that difference.
+At $`\gamma=2`$, linear scaling predicts exchange of about $-17.86927$ hartree. Correlation would reach $-0.65774$ hartree if it obeyed the same linear rule. The computed PBE value is only $-0.36104$ hartree. Its difference from the linear prediction is positive, as the compression inequality requires. Expansion to $`\gamma=0.5`$ changes the sign of that difference.
 
-The decreasing steps in the derivative calculation give an effective correlation kinetic contribution near 0.27359 hartree. The exchange analogue would vanish because the derivative of $\gamma E_x[n]$ at one equals $E_x[n]$. This provides a useful calibration before differentiating a more complicated functional.
+The decreasing steps in the derivative calculation give an effective correlation kinetic contribution near 0.27359 hartree. The exchange analogue would vanish because the derivative of $`\gamma E_x[n]`$ at one equals $`E_x[n]`$. This provides a useful calibration before differentiating a more complicated functional.
 
 ## 7 · Compress and expand the same density
 

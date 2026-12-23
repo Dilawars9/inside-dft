@@ -45,13 +45,13 @@ PySCF 2.15.0  NumPy 2.5.5
 
 ## 1 · Exchange acts on complete electron coordinates
 
-Write $x=(\mathbf r,\sigma)$ for a spatial point and a discrete spin. Integration over $x$ means integration over space and a sum over both spin values. Identical fermions require
+Write $`x=(\mathbf r,\sigma)`$ for a spatial point and a discrete spin. Integration over $x$ means integration over space and a sum over both spin values. Identical fermions require
 
 ```math
 \Psi(\ldots,x_i,\ldots,x_j,\ldots)=-\Psi(\ldots,x_j,\ldots,x_i,\ldots).
 ```
 
-For $x_i=x_j$ the same number equals its own negative and must vanish. Two electrons can occupy the same spatial point with opposite spins because their complete coordinates differ. Conversely, repeating an occupied **spin orbital** makes the entire determinant vanish for every configuration.
+For $`x_i=x_j`$ the same number equals its own negative and must vanish. Two electrons can occupy the same spatial point with opposite spins because their complete coordinates differ. Conversely, repeating an occupied **spin orbital** makes the entire determinant vanish for every configuration.
 
 Begin with three orthonormal spin orbitals $a,b,c$. Antisymmetrize their product by summing all assignments with the permutation sign. A swap reverses the parity of every assignment.
 
@@ -63,11 +63,11 @@ a_1 b_2 c_3+b_1 c_2 a_3+c_1 a_2 b_3\\
 \end{aligned}
 ```
 
-Here $a_i=a(x_i)$. The matrix $M_{ip}=\phi_p(x_i)$ has electron rows and orbital columns. This sum is its determinant. For $N$ electrons each assignment has unit norm and distinct assignments are orthogonal when integrated over all coordinates. The $N!$ terms therefore give squared norm $N!$ before division.
+Here $`a_i=a(x_i)`$. The matrix $`M_{ip}=\phi_p(x_i)`$ has electron rows and orbital columns. This sum is its determinant. For $N$ electrons each assignment has unit norm and distinct assignments are orthogonal when integrated over all coordinates. The $N!$ terms therefore give squared norm $N!$ before division.
 
 ## 2 · Turn orbital coefficients into a spin-orbital matrix
 
-Lithium and hydrogen contribute four protons in total. With charge +1 and $N_\alpha-N_\beta=1$, the system contains two alpha electrons and one beta electron. A doubly occupied ROHF spatial orbital supplies one column of each spin. A singly occupied orbital supplies the second alpha column. We use **all alpha columns first**, the determinant order used in Q09.
+Lithium and hydrogen contribute four protons in total. With charge +1 and $`N_\alpha-N_\beta=1`$, the system contains two alpha electrons and one beta electron. A doubly occupied ROHF spatial orbital supplies one column of each spin. A singly occupied orbital supplies the second alpha column. We use **all alpha columns first**, the determinant order used in Q09.
 
 ```python
 mol = gto.M(atom="Li 0 0 0; H 0 0 1.60",unit="Angstrom",
@@ -106,11 +106,11 @@ alpha, alpha, beta rows
  [ 0.        -0.         0.8938513]]
 ```
 
-The zeros come from $\langle\alpha|\beta\rangle=0$. For this particular spin assignment only the two permutations that place the beta orbital in row three survive. The normalization still refers to all allowed spin assignments.
+The zeros come from $`\langle\alpha|\beta\rangle=0`$. For this particular spin assignment only the two permutations that place the beta orbital in row three survive. The normalization still refers to all allowed spin assignments.
 
 ## 3 · Implement the sign from inversions
 
-Count the pairs $i<j$ with $\pi(i)>\pi(j)$. Each adjacent swap changes the parity of that count. The permutation (2, 0, 1) has two inversions and enters with a plus sign. The following implementation is factorial in electron count. Use it to see the algebra and compare against a factorization-based determinant before scaling up.
+Count the pairs $`i<j`$ with $`\pi(i)>\pi(j)`$. Each adjacent swap changes the parity of that count. The permutation (2, 0, 1) has two inversions and enters with a plus sign. The following implementation is factorial in electron count. Use it to see the algebra and compare against a factorization-based determinant before scaling up.
 
 ```python
 def slater_amplitude(values):
@@ -160,14 +160,14 @@ same-spin and opposite-spin amplitudes 0.0 -0.5834863784171059
 
 ## 4 · What if the orbitals are not orthogonal?
 
-Let $G_{pq}=\langle\phi_p|\phi_q\rangle$. Expand the bra and ket into permutations $\pi,\tau$. Integrating each electron gives a product $\prod_i G_{\pi(i),\tau(i)}$. For each fixed $\pi$, relabel the rows with $\pi^{-1}$ and sum over $\tau$. The resulting signed sum is $\det G$. All $N!$ choices of $\pi$ give the same answer. Consequently
+Let $`G_{pq}=\langle\phi_p|\phi_q\rangle`$. Expand the bra and ket into permutations $`\pi,\tau`$. Integrating each electron gives a product $`\prod_i G_{\pi(i),\tau(i)}`$. For each fixed $`\pi`$, relabel the rows with $`\pi^{-1}`$ and sum over $`\tau`$. The resulting signed sum is $`\det G`$. All $N!$ choices of $`\pi`$ give the same answer. Consequently
 
 ```math
 \left\|\frac{\det M}{\sqrt{N!}}\right\|^2=\det G,\qquad
 \Psi_{\rm norm}=\frac{\det M}{\sqrt{N!\det G}}.
 ```
 
-If $G$ is singular, no nonzero normalized determinant exists. For a nonsingular column transformation $B$, $\det(MB)=\det M\det B$ and $G'=B^\dagger G B$. The normalization removes $|\det B|$. A unitary occupied rotation is the special case of a pure phase change even before renormalizing.
+If $G$ is singular, no nonzero normalized determinant exists. For a nonsingular column transformation $B$, $`\det(MB)=\det M\det B`$ and $`G'=B^\dagger G B`$. The normalization removes $`|\det B|`$. A unitary occupied rotation is the special case of a pure phase change even before renormalizing.
 
 ```python
 B = np.array([[1.,.8,0.],[0.,.35,0.],[0.,0.,1.]])
@@ -185,7 +185,7 @@ squared norm 0.12250000000000001 amplitude ratio 0.35
 
 ## 5 · Integrate out the unobserved electron
 
-Define the occupied alpha row $v(\mathbf r)=(\phi_1(\mathbf r),\phi_2(\mathbf r))$. Its density is $\rho_\alpha(\mathbf r)=v v^\dagger$. The one-particle kernel is $\gamma_\alpha(\mathbf r,\mathbf r')=v(\mathbf r)v(\mathbf r')^\dagger$. Expanding the two-by-two determinant and squaring gives the **ordered** pair density
+Define the occupied alpha row $`v(\mathbf r)=(\phi_1(\mathbf r),\phi_2(\mathbf r))`$. Its density is $`\rho_\alpha(\mathbf r)=v v^\dagger`$. The one-particle kernel is $`\gamma_\alpha(\mathbf r,\mathbf r')=v(\mathbf r)v(\mathbf r')^\dagger`$. Expanding the two-by-two determinant and squaring gives the **ordered** pair density
 
 ```math
 P_{\alpha\alpha}(\mathbf r,\mathbf r')
@@ -193,9 +193,9 @@ P_{\alpha\alpha}(\mathbf r,\mathbf r')
 -|\gamma_\alpha(\mathbf r,\mathbf r')|^2 .
 ```
 
-The factor from choosing an ordered pair of electrons is $N(N-1)$. For our fixed alpha–alpha assignment the remaining beta integral is one. The factor six cancels the determinant's $1/6$. For opposite spins the exchange contraction vanishes and $P_{\alpha\beta}=\rho_\alpha\rho_\beta$ in this determinant.
+The factor from choosing an ordered pair of electrons is $N(N-1)$. For our fixed alpha–alpha assignment the remaining beta integral is one. The factor six cancels the determinant's $1/6$. For opposite spins the exchange contraction vanishes and $`P_{\alpha\beta}=\rho_\alpha\rho_\beta`$ in this determinant.
 
-Fix the first alpha electron at $\mathbf r_0$ with nonzero density. Divide by $\rho_\alpha(\mathbf r_0)$ to get the remaining conditional alpha density. Relative to the unconditional alpha density, its change is the exchange hole.
+Fix the first alpha electron at $`\mathbf r_0`$ with nonzero density. Divide by $`\rho_\alpha(\mathbf r_0)`$ to get the remaining conditional alpha density. Relative to the unconditional alpha density, its change is the exchange hole.
 
 ```math
 h_x(\mathbf r'|\mathbf r_0)=
@@ -203,7 +203,7 @@ h_x(\mathbf r'|\mathbf r_0)=
 \int h_x(\mathbf r'|\mathbf r_0)\,d^3r'=-1.
 ```
 
-To prove the integral, expand the kernel square into two occupied indices. Integrating $\phi_i^*(\mathbf r')\phi_j(\mathbf r')$ sets $i=j$. The remaining sum is the denominator. At coalescence the hole cancels the full same-spin density. The opposite-spin conditional density remains $\rho_\beta$ here. A correlated wavefunction can change the opposite-spin conditional density too.
+To prove the integral, expand the kernel square into two occupied indices. Integrating $`\phi_i^*(\mathbf r')\phi_j(\mathbf r')`$ sets $i=j$. The remaining sum is the denominator. At coalescence the hole cancels the full same-spin density. The opposite-spin conditional density remains $`\rho_\beta`$ here. A correlated wavefunction can change the opposite-spin conditional density too.
 
 ```python
 def conditional(ao,z0):
