@@ -209,11 +209,30 @@ D_5=-\sum_{pa}s_p X_{pa}E_{a\bar p},\qquad
 D_6=\sum_{ip}s_p X_{ip}E_{\bar p i}.
 ```
 
-Use $J[D]_{pt}=\sum_{rs}(pt|rs)D_{rs}$ and $K[D]_{pt}=\sum_{rs}(pr|ts)D_{rs}$. The first four channels receive $J-K$, channels five and six receive $-K$, and the aggregate receives the ordinary $-K$ already in $A_{\rm base}$. All seven use the exchange fraction here. The triplet changes the sign of the first six. These extra Coulomb-shaped terms come from coupling the two references.
+Define two contractions of a trial density.
+
+```math
+J[D]_{pt}=\sum_{rs}(pt|rs)D_{rs},\qquad K[D]_{pt}=\sum_{rs}(pr|ts)D_{rs}.
+```
+
+The first four channels receive $J-K$, channels five and six receive $-K$, and the aggregate receives the ordinary $-K$ already in $A_{\rm base}$. All seven use the exchange fraction here. The triplet changes the sign of the first six. These extra Coulomb-shaped terms come from coupling the two references.
 
 ## 5 · Derive each added block
 
-For a CO output $ip$, the crossed contribution reads $-s_p(-K[D_6])_{i\bar p}$. Substituting $D_6$ gives two minus signs and the product $s_ps_q$. An OV output uses $s_p(-K[D_5])_{\bar p a}$ with the same cancellation. Opposite open labels select the ordinary OV to CO channel. For a unit density $E_{qb}$, $J[E_{qb}]_{ip}=(ip|qb)$ and $K[E_{qb}]_{ip}=(iq|pb)$. Thus, before multiplying by $\eta c_x$,
+Read the crossed contributions to the CO and OV outputs from the paired exchange channels.
+
+```math
+Y^{CO}_{ip}=-s_p(-K[D_6])_{i\bar p},\qquad
+Y^{OV}_{pa}=s_p(-K[D_5])_{\bar p a}.
+```
+
+Substituting the crossed densities produces two minus signs and the product $s_ps_q$ in each case. Opposite open labels select the ordinary OV to CO channel. For a unit density the two contractions reduce to individual integrals.
+
+```math
+J[E_{qb}]_{ip}=(ip|qb),\qquad K[E_{qb}]_{ip}=(iq|pb).
+```
+
+Thus, before multiplying by $\eta c_x$,
 
 ```math
 \begin{aligned}

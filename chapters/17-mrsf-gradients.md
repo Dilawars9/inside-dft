@@ -77,7 +77,13 @@ Start with RHF LiH and perturb the Hamiltonian by $\lambda r_z$ in a fixed basis
 [C_v^T(J[\delta D]-K[\delta D]/2)C_o]_{ai}.
 ```
 
-Here $g=C_v^T F C_o$ and $\delta P=4\sum_{ai}(C_v^T r^2 C_o)_{ai}t_{ai}$. The factors of two come from occupation and the two equivalent variations of the density. This reference problem uses the RHF Jacobian. MRSF needs the appropriate RO orbital equations and response density.
+Here $g=C_v^T F C_o$. Contracting the density variation with the extent operator gives
+
+```math
+\delta P=4\sum_{ai}(C_v^T r^2 C_o)_{ai}t_{ai}.
+```
+
+The factors of two come from occupation and the two equivalent variations of the density. This reference problem uses the RHF Jacobian. MRSF needs the appropriate RO orbital equations and response density.
 
 ```python
 from pyscf import scf

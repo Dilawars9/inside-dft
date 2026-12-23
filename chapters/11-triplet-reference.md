@@ -204,7 +204,13 @@ Open orbital spin blocks
 
 ## 5 · Follow a subspace, including the moving AO basis
 
-Rotate one methylene group at a fixed C–C distance of 1.34 Å. These are constrained structures. The cross overlap is $S^{AB}_{\mu\nu}=\langle\chi_\mu(R_A)|\chi_\nu(R_B)\rangle$. For open columns $O_A,O_B$, $L=O_A^TS^{AB}O_B=U\Sigma V^T$. Maximizing $\mathrm{Tr}(LQ)$ over orthogonal $Q$ gives $Q=VU^T$, because each diagonal element of $V^T Q U$ is at most one. This alignment removes arbitrary signs and rotations inside the open space.
+Rotate one methylene group at a fixed C–C distance of 1.34 Å. These are constrained structures. The cross overlap includes motion of the atomic centers.
+
+```math
+S^{AB}_{\mu\nu}=\langle\chi_\mu(R_A)|\chi_\nu(R_B)\rangle .
+```
+
+For open columns $O_A,O_B$, $L=O_A^TS^{AB}O_B=U\Sigma V^T$. Maximizing $\mathrm{Tr}(LQ)$ over orthogonal $Q$ gives $Q=VU^T$, because each diagonal element of $V^T Q U$ is at most one. This alignment removes arbitrary signs and rotations inside the open space.
 
 ```python
 def ethylene(angle,pyramid=0.):
