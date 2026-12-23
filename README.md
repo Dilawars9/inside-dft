@@ -6,7 +6,7 @@ Measure the angle of water, build its density from molecular orbitals and turn a
 
 [Start with vectors](chapters/01-mathematical-foundations/M01-vectors-and-inner-products.md) · [Topic index](#learning-path) · [Choose a learning path](LEARNING.md) · [All notebooks](notebooks/README.md) · [Final four experiments](LEARNING.md#final-four-experiments) · [Run locally](#run-locally)
 
-[Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Worked problems](STUDY.md) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib)
+[Theory](THEORY.md) · [Notation](NOTATION.md) · [Glossary](GLOSSARY.md) · [Worked problems](STUDY.md) · [References](REFERENCES.md) · [BibTeX](REFERENCES.bib) · [Reproduce the calculations](VALIDATION.md)
 
 ![Benzene orbital energies, one orbital and six bond orders](chapters/01-mathematical-foundations/figures/M05-eigenvalues-and-eigenvectors-1.png)
 
@@ -316,6 +316,8 @@ Each value below is specific to the geometry, basis and numerical settings in it
 | 19 | Water first triplet sublevel range | 0.26166 cm⁻¹ |
 
 ## Keep the chapters reproducible
+
+Follow the [validation guide](VALIDATION.md) for tested Python 3.12 environments, the Chapter 08 solver comparison and automated checks. Run `python tools/replay.py --only 01 02 08` to verify the PBE, B3LYP and TDDFT examples without changing any saved files. For all chapters install the spin requirements and use `python tools/replay.py --all --report run.json`.
 
 Edit the notebooks first. The [chapter builder](tools/chapters.py) extracts the text, Python cells, output streams and PNG figures. Run commands from the repository root.
 

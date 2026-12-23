@@ -1,0 +1,80 @@
+name: Validate Inside DFT
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  verify:
+    name: ${{ matrix.profile }} on Python 3.12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: reference
+            lock: environments/linux-py312.txt
+            requirements: requirements-spin.txt
+          - profile: chapter08
+            lock: environments/linux-py312-08.txt
+            requirements: requirements.txt
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ${{ matrix.lock }}
+      - name: Install locked dependencies and check the environment
+        run: |
+          python -m pip install -r ${{ matrix.requirements }} -r ${{ matrix.lock }} -c environments/${{ matrix.profile }}.txt
+          python -m pip check
+      - name: Check chapter pairs, navigation, links, bibliography and scientific tests
+        if: matrix.profile == 'reference'
+        run: |
+          python tools/chapters.py --check
+          python tools/build_navigation.py --check
+          python tools/validate_links.py
+          python -m unittest discover -s tests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        if: matrix.profile == 'reference'
+        with:
+          node-version: '24'
+      - name: Check GitHub math formatting and parse formulas
+        if: matrix.profile == 'reference'
+        run: |
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/tex" mathjax-full@3.2.2
+          python tools/check_math.py > "$RUNNER_TEMP/math.json"
+          NODE_PATH="$RUNNER_TEMP/tex/node_modules" node tools/mathjax.cjs < "$RUNNER_TEMP/math.json"
+      - name: Replay the original Chapter 08 environment
+        if: matrix.profile == 'chapter08'
+        run: python tools/replay.py --only 08 --report run.json
+      - name: Replay the core examples and regression cases
+        if: matrix.profile == 'reference' && (github.event_name == 'push' || github.event_name == 'pull_request')
+        run: python tools/replay.py --only 01 02 08 30 31 32 33 --report run.json
+      - name: Replay every chapter
+        if: matrix.profile == 'reference' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python tools/replay.py --all --report run.json
+      - name: Exercise all interactive plots
+        if: matrix.profile == 'reference' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python tools/test_controls.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && hashFiles('run.json') != ''
+        with:
+          name: replay-${{ matrix.profile }}
+          path: run.json
+          retention-days: 14

@@ -1,5 +1,7 @@
 # Contributing a lesson
 
+See [reproducibility and continuous validation](VALIDATION.md) for a read-only replay, environment choices and MathJax checks. The [published paths](tools/published.txt) preserve the original chapter and Colab links. Append each new public path stem when publishing the pair. Keep shared implementations synchronized with every notebook that defines them.
+
 Keep published chapter paths stable. Start a new standalone notebook under its subject in `notebooks/`. Its filename starts with the identifier in [the catalog](tools/learning.txt), followed by a hyphen. Include the complete derivation, inputs and units, source references, independent numerical checks and a worked extension. Save a static figure before each live control. Mark cells that only display a control with the `interactive` tag.
 
 For example, after editing M03 run the following from the root in the [local environment](README.md#run-locally).

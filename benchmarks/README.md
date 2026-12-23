@@ -1,5 +1,7 @@
 # Numerical checkpoints
 
+For a read-only replay use `python tools/replay.py --only 33`. It verifies every reaction and method against the published CSV. The [validation guide](../VALIDATION.md) covers the full collection.
+
 [Chapters](../chapters/01-mathematical-foundations/README.md) · [Geometries](../molecules/README.md) · [Run locally](../README.md#run-locally)
 
 Run `python tools/chapters.py --run --only M Q T 20 21 22 23 24 25 26 27 28 29 30 31 32 33` in a clean checkout to reproduce the saved calculations with PySCF 2.15.0. The command rewrites notebook outputs, figures and Markdown. Use `--check` instead of `--run` to check the saved exports without calculations.

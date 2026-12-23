@@ -1,4 +1,6 @@
 .venv/
+.venv-08/
+/run.json
 __pycache__/
 .ipynb_checkpoints/
 *.pyc

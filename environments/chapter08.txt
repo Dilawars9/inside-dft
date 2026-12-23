@@ -1,0 +1,5 @@
+# Chapter 08 compatibility check only. Use in a separate Python 3.12 environment.
+numpy==1.26.4
+scipy==1.13.1
+pyscf==2.15.0
+matplotlib==3.11.2
