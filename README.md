@@ -334,3 +334,7 @@ python tools/chapters.py --run    # execute all notebooks and regenerate all cha
 The `--run` option executes notebook code. Running the entire collection includes the optional C example and the spin-flip dependencies. Review output before committing it. The [study guide](STUDY.md) includes the primary papers, software references and extensions for further study.
 
 See [Contributing](CONTRIBUTING.md) for the publication checks and chapter naming conventions.
+
+## Reuse and attribution
+
+Original code uses MIT. Original teaching text and figures use CC BY 4.0. See [scope, attribution and third-party material](LICENSE.md).
